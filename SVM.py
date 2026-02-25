@@ -15,14 +15,15 @@ model = gp.Model("SVM_soft")
 model.setParam("OutputFlag", 1)
 
 # Variables
-w = model.addVars(features.shape[1], lb=0.0, name="w")
+w = model.addVars(features.shape[1], lb=-gp.GRB.INFINITY, name="w")
 b = model.addVar(name="b")
 slack = model.addVars(features.shape[0], lb=0.0, name="slack")
 
 # Constraint
-for feature, label, s in zip(features, labels, slack):
+for i, (feature, label) in enumerate(zip(features, labels)):
     model.addConstr(
-        label * (gp.quicksum(w[i] * feature[i] for i in range(len(w))) + b) >= 1 - s,
+        label * (gp.quicksum(w[i] * feature[i] for i in range(len(w))) + b)
+        >= 1 - slack[i],
         name="hyperplane",
     )
 
