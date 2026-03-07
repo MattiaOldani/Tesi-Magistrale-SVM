@@ -154,7 +154,7 @@ for name in dataset_names:
     optimal = []
 
     start = time.time()
-    while sum(selected) < len(selected):
+    while sum(selected) <= len(selected):
         columns = dataset.columns.values
         features = dataset[columns[:-1]].values
         labels = dataset[columns[-1]].values
