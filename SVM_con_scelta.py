@@ -1,5 +1,6 @@
 import gurobipy as gp
 import json
+import math
 import os
 import pandas as pd
 import time
@@ -127,8 +128,13 @@ for name in dataset_names:
     kernel_dataset = {}
     for i in range(features.shape[1]):
         for j in range(i, features.shape[1]):
+            m = 1 if i == j else math.sqrt(2)
+
             kernel += [
-                -sum(features[t][i] * features[t][j] for t in range(features.shape[0]))
+                -sum(
+                    m * features[t][i] * features[t][j]
+                    for t in range(features.shape[0])
+                )
             ]
             kernel_names += [f"{columns[i].strip()}#{columns[j].strip()}"]
             kernel_dataset[kernel_names[-1]] = [
