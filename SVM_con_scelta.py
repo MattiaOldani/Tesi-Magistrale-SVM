@@ -201,7 +201,7 @@ for name in dataset_names:
     labels = list(map(lambda x: -1 if x <= lower + half else 1, labels))
     dataset.loc[:, columns[-1]] = labels
 
-    dataset = dataset.sample(frac=1).reset_index(drop=True)
+    # dataset = dataset.sample(frac=1).reset_index(drop=True)
     dataset.sort_values(by=dataset.columns.values[-1], inplace=True)
 
     # Kernel
