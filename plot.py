@@ -1,4 +1,5 @@
 import matplotlib.pyplot as plt
+import numpy as np
 import json
 import os
 
@@ -141,7 +142,7 @@ def plot_locals(data: dict) -> None:
 
     y = data["execution_times"]
     start = data["feature_initial_number"]
-    x = range(start, start + len(y))
+    x = list(range(start, start + len(y)))
 
     plt.bar(x, y)
 
@@ -149,6 +150,8 @@ def plot_locals(data: dict) -> None:
     plt.savefig(f"locals/execution_time/{data['dataset_name'].split('.')[0]}.svg")
 
     plt.close()
+
+    #########################################################
 
     os.makedirs("locals/weights", exist_ok=True)
 
@@ -170,6 +173,101 @@ def plot_locals(data: dict) -> None:
 
     plt.title(f"Pesi assegnati alle features [{data['dataset_name']}]")
     plt.savefig(f"locals/weights/{data['dataset_name'].split('.')[0]}.svg")
+
+    plt.close()
+
+    #########################################################
+
+    os.makedirs("locals/recall", exist_ok=True)
+
+    y = data["incremental_SVM_recall"]
+    x = list(range(start, start + len(y)))
+
+    plt.bar(x, y)
+
+    y = [data["total_SVM_recall"]]
+    plt.hlines(y, x[0] - 1, x[-1] + 1, colors="red", linestyles="dotted")
+
+    plt.title(f"Valori della recall [{data['dataset_name']}]")
+    plt.ylim([-0.1, 1.1])
+    plt.yticks(np.arange(0, 1.1, 0.1))
+    plt.savefig(f"locals/recall/{data['dataset_name'].split('.')[0]}.svg")
+
+    plt.close()
+
+    #########################################################
+
+    os.makedirs("locals/precision", exist_ok=True)
+
+    y = data["incremental_SVM_precision"]
+    x = list(range(start, start + len(y)))
+
+    plt.bar(x, y)
+
+    y = [data["total_SVM_precision"]]
+    plt.hlines(y, x[0] - 1, x[-1] + 1, colors="red", linestyles="dotted")
+
+    plt.title(f"Valori della precision [{data['dataset_name']}]")
+    plt.ylim([-0.1, 1.1])
+    plt.yticks(np.arange(0, 1.1, 0.1))
+    plt.savefig(f"locals/precision/{data['dataset_name'].split('.')[0]}.svg")
+
+    plt.close()
+
+    #########################################################
+
+    os.makedirs("locals/accuracy", exist_ok=True)
+
+    y = data["incremental_SVM_accuracy"]
+    x = list(range(start, start + len(y)))
+
+    plt.bar(x, y)
+
+    y = [data["total_SVM_accuracy"]]
+    plt.hlines(y, x[0] - 1, x[-1] + 1, colors="red", linestyles="dotted")
+
+    plt.title(f"Valori della accuracy [{data['dataset_name']}]")
+    plt.ylim([-0.1, 1.1])
+    plt.yticks(np.arange(0, 1.1, 0.1))
+    plt.savefig(f"locals/accuracy/{data['dataset_name'].split('.')[0]}.svg")
+
+    plt.close()
+
+    #########################################################
+
+    os.makedirs("locals/fpr", exist_ok=True)
+
+    y = data["incremental_SVM_false_positive_rate"]
+    x = list(range(start, start + len(y)))
+
+    plt.bar(x, y)
+
+    y = [data["total_SVM_false_positive_rate"]]
+    plt.hlines(y, x[0] - 1, x[-1] + 1, colors="red", linestyles="dotted")
+
+    plt.title(f"Valori del false positive rate FPR [{data['dataset_name']}]")
+    plt.ylim([-0.1, 1.1])
+    plt.yticks(np.arange(0, 1.1, 0.1))
+    plt.savefig(f"locals/fpr/{data['dataset_name'].split('.')[0]}.svg")
+
+    plt.close()
+
+    #########################################################
+
+    os.makedirs("locals/f1", exist_ok=True)
+
+    y = data["incremental_SVM_f1"]
+    x = list(range(start, start + len(y)))
+
+    plt.bar(x, y)
+
+    y = [data["total_SVM_f1"]]
+    plt.hlines(y, x[0] - 1, x[-1] + 1, colors="red", linestyles="dotted")
+
+    plt.title(f"Valori dell'f1 [{data['dataset_name']}]")
+    plt.ylim([-0.1, 1.1])
+    plt.yticks(np.arange(0, 1.1, 0.1))
+    plt.savefig(f"locals/f1/{data['dataset_name'].split('.')[0]}.svg")
 
     plt.close()
 
