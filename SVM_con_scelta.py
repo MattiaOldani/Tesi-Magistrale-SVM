@@ -14,15 +14,41 @@ def optimize(features, labels, selected, skip):
     global iterations_number
     global objectives
     global kappa
+    global incremental_recall
+    global incremental_precision
+    global incremental_accuracy
+    global incremental_false_positive_rate
+    global incremental_f1
+
+    # Training & test
+    n_negative = -sum(filter(lambda x: x == -1, labels))
+    n_positive = sum(filter(lambda x: x == 1, labels))
+
+    roba = list(zip(features, labels))
+
+    negatives = roba[:n_negative]
+    positives = roba[n_negative:]
+
+    test_negative = n_negative // 3
+    test_positive = n_positive // 3
+
+    to_test = negatives[:test_negative] + positives[:test_positive]
+
+    features = [x[0] for x in negatives[test_negative:]] + [
+        x[0] for x in positives[test_positive:]
+    ]
+    labels = [x[1] for x in negatives[test_negative:]] + [
+        x[1] for x in positives[test_positive:]
+    ]
 
     # Model
     model = gp.Model("SVM_soft_con_kernel")
     model.setParam("OutputFlag", 1)
 
     # Variables
-    w = model.addVars(features.shape[1], lb=-gp.GRB.INFINITY, name="w")
+    w = model.addVars(len(features[0]), lb=-gp.GRB.INFINITY, name="w")
     b = model.addVar(name="b")
-    slack = model.addVars(features.shape[0], lb=0.0, name="slack")
+    slack = model.addVars(len(features), lb=0.0, name="slack")
 
     # Constraint
     for i, (feature, label) in enumerate(zip(features, labels)):
@@ -46,6 +72,14 @@ def optimize(features, labels, selected, skip):
         data["total_SVM_weight"] = [
             var.X for var in model.getVars() if var.VarName.startswith("w")
         ]
+
+        recall, precision, accuracy, false_positive_rate, f1 = ML_things(model, to_test)
+        data["total_SVM_recall"] = recall
+        data["total_SVM_precision"] = precision
+        data["total_SVM_accuracy"] = accuracy
+        data["total_SVM_false_positive_rate"] = false_positive_rate
+        data["total_SVM_f1"] = f1
+
         return True, -1
 
     data["incremental_SVM_weight"] = [
@@ -56,6 +90,14 @@ def optimize(features, labels, selected, skip):
     objectives += [model.ObjVal]
     kappa += [model.Kappa]
 
+    recall, precision, accuracy, false_positive_rate, f1 = ML_things(model, to_test)
+
+    incremental_recall += [recall]
+    incremental_precision += [precision]
+    incremental_accuracy += [accuracy]
+    incremental_false_positive_rate += [false_positive_rate]
+    incremental_f1 += [f1]
+
     # Dual multiplier
     dual_multiplier = [
         model.getConstrByName(f"hyperplane_{i}").Pi  # type: ignore
@@ -64,9 +106,7 @@ def optimize(features, labels, selected, skip):
 
     # Gradient
     gradient = [
-        -sum(
-            labels[i] * dual_multiplier[i] * kernel[t] for i in range(features.shape[0])
-        )
+        -sum(labels[i] * dual_multiplier[i] * kernel[t] for i in range(len(features)))
         for t in range(len(kernel))
     ]
 
@@ -87,6 +127,45 @@ def optimize(features, labels, selected, skip):
 
     selected[index] = 1
     return False, index
+
+
+def ML_things(model, to_test: list[tuple]):
+    weights = [var.X for var in model.getVars() if var.VarName.startswith("w")]
+    b = [var.X for var in model.getVars() if var.VarName.startswith("b")][0]
+
+    TP, FP, TN, FN = 0, 0, 0, 0
+
+    for x, label in to_test:
+        results = 1 if sum(x[i] * weights[i] for i in range(len(x))) + b >= 0 else -1
+        match [results, label]:
+            case [1, 1]:
+                TP += 1
+            case [1, -1]:
+                FP += 1
+            case [-1, 1]:
+                FN += 1
+            case [-1, -1]:
+                TN += 1
+
+    try:
+        recall = TP / (TP + FN)
+    except ZeroDivisionError:
+        recall = 0
+    try:
+        precision = TP / (TP + FP)
+    except ZeroDivisionError:
+        precision = 0
+    accuracy = (TP + TN) / (TP + TN + FP + FN)
+    try:
+        false_positive_rate = FP / (FP + TN)
+    except ZeroDivisionError:
+        false_positive_rate = 1
+    try:
+        f1 = (2 * precision * recall) / (precision + recall)
+    except ZeroDivisionError:
+        f1 = 0
+
+    return recall, precision, accuracy, false_positive_rate, f1
 
 
 results = []
@@ -122,6 +201,9 @@ for name in dataset_names:
     labels = list(map(lambda x: -1 if x <= lower + half else 1, labels))
     dataset.loc[:, columns[-1]] = labels
 
+    dataset = dataset.sample(frac=1).reset_index(drop=True)
+    dataset.sort_values(by=dataset.columns.values[-1], inplace=True)
+
     # Kernel
     kernel = []
     kernel_names = []
@@ -156,6 +238,12 @@ for name in dataset_names:
     objectives = []
     kappa = []
 
+    incremental_recall = []
+    incremental_precision = []
+    incremental_accuracy = []
+    incremental_false_positive_rate = []
+    incremental_f1 = []
+
     added = 0
     optimal = []
 
@@ -187,6 +275,12 @@ for name in dataset_names:
     data["kappa"] = kappa
 
     data["incremental_SVM_objective"] = objectives[-1]
+
+    data["incremental_SVM_recall"] = incremental_recall
+    data["incremental_SVM_precision"] = incremental_precision
+    data["incremental_SVM_accuracy"] = incremental_accuracy
+    data["incremental_SVM_false_positive_rate"] = incremental_false_positive_rate
+    data["incremental_SVM_f1"] = incremental_f1
 
     start = time.time()
     df_kernel = pd.DataFrame(kernel_dataset)
