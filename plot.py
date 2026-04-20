@@ -5,6 +5,8 @@ import os
 
 
 def plot_globals(data: list[dict]) -> None:
+    os.makedirs("globals", exist_ok=True)
+
     i = 0
 
     x_ok = []
@@ -138,6 +140,8 @@ def plot_globals(data: list[dict]) -> None:
 
 
 def plot_locals(data: dict) -> None:
+    os.makedirs("locals", exist_ok=True)
+
     os.makedirs("locals/execution_time", exist_ok=True)
 
     y = data["execution_times"]
