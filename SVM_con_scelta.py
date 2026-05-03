@@ -201,7 +201,7 @@ for name in dataset_names:
     labels = list(map(lambda x: -1 if x <= lower + half else 1, labels))
     dataset.loc[:, columns[-1]] = labels
 
-    # dataset = dataset.sample(frac=1).reset_index(drop=True)
+    dataset = dataset.sample(frac=1, random_state=25).reset_index(drop=True)
     dataset.sort_values(by=dataset.columns.values[-1], inplace=True)
 
     # Kernel
@@ -282,8 +282,11 @@ for name in dataset_names:
     data["incremental_SVM_false_positive_rate"] = incremental_false_positive_rate
     data["incremental_SVM_f1"] = incremental_f1
 
-    start = time.time()
     df_kernel = pd.DataFrame(kernel_dataset)
+    df_kernel = df_kernel.sample(frac=1, random_state=25).reset_index(drop=True)
+    df_kernel.sort_values(by=df_kernel.columns.values[-1], inplace=True)
+
+    start = time.time()
     optimize(df_kernel[kernel_names].values, labels, None, True)
     end = time.time()
 
