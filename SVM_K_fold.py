@@ -129,17 +129,18 @@ def optimize(features, labels, selected, k, skip, ce):
         for i in range(len(database["weight"][0]))
     ]
 
-    execution_times += [sum(database["execution_time"]) / k]
-    iterations_number += [sum(database["iterations_number"]) / k]
-    objectives += [sum(database["objectives"]) / k]
-    kappa += [sum(database["kappa"]) / k]
+    execution_times += [database["execution_time"]]
+    iterations_number += [database["iterations_number"]]
+    objectives += [database["objectives"]]
+    kappa += [database["kappa"]]
 
-    incremental_recall += [sum(database["recall"]) / k]
-    incremental_precision += [sum(database["precision"]) / k]
-    incremental_accuracy += [sum(database["accuracy"]) / k]
-    incremental_false_positive_rate += [sum(database["false_positive_rate"]) / k]
-    incremental_f1 += [sum(database["f1"]) / k]
+    incremental_recall += [database["recall"]]
+    incremental_precision += [database["precision"]]
+    incremental_accuracy += [database["accuracy"]]
+    incremental_false_positive_rate += [database["false_positive_rate"]]
+    incremental_f1 += [database["f1"]]
 
+    # Qua da aggiungere le regole di scelta
     gradient = database["gradient"]
     gradient = [sum(g[i] for g in gradient) / k for i in range(len(gradient[0]))]
 
