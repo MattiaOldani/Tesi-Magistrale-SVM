@@ -1,0 +1,280 @@
+###################
+Analisi incremental
+###################
+
+Esecuzione con 3 fold
+Metrica sotto esame: RECALL
+Massima varianza registrata in 92 iterazioni: 0.0091
+Varianza registrata considerando tutti i valori delle iterazioni: 0.0106
+Metrica sotto esame: PRECISION
+Massima varianza registrata in 92 iterazioni: 0.0522
+Varianza registrata considerando tutti i valori delle iterazioni: 0.0275
+Metrica sotto esame: ACCURACY
+Massima varianza registrata in 92 iterazioni: 0.0029
+Varianza registrata considerando tutti i valori delle iterazioni: 0.0011
+Metrica sotto esame: FALSE_POSITIVE_RATE
+Massima varianza registrata in 92 iterazioni: 0.0039
+Varianza registrata considerando tutti i valori delle iterazioni: 0.0019
+Metrica sotto esame: F1
+Massima varianza registrata in 92 iterazioni: 0.0135
+Varianza registrata considerando tutti i valori delle iterazioni: 0.0069
+
+Esecuzione con 4 fold
+Metrica sotto esame: RECALL
+Massima varianza registrata in 92 iterazioni: 0.0060
+Varianza registrata considerando tutti i valori delle iterazioni: 0.0116
+Metrica sotto esame: PRECISION
+Massima varianza registrata in 92 iterazioni: 0.0456
+Varianza registrata considerando tutti i valori delle iterazioni: 0.0278
+Metrica sotto esame: ACCURACY
+Massima varianza registrata in 92 iterazioni: 0.0036
+Varianza registrata considerando tutti i valori delle iterazioni: 0.0016
+Metrica sotto esame: FALSE_POSITIVE_RATE
+Massima varianza registrata in 92 iterazioni: 0.0057
+Varianza registrata considerando tutti i valori delle iterazioni: 0.0027
+Metrica sotto esame: F1
+Massima varianza registrata in 92 iterazioni: 0.0132
+Varianza registrata considerando tutti i valori delle iterazioni: 0.0085
+
+Esecuzione con 5 fold
+Metrica sotto esame: RECALL
+Massima varianza registrata in 92 iterazioni: 0.0093
+Varianza registrata considerando tutti i valori delle iterazioni: 0.0129
+Metrica sotto esame: PRECISION
+Massima varianza registrata in 92 iterazioni: 0.0474
+Varianza registrata considerando tutti i valori delle iterazioni: 0.0294
+Metrica sotto esame: ACCURACY
+Massima varianza registrata in 92 iterazioni: 0.0038
+Varianza registrata considerando tutti i valori delle iterazioni: 0.0017
+Metrica sotto esame: FALSE_POSITIVE_RATE
+Massima varianza registrata in 92 iterazioni: 0.0067
+Varianza registrata considerando tutti i valori delle iterazioni: 0.0033
+Metrica sotto esame: F1
+Massima varianza registrata in 92 iterazioni: 0.0097
+Varianza registrata considerando tutti i valori delle iterazioni: 0.0074
+
+Esecuzione con 6 fold
+Metrica sotto esame: RECALL
+Massima varianza registrata in 2 iterazioni: 0.0026
+Varianza registrata considerando tutti i valori delle iterazioni: 0.0022
+Metrica sotto esame: PRECISION
+Massima varianza registrata in 2 iterazioni: 0.0012
+Varianza registrata considerando tutti i valori delle iterazioni: 0.0010
+Metrica sotto esame: ACCURACY
+Massima varianza registrata in 2 iterazioni: 0.0000
+Varianza registrata considerando tutti i valori delle iterazioni: 0.0000
+Metrica sotto esame: FALSE_POSITIVE_RATE
+Massima varianza registrata in 2 iterazioni: 0.0000
+Varianza registrata considerando tutti i valori delle iterazioni: 0.0000
+Metrica sotto esame: F1
+Massima varianza registrata in 2 iterazioni: 0.0025
+Varianza registrata considerando tutti i valori delle iterazioni: 0.0021
+
+Esecuzione con 7 fold
+Metrica sotto esame: RECALL
+Massima varianza registrata in 92 iterazioni: 0.0168
+Varianza registrata considerando tutti i valori delle iterazioni: 0.0173
+Metrica sotto esame: PRECISION
+Massima varianza registrata in 92 iterazioni: 0.0278
+Varianza registrata considerando tutti i valori delle iterazioni: 0.0188
+Metrica sotto esame: ACCURACY
+Massima varianza registrata in 92 iterazioni: 0.0018
+Varianza registrata considerando tutti i valori delle iterazioni: 0.0009
+Metrica sotto esame: FALSE_POSITIVE_RATE
+Massima varianza registrata in 92 iterazioni: 0.0021
+Varianza registrata considerando tutti i valori delle iterazioni: 0.0012
+Metrica sotto esame: F1
+Massima varianza registrata in 92 iterazioni: 0.0139
+Varianza registrata considerando tutti i valori delle iterazioni: 0.0110
+
+Esecuzione con 8 fold
+Metrica sotto esame: RECALL
+Massima varianza registrata in 92 iterazioni: 0.0097
+Varianza registrata considerando tutti i valori delle iterazioni: 0.0138
+Metrica sotto esame: PRECISION
+Massima varianza registrata in 92 iterazioni: 0.0338
+Varianza registrata considerando tutti i valori delle iterazioni: 0.0219
+Metrica sotto esame: ACCURACY
+Massima varianza registrata in 92 iterazioni: 0.0017
+Varianza registrata considerando tutti i valori delle iterazioni: 0.0009
+Metrica sotto esame: FALSE_POSITIVE_RATE
+Massima varianza registrata in 92 iterazioni: 0.0022
+Varianza registrata considerando tutti i valori delle iterazioni: 0.0012
+Metrica sotto esame: F1
+Massima varianza registrata in 92 iterazioni: 0.0113
+Varianza registrata considerando tutti i valori delle iterazioni: 0.0094
+
+Esecuzione con 9 fold
+Metrica sotto esame: RECALL
+Massima varianza registrata in 3 iterazioni: 0.0052
+Varianza registrata considerando tutti i valori delle iterazioni: 0.0046
+Metrica sotto esame: PRECISION
+Massima varianza registrata in 3 iterazioni: 0.0024
+Varianza registrata considerando tutti i valori delle iterazioni: 0.0021
+Metrica sotto esame: ACCURACY
+Massima varianza registrata in 3 iterazioni: 0.0001
+Varianza registrata considerando tutti i valori delle iterazioni: 0.0001
+Metrica sotto esame: FALSE_POSITIVE_RATE
+Massima varianza registrata in 3 iterazioni: 0.0000
+Varianza registrata considerando tutti i valori delle iterazioni: 0.0000
+Metrica sotto esame: F1
+Massima varianza registrata in 3 iterazioni: 0.0051
+Varianza registrata considerando tutti i valori delle iterazioni: 0.0046
+
+Esecuzione con 10 fold
+Metrica sotto esame: RECALL
+Massima varianza registrata in 2 iterazioni: 0.0056
+Varianza registrata considerando tutti i valori delle iterazioni: 0.0050
+Metrica sotto esame: PRECISION
+Massima varianza registrata in 2 iterazioni: 0.0043
+Varianza registrata considerando tutti i valori delle iterazioni: 0.0039
+Metrica sotto esame: ACCURACY
+Massima varianza registrata in 2 iterazioni: 0.0001
+Varianza registrata considerando tutti i valori delle iterazioni: 0.0001
+Metrica sotto esame: FALSE_POSITIVE_RATE
+Massima varianza registrata in 2 iterazioni: 0.0000
+Varianza registrata considerando tutti i valori delle iterazioni: 0.0000
+Metrica sotto esame: F1
+Massima varianza registrata in 2 iterazioni: 0.0060
+Varianza registrata considerando tutti i valori delle iterazioni: 0.0054
+
+#############
+Analisi total
+#############
+
+Esecuzione con 3 fold
+Metrica sotto esame: RECALL
+Massima varianza registrata in 1 iterazioni: 0.1727
+Varianza registrata considerando tutti i valori delle iterazioni: 0.1151
+Metrica sotto esame: PRECISION
+Massima varianza registrata in 1 iterazioni: 0.1418
+Varianza registrata considerando tutti i valori delle iterazioni: 0.0946
+Metrica sotto esame: ACCURACY
+Massima varianza registrata in 1 iterazioni: 0.0391
+Varianza registrata considerando tutti i valori delle iterazioni: 0.0261
+Metrica sotto esame: FALSE_POSITIVE_RATE
+Massima varianza registrata in 1 iterazioni: 0.0326
+Varianza registrata considerando tutti i valori delle iterazioni: 0.0217
+Metrica sotto esame: F1
+Massima varianza registrata in 1 iterazioni: 0.1376
+Varianza registrata considerando tutti i valori delle iterazioni: 0.0917
+
+Esecuzione con 4 fold
+Metrica sotto esame: RECALL
+Massima varianza registrata in 1 iterazioni: 0.0950
+Varianza registrata considerando tutti i valori delle iterazioni: 0.0712
+Metrica sotto esame: PRECISION
+Massima varianza registrata in 1 iterazioni: 0.1341
+Varianza registrata considerando tutti i valori delle iterazioni: 0.1006
+Metrica sotto esame: ACCURACY
+Massima varianza registrata in 1 iterazioni: 0.0340
+Varianza registrata considerando tutti i valori delle iterazioni: 0.0255
+Metrica sotto esame: FALSE_POSITIVE_RATE
+Massima varianza registrata in 1 iterazioni: 0.0468
+Varianza registrata considerando tutti i valori delle iterazioni: 0.0351
+Metrica sotto esame: F1
+Massima varianza registrata in 1 iterazioni: 0.0940
+Varianza registrata considerando tutti i valori delle iterazioni: 0.0705
+
+Esecuzione con 5 fold
+Metrica sotto esame: RECALL
+Massima varianza registrata in 1 iterazioni: 0.0783
+Varianza registrata considerando tutti i valori delle iterazioni: 0.0626
+Metrica sotto esame: PRECISION
+Massima varianza registrata in 1 iterazioni: 0.1383
+Varianza registrata considerando tutti i valori delle iterazioni: 0.1106
+Metrica sotto esame: ACCURACY
+Massima varianza registrata in 1 iterazioni: 0.0383
+Varianza registrata considerando tutti i valori delle iterazioni: 0.0306
+Metrica sotto esame: FALSE_POSITIVE_RATE
+Massima varianza registrata in 1 iterazioni: 0.0449
+Varianza registrata considerando tutti i valori delle iterazioni: 0.0359
+Metrica sotto esame: F1
+Massima varianza registrata in 1 iterazioni: 0.1110
+Varianza registrata considerando tutti i valori delle iterazioni: 0.0888
+
+Esecuzione con 6 fold
+Metrica sotto esame: RECALL
+Massima varianza registrata in 1 iterazioni: 0.0405
+Varianza registrata considerando tutti i valori delle iterazioni: 0.0337
+Metrica sotto esame: PRECISION
+Massima varianza registrata in 1 iterazioni: 0.1363
+Varianza registrata considerando tutti i valori delle iterazioni: 0.1136
+Metrica sotto esame: ACCURACY
+Massima varianza registrata in 1 iterazioni: 0.0372
+Varianza registrata considerando tutti i valori delle iterazioni: 0.0310
+Metrica sotto esame: FALSE_POSITIVE_RATE
+Massima varianza registrata in 1 iterazioni: 0.0461
+Varianza registrata considerando tutti i valori delle iterazioni: 0.0384
+Metrica sotto esame: F1
+Massima varianza registrata in 1 iterazioni: 0.0900
+Varianza registrata considerando tutti i valori delle iterazioni: 0.0750
+
+Esecuzione con 7 fold
+Metrica sotto esame: RECALL
+Massima varianza registrata in 1 iterazioni: 0.0418
+Varianza registrata considerando tutti i valori delle iterazioni: 0.0358
+Metrica sotto esame: PRECISION
+Massima varianza registrata in 1 iterazioni: 0.1158
+Varianza registrata considerando tutti i valori delle iterazioni: 0.0993
+Metrica sotto esame: ACCURACY
+Massima varianza registrata in 1 iterazioni: 0.0318
+Varianza registrata considerando tutti i valori delle iterazioni: 0.0272
+Metrica sotto esame: FALSE_POSITIVE_RATE
+Massima varianza registrata in 1 iterazioni: 0.0400
+Varianza registrata considerando tutti i valori delle iterazioni: 0.0343
+Metrica sotto esame: F1
+Massima varianza registrata in 1 iterazioni: 0.0836
+Varianza registrata considerando tutti i valori delle iterazioni: 0.0716
+
+Esecuzione con 8 fold
+Metrica sotto esame: RECALL
+Massima varianza registrata in 1 iterazioni: 0.0228
+Varianza registrata considerando tutti i valori delle iterazioni: 0.0199
+Metrica sotto esame: PRECISION
+Massima varianza registrata in 1 iterazioni: 0.1106
+Varianza registrata considerando tutti i valori delle iterazioni: 0.0967
+Metrica sotto esame: ACCURACY
+Massima varianza registrata in 1 iterazioni: 0.0398
+Varianza registrata considerando tutti i valori delle iterazioni: 0.0348
+Metrica sotto esame: FALSE_POSITIVE_RATE
+Massima varianza registrata in 1 iterazioni: 0.0493
+Varianza registrata considerando tutti i valori delle iterazioni: 0.0432
+Metrica sotto esame: F1
+Massima varianza registrata in 1 iterazioni: 0.0763
+Varianza registrata considerando tutti i valori delle iterazioni: 0.0668
+
+Esecuzione con 9 fold
+Metrica sotto esame: RECALL
+Massima varianza registrata in 1 iterazioni: 0.0254
+Varianza registrata considerando tutti i valori delle iterazioni: 0.0226
+Metrica sotto esame: PRECISION
+Massima varianza registrata in 1 iterazioni: 0.0673
+Varianza registrata considerando tutti i valori delle iterazioni: 0.0599
+Metrica sotto esame: ACCURACY
+Massima varianza registrata in 1 iterazioni: 0.0134
+Varianza registrata considerando tutti i valori delle iterazioni: 0.0119
+Metrica sotto esame: FALSE_POSITIVE_RATE
+Massima varianza registrata in 1 iterazioni: 0.0171
+Varianza registrata considerando tutti i valori delle iterazioni: 0.0152
+Metrica sotto esame: F1
+Massima varianza registrata in 1 iterazioni: 0.0465
+Varianza registrata considerando tutti i valori delle iterazioni: 0.0414
+
+Esecuzione con 10 fold
+Metrica sotto esame: RECALL
+Massima varianza registrata in 1 iterazioni: 0.0263
+Varianza registrata considerando tutti i valori delle iterazioni: 0.0236
+Metrica sotto esame: PRECISION
+Massima varianza registrata in 1 iterazioni: 0.0884
+Varianza registrata considerando tutti i valori delle iterazioni: 0.0795
+Metrica sotto esame: ACCURACY
+Massima varianza registrata in 1 iterazioni: 0.0305
+Varianza registrata considerando tutti i valori delle iterazioni: 0.0275
+Metrica sotto esame: FALSE_POSITIVE_RATE
+Massima varianza registrata in 1 iterazioni: 0.0382
+Varianza registrata considerando tutti i valori delle iterazioni: 0.0344
+Metrica sotto esame: F1
+Massima varianza registrata in 1 iterazioni: 0.0671
+Varianza registrata considerando tutti i valori delle iterazioni: 0.0604
+
