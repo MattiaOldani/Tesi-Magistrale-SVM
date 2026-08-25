@@ -1,22 +1,24 @@
-import gurobipy as gp
-from joblib import Parallel, delayed
 import json
 import math
-import numpy as np
 import os
+import sys
+import time
+
+import gurobipy as gp
+import numpy as np
 import pandas as pd
+from joblib import Parallel, delayed
 from rules import (
-    SelectionRule,
     BetterMinimizeNegativeFeaturesSR,
     MaximizeMetricSR,
     MeanAndStdGradientSR,
     MedianGradientSR,
     MinimizeMetricSR,
     MinimizeNegativeFeaturesSR,
+    SelectionRule,
 )
-from scipy.io import arff
-import sys
-import time
+
+# from scipy.io import arff
 
 
 def run_experiment(configuration):
@@ -92,7 +94,7 @@ def run_experiment(configuration):
 
     def ML_things(model, to_test: list[tuple]):
         weights = [var.X for var in model.getVars() if var.VarName.startswith("w")]
-        b = [var.X for var in model.getVars() if var.VarName.startswith("b")][0]
+        b = next(var.X for var in model.getVars() if var.VarName.startswith("b"))
 
         TP, FP, TN, FN = 0, 0, 0, 0
 
