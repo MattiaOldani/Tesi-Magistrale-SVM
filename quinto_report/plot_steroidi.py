@@ -1,0 +1,77 @@
+import json
+import os
+import shutil
+import sys
+
+import matplotlib.pyplot as plt
+
+METRICS = ["recall", "precision", "accuracy", "FPR", "f1", "total_execution_time"]
+
+ROOT = "risultati_steroidi"
+
+COLORS = {"svm": "tab:blue", "svc": "tab:green", "hybrid": "tab:orange"}
+
+
+def base_rule_label(row):
+    rule = row["rule"]
+    if rule == "mean_and_std":
+        return f"{rule}_{row['lambda']}"
+    return rule
+
+
+def rule_label(row):
+    if row["type"] == "svc":
+        return "svc"
+    return f"{base_rule_label(row)}_{row['type']}"
+
+
+def final_value(value):
+    return value[-1] if isinstance(value, list) else value
+
+
+def plot_fold(rows, k):
+    fold_root = f"{ROOT}/{k}_fold"
+    os.makedirs(fold_root, exist_ok=True)
+
+    for metric in METRICS:
+        ordered = sorted(
+            rows, key=lambda row: (final_value(row[metric]), rule_label(row))
+        )
+
+        labels = [rule_label(row) for row in ordered]
+        values = [final_value(row[metric]) for row in ordered]
+        colors = [COLORS[row["type"]] for row in ordered]
+
+        plt.figure(figsize=(max(10, len(labels) * 0.4), 6))
+        plt.bar(range(len(labels)), values, color=colors)
+        plt.xticks(
+            range(len(labels)), labels, rotation=45, ha="right", rotation_mode="anchor"
+        )
+        plt.subplots_adjust(bottom=0.35)
+
+        if metric != "total_execution_time":
+            plt.ylim([0, 1.1])
+            plt.yticks([i / 10 for i in range(12)])
+
+        plt.title(f"Valori di '{metric}' in {k}-fold (SVM, SVC, ibrida)")
+        plt.savefig(f"{fold_root}/{metric}.svg")
+
+        plt.close()
+
+
+def main():
+    name = sys.argv[-1]
+    with open(f"steroidi_{name}.json") as f:
+        results = json.load(f)
+
+    shutil.rmtree(ROOT, ignore_errors=True)
+    os.makedirs(ROOT, exist_ok=True)
+
+    ks = sorted({row["K_fold"] for row in results})
+    for k in ks:
+        rows = [row for row in results if row["K_fold"] == k]
+        plot_fold(rows, k)
+
+
+if __name__ == "__main__":
+    main()
