@@ -32,8 +32,8 @@ def run_experiment_hybrid(configuration):
     same role, since both are the KKT multiplier on the margin constraint of
     the same soft-margin dual."""
 
-    name = "cancer.csv"
-    dataset = pd.read_csv(name)
+    name = sys.argv[-1]
+    dataset = pd.read_csv(f"{name}.csv")
 
     dataset = dataset.sample(frac=1, random_state=25).reset_index(drop=True)
     dataset.sort_values(by=dataset.columns.values[-1], inplace=True)
@@ -43,6 +43,7 @@ def run_experiment_hybrid(configuration):
 
     raw_base_features = dataset[base_columns].to_numpy(dtype=float)
     labels = dataset[columns[-1]].to_numpy()
+    labels = np.where(labels == labels.min(), -1, 1)
 
     add_initial = configuration.get("add_initial", False)
     k = configuration["k"]

@@ -31,6 +31,7 @@ def load_dataset():
     columns = dataset.columns.values
     features = dataset[columns[:-1]].to_numpy(dtype=float)
     labels = dataset[columns[-1]].to_numpy()
+    labels = np.where(labels == labels.min(), -1, 1)
 
     return features, labels
 
