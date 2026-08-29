@@ -208,7 +208,7 @@ def run_experiment(configuration):
 
             # Objective
             model.setObjective(
-                0.5 * gp.quicksum(wi * wi for wi in w) + slack.sum(),
+                0.5 * gp.quicksum(wi * wi for wi in w.values()) + slack.sum(),
                 gp.GRB.MINIMIZE,
             )
 
