@@ -7,7 +7,7 @@ import matplotlib.pyplot as plt
 
 METRICS = ["recall", "precision", "accuracy", "FPR", "f1", "total_execution_time"]
 
-ROOT = "risultati_steroidi"
+RESULTS_DIRNAME = "risultati_steroidi"
 
 COLORS = {"svm": "tab:blue", "svc": "tab:green", "hybrid": "tab:orange"}
 
@@ -29,8 +29,8 @@ def final_value(value):
     return value[-1] if isinstance(value, list) else value
 
 
-def plot_fold(rows, k):
-    fold_root = f"{ROOT}/{k}_fold"
+def plot_fold(rows, k, root):
+    fold_root = f"{root}/{k}_fold"
     os.makedirs(fold_root, exist_ok=True)
 
     for metric in METRICS:
@@ -64,13 +64,14 @@ def main():
     with open(f"steroidi_{name}.json") as f:
         results = json.load(f)
 
-    shutil.rmtree(ROOT, ignore_errors=True)
-    os.makedirs(ROOT, exist_ok=True)
+    root = f"{name}/{RESULTS_DIRNAME}"
+    shutil.rmtree(root, ignore_errors=True)
+    os.makedirs(root, exist_ok=True)
 
     ks = sorted({row["K_fold"] for row in results})
     for k in ks:
         rows = [row for row in results if row["K_fold"] == k]
-        plot_fold(rows, k)
+        plot_fold(rows, k, root)
 
 
 if __name__ == "__main__":

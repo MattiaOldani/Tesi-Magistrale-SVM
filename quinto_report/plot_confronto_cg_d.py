@@ -7,7 +7,7 @@ import matplotlib.pyplot as plt
 
 METRICS = ["recall", "precision", "accuracy", "FPR", "f1", "total_execution_time"]
 
-ROOT = "risultati"
+RESULTS_DIRNAME = "risultati_cg_d"
 
 
 def rule_label(row):
@@ -24,8 +24,8 @@ def final_value(value):
     return value[-1] if isinstance(value, list) else value
 
 
-def plot_fold(svm_rows, svc_row, k):
-    fold_root = f"{ROOT}/{k}_fold"
+def plot_fold(svm_rows, svc_row, k, root):
+    fold_root = f"{root}/{k}_fold"
     os.makedirs(fold_root, exist_ok=True)
 
     all_rows = svm_rows + [svc_row]
@@ -60,8 +60,9 @@ def main():
     with open(f"confronto_{name}.json") as f:
         results = json.load(f)
 
-    shutil.rmtree(ROOT, ignore_errors=True)
-    os.makedirs(ROOT, exist_ok=True)
+    root = f"{name}/{RESULTS_DIRNAME}"
+    shutil.rmtree(root, ignore_errors=True)
+    os.makedirs(root, exist_ok=True)
 
     ks = sorted({row["K_fold"] for row in results})
     for k in ks:
@@ -70,7 +71,7 @@ def main():
             row for row in results if row["type"] == "svc" and row["K_fold"] == k
         )
 
-        plot_fold(svm_rows, svc_row, k)
+        plot_fold(svm_rows, svc_row, k, root)
 
 
 if __name__ == "__main__":

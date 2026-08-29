@@ -14,7 +14,7 @@ from matplotlib.ticker import MaxNLocator
 PAIR_METRICS = ["recall", "precision", "accuracy", "FPR", "f1", "execution_times"]
 SCALAR_METRICS = ["weight_distance", "cosine_similarity", "prediction_agreement"]
 
-ROOT = "risultati_solver"
+RESULTS_DIRNAME = "risultati_solver"
 
 
 def rule_label(row):
@@ -141,15 +141,16 @@ def main():
     with open(f"solver_{name}.json") as f:
         results = json.load(f)
 
-    shutil.rmtree(ROOT, ignore_errors=True)
-    os.makedirs(ROOT, exist_ok=True)
+    root = f"{name}/{RESULTS_DIRNAME}"
+    shutil.rmtree(root, ignore_errors=True)
+    os.makedirs(root, exist_ok=True)
 
     ks = sorted({row["K_fold"] for row in results})
     for k in ks:
-        os.makedirs(f"{ROOT}/{k}_fold", exist_ok=True)
+        os.makedirs(f"{root}/{k}_fold", exist_ok=True)
 
     Parallel(n_jobs=8, verbose=10)(
-        delayed(plot_row)(row, f"{ROOT}/{row['K_fold']}_fold") for row in results
+        delayed(plot_row)(row, f"{root}/{row['K_fold']}_fold") for row in results
     )
 
 
