@@ -89,6 +89,7 @@ class MedianGradientSR(SelectionRule):
         gradient = database["gradient"]
 
         def get_median(ll: list[float]) -> float:
+            ll = sorted(ll)
             if len(ll) % 2 == 1:
                 return ll[len(ll) // 2]
 

@@ -28,6 +28,22 @@ from sklearn.svm import SVC
 # folds ran fully independent (pure K-fold CV, just to check for unlucky
 # splits); here the whole point is comparing which combination rule steers
 # the incremental selection best.
+#
+# Same fixes as 01/02 (found while working on
+# iterazioni/04_confronto_SVM_motore_SVC), carried over here:
+#   - bias bug: addVar(name="b") without an explicit lb defaults to LB=0
+#     in Gurobi, silently forcing the intercept to be non-negative.
+#     solve_primal below gives the whole variable vector lb=-GRB.INFINITY.
+#   - Python-loop overhead: the candidate kernel matrix, the gradient, and
+#     the growing feature set are all vectorized (numpy/MVar) instead of a
+#     dict-of-columns, a candidates x train_rows Python double loop, and
+#     a pandas .insert()/.copy() every CG iteration.
+#   - per-fold StandardScaler before the kernel expansion (fit on train
+#     rows only) - unscaled kernel columns (products x_i*x_j) can have a
+#     magnitude range spanning ~1e10, pushing the barrier solver into
+#     border-line-conditioned, environment-sensitive territory.
+
+SOLVE_TIME_LIMIT = 15  # secondi, per singolo solve
 
 
 def load_dataset(name):
@@ -58,38 +74,61 @@ def evaluate(y_true, y_prediction):
     return recall, precision, accuracy, fpr, f1
 
 
+def build_kernel_matrix(base_columns, base_features):
+    """base_features: (n_rows, n_base) array, already scaled for the fold
+    it belongs to. Returns (names, matrix) where matrix is (n_rows,
+    n_candidates), columns in a fixed i<=j order over base_columns - same
+    order for every fold, so a candidate's index means the same feature
+    pair in every fold even though its values differ fold to fold.
+    Vectorized (np.triu_indices + broadcasting) instead of a Python loop
+    building one column at a time into a dict."""
+    idx_i, idx_j = np.triu_indices(len(base_columns))
+    scale = np.where(idx_i == idx_j, 1.0, math.sqrt(2))
+    matrix = scale * base_features[:, idx_i] * base_features[:, idx_j]
+    names = [
+        f"{base_columns[i].strip()}#{base_columns[j].strip()}"
+        for i, j in zip(idx_i.tolist(), idx_j.tolist())
+    ]
+    return names, matrix
+
+
 def solve_primal(train_features, train_labels):
+    """Rebuilt from scratch every fold/CG iteration. Model construction is
+    vectorized via addMVar + a single matrix constraint (bias folded in as
+    an extra all-ones column of the coefficient matrix) instead of a
+    per-row quicksum loop - was O(n_rows * n_features) in pure Python per
+    call, O(n_rows * n_features_final^2) cumulated over a whole run."""
     model = gp.Model("SVM_regole")
     model.setParam("Threads", 1)
     model.setParam("OutputFlag", 0)
     model.setParam("Method", 2)
     model.setParam("Crossover", 0)
+    model.setParam("TimeLimit", SOLVE_TIME_LIMIT)
     model.setParam("LogFile", os.devnull)
 
-    w = model.addVars(train_features.shape[1], lb=-gp.GRB.INFINITY, name="w")
-    b = model.addVar(name="b")
-    slack = model.addVars(train_features.shape[0], lb=0.0, name="slack")
+    n_rows, n = train_features.shape
+    vars_all = model.addMVar(n + 1, lb=-gp.GRB.INFINITY, name="wb")
+    w = vars_all[:n]
+    slack = model.addMVar(n_rows, lb=0.0, name="slack")
 
-    constrs = []
-    for t, (feature, label) in enumerate(zip(train_features, train_labels)):
-        constrs += [
-            model.addConstr(
-                label * (gp.quicksum(w[j] * feature[j] for j in range(len(w))) + b)
-                >= 1 - slack[t],
-                name=f"hyperplane_{t}",
-            )
-        ]
-
-    model.setObjective(
-        0.5 * gp.quicksum(wi * wi for wi in w.values()) + slack.sum(),
-        gp.GRB.MINIMIZE,
+    # bias's coefficient in the constraint is label_t (same as w_j's
+    # coefficient is label_t * feature_tj) - folded in as an extra
+    # all-ones column of the base feature matrix, so vars_all[n] is b.
+    coeff_matrix = train_labels[:, None] * np.hstack(
+        [train_features, np.ones((n_rows, 1))]
     )
+    constr = model.addConstr(coeff_matrix @ vars_all >= 1 - slack, name="hyperplane")
+
+    model.setObjective(0.5 * (w @ w) + slack.sum(), gp.GRB.MINIMIZE)
 
     model.optimize()
 
-    weights = [w[j].X for j in range(len(w))]
-    bias = b.X
-    dual_multiplier = [constr.Pi for constr in constrs]
+    if model.Status != gp.GRB.OPTIMAL:
+        return None, None, None, model.Runtime, None
+
+    weights = vars_all.X[:n]
+    bias = vars_all.X[n]
+    dual_multiplier = constr.Pi
 
     return weights, bias, model.ObjVal, model.Runtime, dual_multiplier
 
@@ -115,108 +154,106 @@ def run_svm(configuration):
 
     dataset = load_dataset(name)
     columns = dataset.columns.values
-    n_features = len(columns) - 1
+    base_columns = columns[:-1]
+    n_features = len(base_columns)
 
+    raw_base_features = dataset[base_columns].to_numpy(dtype=float)
     labels = dataset[columns[-1]].to_numpy()
     n_negative = int(np.sum(labels == -1))
     n_positive = int(np.sum(labels == 1))
 
-    kernel_names = []
-    kernel_columns = {}
-    for i in range(n_features):
-        for j in range(i, n_features):
-            m = 1 if i == j else math.sqrt(2)
-            kname = f"{columns[i].strip()}#{columns[j].strip()}"
-            kernel_names += [kname]
-            kernel_columns[kname] = (
-                m * dataset[columns[i]].to_numpy() * dataset[columns[j]].to_numpy()
-            )
-
-    selected = [0 for _ in range(len(kernel_names))]
     splits = list(k_fold_splits(n_negative, n_positive, k))
 
+    # Standardize per fold (scaler fit on that fold's train rows only - no
+    # leakage), then build that fold's full candidate kernel matrix once.
+    kernel_names = None
+    scaled_base_by_fold = []
+    kernel_matrix_by_fold = []
+    for train_idx, _ in splits:
+        scaler = StandardScaler()
+        scaler.fit(raw_base_features[train_idx])
+        scaled = scaler.transform(raw_base_features)
+        scaled_base_by_fold += [scaled]
+        names, matrix = build_kernel_matrix(base_columns, scaled)
+        kernel_names = names
+        kernel_matrix_by_fold += [matrix]
+
+    n_candidates = len(kernel_names)  # type: ignore
+    selected = [0] * n_candidates
+
+    metrics = ["objectives", "gurobi_times", "recall", "precision", "accuracy", "FPR", "f1"]
     data = {
         "K_fold": k,
         "rule": rule.get_description(),
         "lambda": lambda_value,
         "feature_initial_number": n_features,
-        "kernel_dimension": len(kernel_names),
+        "kernel_dimension": n_candidates,
         "dataset_dimension": len(dataset),
-        "objectives": [],
-        "gurobi_times": [],
-        "recall": [],
-        "precision": [],
-        "accuracy": [],
-        "FPR": [],
-        "f1": [],
     }
+    for metric in metrics:
+        data[metric] = []
+
+    # Growing per-fold feature matrix - a plain numpy array with the
+    # selected candidate appended each CG iteration, not a pandas
+    # DataFrame rebuilt with .insert()/.copy() every iteration.
+    current_features_by_fold = [scaled_base_by_fold[i].copy() for i in range(k)]
 
     added = 0
+    failed = False
     wall_start = time.time()
     while sum(selected) <= len(selected):
-        columns = dataset.columns.values
-        features = dataset[columns[:-1]].to_numpy(dtype=float)
-        labels = dataset[columns[-1]].to_numpy()
+        fold_gradients = [None] * k
+        iter_metrics = {metric: [] for metric in metrics}
+        iteration_failed = False
 
-        fold_objectives = []
-        fold_times = []
-        fold_recall = []
-        fold_precision = []
-        fold_accuracy = []
-        fold_fpr = []
-        fold_f1 = []
-        fold_gradients = []
-
-        for train_idx, test_idx in splits:
-            train_features = features[train_idx]
+        for fold_i, (train_idx, test_idx) in enumerate(splits):
+            train_features = current_features_by_fold[fold_i][train_idx]
             train_labels = labels[train_idx]
-            test_features = features[test_idx]
+            test_features = current_features_by_fold[fold_i][test_idx]
             test_labels = labels[test_idx]
 
-            weights, bias, objective, gurobi_time, dual_multiplier = solve_primal(
+            weights, bias, objective, gurobi_time, dual = solve_primal(
                 train_features, train_labels
             )
+            if weights is None:
+                iteration_failed = True
+                break
 
             predictions = np.where(test_features @ weights + bias >= 0, 1, -1)
             recall, precision, accuracy, fpr, f1 = evaluate(test_labels, predictions)
 
-            fold_objectives += [objective]
-            fold_times += [gurobi_time]
-            fold_recall += [recall]
-            fold_precision += [precision]
-            fold_accuracy += [accuracy]
-            fold_fpr += [fpr]
-            fold_f1 += [f1]
+            iter_metrics["objectives"] += [objective]
+            iter_metrics["gurobi_times"] += [gurobi_time]
+            iter_metrics["recall"] += [recall]
+            iter_metrics["precision"] += [precision]
+            iter_metrics["accuracy"] += [accuracy]
+            iter_metrics["FPR"] += [fpr]
+            iter_metrics["f1"] += [f1]
 
-            gradient = [
-                -sum(
-                    train_labels[t]
-                    * dual_multiplier[t]
-                    * kernel_columns[kname][train_idx[t]]
-                    for t in range(len(train_idx))
-                )
-                for kname in kernel_names
-            ]
-            fold_gradients += [gradient]
+            # Vectorized gradient: one matrix-vector product per fold
+            # instead of a candidates x train_rows Python double loop.
+            gradient = (
+                -(train_labels * dual) @ kernel_matrix_by_fold[fold_i][train_idx, :]
+            )
+            fold_gradients[fold_i] = gradient.tolist()
 
-        data["objectives"] += [sum(fold_objectives) / k]
-        data["gurobi_times"] += [sum(fold_times) / k]
-        data["recall"] += [sum(fold_recall) / k]
-        data["precision"] += [sum(fold_precision) / k]
-        data["accuracy"] += [sum(fold_accuracy) / k]
-        data["FPR"] += [sum(fold_fpr) / k]
-        data["f1"] += [sum(fold_f1) / k]
+        if iteration_failed:
+            failed = True
+            break
+
+        for metric in metrics:
+            data[metric] += [sum(iter_metrics[metric]) / k]
 
         gradient = rule.get_best_gradient(
             {
                 "gradient": fold_gradients,
                 "lambda": lambda_value,
-                "recall": fold_recall,
-                "precision": fold_precision,
-                "accuracy": fold_accuracy,
-                "FPR": fold_fpr,
-                "f1": fold_f1,
-                "objectives": fold_objectives,
+                "recall": iter_metrics["recall"],
+                "precision": iter_metrics["precision"],
+                "accuracy": iter_metrics["accuracy"],
+                "FPR": iter_metrics["FPR"],
+                "f1": iter_metrics["f1"],
+                "objectives": iter_metrics["objectives"],
             }
         )
 
@@ -235,14 +272,19 @@ def run_svm(configuration):
 
         selected[index] = 1
         added += 1
-        kname = kernel_names[index]
-        dataset.insert(0, kname, kernel_columns[kname])
-        dataset = dataset.copy()
+
+        for fold_i in range(k):
+            new_column = kernel_matrix_by_fold[fold_i][:, index]
+            current_features_by_fold[fold_i] = np.hstack(
+                [current_features_by_fold[fold_i], new_column[:, None]]
+            )
     wall_time = time.time() - wall_start
 
     data["total_wall_time"] = wall_time
     data["new_feature_number"] = added
     data["final_feature_number"] = n_features + added
+    data["failed"] = failed
+    data["failed_at_added"] = added if failed else None
 
     return data
 

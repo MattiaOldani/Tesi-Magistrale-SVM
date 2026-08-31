@@ -8,6 +8,7 @@ import matplotlib
 matplotlib.use("Agg")
 
 import matplotlib.pyplot as plt
+from joblib import Parallel, delayed
 
 COMMON_METRICS = ["recall", "precision", "accuracy", "FPR", "f1", "total_wall_time"]
 # Not comparable to SVC (SVC doesn't optimize this primal objective at all).
@@ -28,6 +29,21 @@ def final_value(value):
     return value[-1] if isinstance(value, list) else value
 
 
+def is_higher_better(metric):
+    return metric not in ("FPR", "total_wall_time", "objectives")
+
+
+def non_failed(rows):
+    """Drop rows whose CG loop was cut short by a numeric failure - a
+    truncated run didn't actually produce a finished result, so it
+    shouldn't be eligible as the "best" rule for a K (e.g. a low
+    total_wall_time from stopping early looks fast but isn't real). Falls
+    back to the failed rows only if a K has no successful run at all, so a
+    plot point still exists rather than crashing."""
+    ok_rows = [r for r in rows if not r.get("failed", False)]
+    return ok_rows if ok_rows else rows
+
+
 def plot_fold(svm_rows, svc_row, k, root):
     """Same final-value-per-config bar chart as
     report/quinto_report/plot_confronto_cg_d.py - one bar per rule, plus
@@ -40,7 +56,11 @@ def plot_fold(svm_rows, svc_row, k, root):
     for metric, rows in [(m, all_rows) for m in COMMON_METRICS] + [
         (m, svm_rows) for m in SVM_ONLY_METRICS
     ]:
-        ordered = sorted(rows, key=lambda row: (final_value(row[metric]), rule_label(row)))
+        ordered = sorted(
+            rows,
+            key=lambda row: (final_value(row[metric]), rule_label(row)),
+            reverse=is_higher_better(metric),
+        )
 
         labels = [rule_label(row) for row in ordered]
         values = [final_value(row[metric]) for row in ordered]
@@ -72,7 +92,7 @@ def plot_overview(root, svm_results, svc_results):
 
         best_per_k = []
         for k in ks:
-            rows = [row for row in svm_results if row["K_fold"] == k]
+            rows = non_failed([row for row in svm_results if row["K_fold"] == k])
             best = sorted(rows, key=lambda row: final_value(row[metric]), reverse=reverse)[0]
             best_per_k += [best]
 
@@ -108,15 +128,28 @@ def main():
     svm_results = results["svm"]
     svc_results = results["svc"]
 
+    for row in svm_results:
+        if row.get("failed"):
+            print(
+                f"!!! ATTENZIONE: '{name}' K={row['K_fold']} rule={rule_label(row)} - "
+                f"solve_primal non ha raggiunto OPTIMAL "
+                f"(failed_at_added={row.get('failed_at_added')}), run troncata !!!"
+            )
+
     root = RESULTS_DIRNAME
     shutil.rmtree(root, ignore_errors=True)
     os.makedirs(root, exist_ok=True)
 
     ks = sorted({row["K_fold"] for row in svm_results})
-    for k in ks:
-        svm_rows = [row for row in svm_results if row["K_fold"] == k]
-        svc_row = next(row for row in svc_results if row["K_fold"] == k)
-        plot_fold(svm_rows, svc_row, k, root)
+    Parallel(n_jobs=8, verbose=10)(
+        delayed(plot_fold)(
+            [row for row in svm_results if row["K_fold"] == k],
+            next(r for r in svc_results if r["K_fold"] == k),
+            k,
+            root,
+        )
+        for k in ks
+    )
 
     plot_overview(root, svm_results, svc_results)
 
