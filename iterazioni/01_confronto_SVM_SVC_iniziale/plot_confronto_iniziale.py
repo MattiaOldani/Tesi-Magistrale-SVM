@@ -73,6 +73,12 @@ def main():
 
     svm, svc = results["svm"], results["svc"]
 
+    if svm.get("failed"):
+        print(
+            f"!!! ATTENZIONE: '{name}' - solve_primal non ha raggiunto OPTIMAL "
+            f"(failed_at_added={svm.get('failed_at_added')}), run troncata !!!"
+        )
+
     root = RESULTS_DIRNAME
     os.makedirs(root, exist_ok=True)
 
