@@ -7,6 +7,23 @@
   ]
 ]
 
+= Dataset
+
+#align(center)[
+  #table(
+    columns: 4,
+    align: left,
+    [*dataset*], [*punti*], [*feature*], [*note*],
+    [`cancer`], [569], [30], [binario, moderatamente sbilanciato],
+    [`churn`], [3150], [13], [fortemente sbilanciato],
+    [`german`], [1000], [24], [binario],
+    [`ionosphere`], [351], [34], [binario],
+    [`sonar`], [208], [60], [binario, poche righe],
+  )
+]
+
+Tutti e cinque i dataset sono problemi di classificazione binaria, scelti per coprire situazioni diverse (bilanciamento delle classi, numero di feature rispetto al numero di punti) su cui confrontare SVM incrementale e SVC di riferimento nelle sezioni seguenti.
+
 = La SVM primale con column generation
 
 == Formulazione del modello
@@ -67,11 +84,21 @@ Quando il gradiente viene calcolato su *più fold simultanei* (vedi @sec-regole)
 
 = Estensioni al modello base
 
-== Scaler e K-fold
+== Scaler, K-fold e protocollo di valutazione
 
 Al modello base sono state aggiunte due componenti standard, necessarie per qualunque confronto:
 - uno `StandardScaler` (media 0, varianza 1), adattato SOLO sui dati di training di ogni fold e poi applicato sia a training che a test, evitando che l'informazione sulla scala dei dati di test filtri nella fase di training;
 - una validazione a *K-fold*, con $K in {3, ..., 10}$. Lo split in fold non è lo `StratifiedKFold` di scikit-learn, ma un partizionamento fatto contando separatamente i punti della classe negativa e della classe positiva (dataset ordinato per etichetta) e assegnandoli a turno agli stessi $K$ blocchi - equivalente nello spirito a una stratificazione, ma con un'implementazione diretta che va preservata per la riproducibilità dei numeri di tesi.
+
+Questa infrastruttura è quella che ha permesso di iniziare i test di confronto delle sezioni seguenti.
+
+=== Protocollo di valutazione
+
+Per ogni combinazione di iperparametri (o di regola/motore, nelle iterazioni precedenti) e per ogni $K in {3,...,10}$, si esegue la CG in ensemble sui $K$ fold e si registrano, mediate sui $K$ fold, 7 metriche di qualità (recall, precision, accuracy, FPR, f1, balanced accuracy, MCC) più il tempo totale (`total_wall_time`). Il riferimento di paragone è sempre *SVC_KT*: `sklearn.svm.SVC` con lo stesso kernel quadratico esplicito $(x^T z)^2$ ma senza selezione (usa tutte le colonne), valutato sugli stessi fold e - convenzione mantenuta per tutte le iterazioni - alla stessa $C$ della SVM con cui viene confrontato (SVC_KT non ha $lambda$, non essendo una column generation).
+
+*Criterio di scelta*: una combinazione "sopravvive" se batte SVC_KT su TUTTE le metriche di qualità insieme, sulla maggioranza dei $K$ testati; tra le sopravvissute vince quella con il `total_wall_time` medio più basso. Se nessuna sopravvive (capita sistematicamente solo su `churn`), si sceglie per fallback quella che minimizza la distanza totale dal riferimento, sempre segnalata esplicitamente come tale.
+
+Il confronto statistico diretto (Wilcoxon signed-rank a coppie, con correzione Holm-Bonferroni) resta il metodo di riferimento quando le alternative da confrontare sono poche (regole, motori): con $n=8$ valori di $K$ appaiati, il p-value minimo ottenibile è $2 \/ 2^8 approx 0.0078$, quindi Holm-Bonferroni richiede $binom(m, 2) lt.eq 6$ confronti (cioè $m lt.eq 4$ alternative) perché un qualunque confronto possa risultare significativo - con $m$ più grande (fino a 52 combinazioni $C times lambda$) ogni confronto risulta un pareggio per costruzione del test, non per assenza di segnale.
 
 == Regole di selezione <sec-regole>
 
@@ -82,6 +109,11 @@ La regola vincente, nettamente, è
 $ "score"_j = op("mean")_k (g_j^((k))) + lambda dot op("std")_k (g_j^((k))) $
 
 (*`mean_and_std`*, con $lambda=2$ nella selezione originale di 05): 14 vittorie su 14 confronti sull'f1, e tra le più veloci. La seconda migliore è *`min_across_folds`* (score $= min_k g_j^((k))$, la più conservativa: aggiunge una colonna solo se migliora l'obiettivo su OGNI fold), 13 vittorie su 14 - staccata di poco su qualità, ma sistematicamente più lenta. Il criterio di stop resta sempre $min_j "score"_j gt.eq 0$, applicato allo score aggregato invece che al gradiente di un solo fold.
+
+#align(center)[
+  #image("../iterazioni/03_confronto_SVM_regole_SVC/cancer/risultati_regole/8_fold/f1.svg")
+  #image("../iterazioni/03_confronto_SVM_regole_SVC/cancer/risultati_regole/8_fold/total_wall_time.svg")
+]
 
 == Motore di ottimizzazione <sec-motore>
 
@@ -110,13 +142,25 @@ Sulle metriche di qualità (recall, f1, ...) i 7 motori risultano *sempre in par
 
 Tra questi due, la scelta finale è *`warm_primal`*, non `svc_linear`, nonostante il pareggio su qualità e tempo: `svc_linear` fallisce sistematicamente (raggiungimento del numero massimo di iterazioni) a $C$ alta sia su `german` sia su `churn`, mentre `warm_primal` non ha mai prodotto un fallimento su nessun dataset o valore di $C$ testato. È la scelta robusta per una macchina definitiva unica, anche a costo di non essere sempre il motore più veloce in assoluto (`svc_linear` resta più veloce su `sonar`).
 
+#align(center)[
+  #image("../iterazioni/04_confronto_SVM_motore_SVC/cancer/risultati_motore/8_fold/total_wall_time.svg")
+]
+
 == Stima degli iperparametri: C e lambda
 
 Fissati regola (`mean_and_std`) e motore (`warm_primal`), restano due iperparametri liberi: $C$, il peso delle violazioni di margine nell'obiettivo, e $lambda$, il peso della deviazione standard nello score di selezione della regola. Sono stati stimati *congiuntamente* (una griglia $C times lambda$, non due stime separate) perché il valore ottimo di $lambda$ non è indipendente da $C$: cambiando $C$ cambia la scala dei moltiplicatori duali $alpha_i$ e quindi dei gradienti $g_j$ da cui $lambda$ dipende.
 
 *Griglia di $C$*: 13 valori su scala logaritmica, base 10, passo di mezza decade, da $10^(-3)$ a $10^3$ ($C in {0.001, 0.00316, 0.01, ..., 316, 1000}$). È un infittimento della griglia standard usata comunemente per una SVC (potenze intere di 10 da $10^(-3)$ a $10^3$, 7 valori) - qui raddoppiata in risoluzione perché, fissati regola e motore, il costo per dataset si era ridotto abbastanza da potersi permettere una griglia più fine.
 
+#align(center)[
+  #image("../iterazioni/06_stima_del_C/cancer/risultati_C/8_fold/mcc.svg")
+]
+
 *Griglia di $lambda$*: ${0, 1, 2, 3}$. Range determinato empiricamente in tre giri successivi: un primo giro $lambda in {1,...,5}$ e un secondo $lambda in {2,...,10}$ hanno entrambi mostrato la combinazione vincente cadere quasi sempre sul valore *massimo* testato (perché $lambda$ più alto rende la condizione di stop della CG più severa, quindi si selezionano meno colonne e il problema risolto è più piccolo e veloce - il criterio di spareggio finale premia sempre il $lambda$ più severo disponibile, quando la soglia di qualità è già soddisfatta). Continuare ad allargare la griglia non convergeva: il bordo si spostava sempre più in là. La griglia finale ${0,1,2,3}$ è stata scelta invece a priori, con una motivazione statistica: sotto ipotesi di normalità, $plus.minus 3 sigma$ copre il 99.85% della massa di probabilità - oltre $lambda=3$, la deviazione standard (stimata su appena $K$ valori, quindi già rumorosa) perde la sua interpretazione come "quante deviazioni standard di margine di sicurezza", e $lambda$ diventa una manopola arbitraria di severità della CG piuttosto che un parametro con un significato statistico preciso.
+
+#align(center)[
+  #image("../iterazioni/07_stima_del_lambda/cancer/risultati_lambda/heatmap_valore_mcc.svg")
+]
 
 === Variante normale e sbilanciata
 
@@ -134,52 +178,7 @@ Le due varianti confrontate in ogni iterazione sono quindi:
 
 Entrambe le griglie di $C$ e $lambda$ sono state testate in entrambe le varianti, per capire se e quanto il ribilanciamento serva - `churn`, il dataset più sbilanciato (~5.4:1), è il caso dove la differenza tra le due dovrebbe essere più marcata.
 
-= Setup sperimentale
-
-== Dataset
-
-#align(center)[
-  #table(
-    columns: 4,
-    align: left,
-    [*dataset*], [*punti*], [*feature*], [*note*],
-    [`cancer`], [569], [30], [binario, moderatamente sbilanciato],
-    [`churn`], [3150], [13], [fortemente sbilanciato],
-    [`german`], [1000], [24], [binario],
-    [`ionosphere`], [351], [34], [binario],
-    [`sonar`], [208], [60], [binario, poche righe],
-  )
-]
-
-== Protocollo di valutazione
-
-Per ogni combinazione di iperparametri (o di regola/motore, nelle iterazioni precedenti) e per ogni $K in {3,...,10}$, si esegue la CG in ensemble sui $K$ fold e si registrano, mediate sui $K$ fold, 7 metriche di qualità (recall, precision, accuracy, FPR, f1, balanced accuracy, MCC) più il tempo totale (`total_wall_time`). Il riferimento di paragone è sempre *SVC_KT*: `sklearn.svm.SVC` con lo stesso kernel quadratico esplicito $(x^T z)^2$ ma senza selezione (usa tutte le colonne), valutato sugli stessi fold e - convenzione mantenuta per tutte le iterazioni - alla stessa $C$ della SVM con cui viene confrontato (SVC_KT non ha $lambda$, non essendo una column generation).
-
-*Criterio di scelta*: una combinazione "sopravvive" se batte SVC_KT su TUTTE le metriche di qualità insieme, sulla maggioranza dei $K$ testati; tra le sopravvissute vince quella con il `total_wall_time` medio più basso. Se nessuna sopravvive (capita sistematicamente solo su `churn`), si sceglie per fallback quella che minimizza la distanza totale dal riferimento, sempre segnalata esplicitamente come tale.
-
-Il confronto statistico diretto (Wilcoxon signed-rank a coppie, con correzione Holm-Bonferroni) resta il metodo di riferimento quando le alternative da confrontare sono poche (regole, motori): con $n=8$ valori di $K$ appaiati, il p-value minimo ottenibile è $2 \/ 2^8 approx 0.0078$, quindi Holm-Bonferroni richiede $binom(m, 2) lt.eq 6$ confronti (cioè $m lt.eq 4$ alternative) perché un qualunque confronto possa risultare significativo - con $m$ più grande (fino a 52 combinazioni $C times lambda$) ogni confronto risulta un pareggio per costruzione del test, non per assenza di segnale.
-
-= Risultati
-
-== Selezione della regola
-
-#placeholder[Grafico a barre: F1 (o un'altra metrica di qualità) delle 15 regole, a un K fisso (es. 8-fold), un dataset alla volta o aggregato - `03_confronto_SVM_regole_SVC/{dataset}/risultati_regole/overview_f1.svg` mostra già questo confronto aggregato sui K; in alternativa la vista `{K}_fold/f1.svg` per un singolo K.]
-
-== Selezione del motore
-
-#placeholder[Grafico a barre: `total_wall_time` dei 7 motori a K fisso, per mostrare il distacco di `warm_primal`/`svc_linear` dagli altri 5 - `04_confronto_SVM_motore_SVC/{dataset}/risultati_motore/trend_total_wall_time.svg`. Utile affiancare anche `failure_rate.svg` per mostrare i fallimenti di `svc_linear` che motivano la scelta finale di `warm_primal`.]
-
-== Stima di C
-
-#placeholder[Grafico a linee: andamento di una metrica di qualità (es. MCC) al variare di $C$ (scala log), a K fisso - `06_stima_del_C/{dataset}/risultati_C/{K}_fold/mcc.svg`. Da affiancare al fronte di Pareto tempo/qualità della scelta finale, `06_stima_del_C/{dataset}/risultati_C/pareto_normale.svg`.]
-
-== Stima congiunta di C e lambda
-
-#placeholder[Heatmap: metrica di qualità media (es. MCC) sulla griglia $(C, lambda)$, una per variante - `07_stima_del_lambda/{dataset}/risultati_lambda/heatmap_valore_mcc.svg`. Da affiancare al fronte di Pareto finale, `07_stima_del_lambda/{dataset}/risultati_lambda/pareto_normale.svg` e `pareto_sbilanciata.svg`, che mostra insieme velocità, qualità e quali combinazioni sono sopravvissute.]
-
-== Tabella riassuntiva
-
-#placeholder[Tabella (non grafico): $(C, lambda)$ scelti per ogni dataset e variante, come quella già scritta in `07_stima_del_lambda/analisi.typ`, sezione "Risultati".]
+// #placeholder[Tabella (non grafico): $(C, lambda)$ scelti per ogni dataset e variante, come quella già scritta in `07_stima_del_lambda/analisi.typ`, sezione "Risultati".]
 
 = Validazione onesta: nested cross-validation
 
@@ -195,10 +194,28 @@ Con soli 5 fold esterni appaiati nessun test di significatività è possibile (i
     [cancer], [normale], [0.905], [$0.900 plus.minus 0.026$], [$0.660 plus.minus 0.052$], [confermato],
     [cancer], [sbilanciata], [0.900], [$0.904 plus.minus 0.032$], [$0.660 plus.minus 0.052$], [confermato],
     [churn], [normale], [0.632 (fallback)], [$0.598 plus.minus 0.035$], [$0.617 plus.minus 0.045$], [*ribaltato*],
-    [churn], [sbilanciata], [0.622 (fallback)], [$0.617 plus.minus 0.021$], [$0.603 plus.minus 0.044$], [confermato (margine ridotto)],
+    [churn],
+    [sbilanciata],
+    [0.622 (fallback)],
+    [$0.617 plus.minus 0.021$],
+    [$0.603 plus.minus 0.044$],
+    [confermato (margine ridotto)],
+
     [german], [normale], [0.457], [$0.353 plus.minus 0.088$], [$0.282 plus.minus 0.093$], [confermato (ridimensionato)],
-    [german], [sbilanciata], [0.471], [$0.336 plus.minus 0.101$], [$0.165 plus.minus 0.088$], [confermato (ridimensionato)],
-    [ionosphere], [normale], [0.745], [$0.701 plus.minus 0.097$], [$0.667 plus.minus 0.140$], [confermato (margine ridotto)],
+    [german],
+    [sbilanciata],
+    [0.471],
+    [$0.336 plus.minus 0.101$],
+    [$0.165 plus.minus 0.088$],
+    [confermato (ridimensionato)],
+
+    [ionosphere],
+    [normale],
+    [0.745],
+    [$0.701 plus.minus 0.097$],
+    [$0.667 plus.minus 0.140$],
+    [confermato (margine ridotto)],
+
     [ionosphere], [sbilanciata], [0.755], [$0.660 plus.minus 0.080$], [$0.674 plus.minus 0.135$], [*ribaltato*],
     [sonar], [normale], [0.574], [$0.609 plus.minus 0.119$], [$0.503 plus.minus 0.127$], [confermato],
     [sonar], [sbilanciata], [0.574], [$0.625 plus.minus 0.133$], [$0.503 plus.minus 0.127$], [confermato],
@@ -208,13 +225,9 @@ Con soli 5 fold esterni appaiati nessun test di significatività è possibile (i
 *cancer e sonar* confermano il vantaggio della SVM praticamente invariato (cancer) o addirittura più marcato (sonar, ma con deviazione standard grande, $0.12$-$0.13$ su MCC - compatibile con rumore statistico oltre che con un guadagno reale): il vantaggio è troppo ampio perché il winner's curse lo intacchi. *german* mostra invece un ridimensionamento chiaro e quantificabile (MCC onesto più basso di $0.10$-$0.13$ punti rispetto alla stima in-sample, in entrambe le varianti), pur restando la SVM nettamente avanti a SVC_KT. Su *churn (normale)* e *ionosphere (sbilanciata)* il nested *ribalta* la conclusione: SVC_KT onesto ottiene un MCC medio più alto (churn) o comparabile entro l'incertezza (ionosphere) - sono i due casi con meno margine nella stima in-sample (churn era già in fallback, ionosphere sbilanciata aveva solo 5 sopravvissute su 52) e vanno riportati in tesi come non confermati, non nascosti dietro il numero più favorevole di 07.
 
 #align(center)[
-  #image("../iterazioni/08_nested/cancer/risultati_nested/bias_mcc_normale.svg", width: 30%)
-  #image("../iterazioni/08_nested/german/risultati_nested/bias_mcc_normale.svg", width: 30%)
-  #image("../iterazioni/08_nested/churn/risultati_nested/bias_mcc_normale.svg", width: 30%)
+  #image("../iterazioni/08_nested/cancer/risultati_nested/bias_mcc_normale.svg")
 ]
 
 #align(center)[
-  #image("../iterazioni/08_nested/cancer/risultati_nested/metriche_normale.svg", width: 80%)
+  #image("../iterazioni/08_nested/cancer/risultati_nested/metriche_normale.svg")
 ]
-
-#placeholder[Da qui, scegliere quali altri grafici includere tra quelli generati per tutti e 5 i dataset in entrambe le varianti - `iterazioni/08_nested/{dataset}/risultati_nested/metriche_{variante}.svg` (le 7 metriche di qualità SVM vs SVC_KT, media $plus.minus$ std sui 5 outer fold) e `tempo_{variante}.svg` (tempo del fit finale). Galleria completa e discussione estesa (inclusa la stabilità di $(C,lambda)$ e del numero di colonne selezionate tra i 5 fold esterni) in `iterazioni/08_nested/analisi.typ`.]
