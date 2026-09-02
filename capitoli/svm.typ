@@ -180,3 +180,41 @@ Il confronto statistico diretto (Wilcoxon signed-rank a coppie, con correzione H
 == Tabella riassuntiva
 
 #placeholder[Tabella (non grafico): $(C, lambda)$ scelti per ogni dataset e variante, come quella già scritta in `07_stima_del_lambda/analisi.typ`, sezione "Risultati".]
+
+= Validazione onesta: nested cross-validation
+
+Tutti i risultati della sezione precedente condividono un limite: la combinazione $(C, lambda)$ (o la regola, o il motore) migliore è sempre scelta e valutata sugli STESSI $K$-fold - lo stesso dato serve sia a scegliere sia a riportare quanto va bene, un bias ottimistico (*winner's curse*) tanto più forte quante più combinazioni si confrontano (fino a 52 per $(C, lambda)$). Per validare onestamente il confronto SVM contro SVC_KT, l'ottava iterazione introduce una *nested cross-validation*: 5 fold ESTERNI (mai toccati dalla selezione) danno la stima onesta; dentro ogni training esterno gira un giro INTERNO di selezione (stesso algoritmo di `scegli_lambda.py`, ma con un solo $K$ interno fisso a 8) che sceglie $(C^*, lambda^*)$ solo su quei dati; il modello finale per ogni fold esterno è un singolo fit QP (nessuna CG incrementale) sulle colonne già decise, valutato una sola volta sul test esterno.
+
+Con soli 5 fold esterni appaiati nessun test di significatività è possibile (il p-value esatto minimo del Wilcoxon, $2\/2^5=0.0625$, è già sopra $alpha=0.05$ prima di Holm-Bonferroni): si riporta quindi solo media $plus.minus$ deviazione standard sui 5 fold.
+
+#align(center)[
+  #table(
+    columns: 6,
+    align: left,
+    [*dataset*], [*variante*], [*MCC stimato (in-sample)*], [*MCC onesto (nested)*], [*MCC SVC_KT onesto*], [*esito*],
+    [cancer], [normale], [0.905], [$0.900 plus.minus 0.026$], [$0.660 plus.minus 0.052$], [confermato],
+    [cancer], [sbilanciata], [0.900], [$0.904 plus.minus 0.032$], [$0.660 plus.minus 0.052$], [confermato],
+    [churn], [normale], [0.632 (fallback)], [$0.598 plus.minus 0.035$], [$0.617 plus.minus 0.045$], [*ribaltato*],
+    [churn], [sbilanciata], [0.622 (fallback)], [$0.617 plus.minus 0.021$], [$0.603 plus.minus 0.044$], [confermato (margine ridotto)],
+    [german], [normale], [0.457], [$0.353 plus.minus 0.088$], [$0.282 plus.minus 0.093$], [confermato (ridimensionato)],
+    [german], [sbilanciata], [0.471], [$0.336 plus.minus 0.101$], [$0.165 plus.minus 0.088$], [confermato (ridimensionato)],
+    [ionosphere], [normale], [0.745], [$0.701 plus.minus 0.097$], [$0.667 plus.minus 0.140$], [confermato (margine ridotto)],
+    [ionosphere], [sbilanciata], [0.755], [$0.660 plus.minus 0.080$], [$0.674 plus.minus 0.135$], [*ribaltato*],
+    [sonar], [normale], [0.574], [$0.609 plus.minus 0.119$], [$0.503 plus.minus 0.127$], [confermato],
+    [sonar], [sbilanciata], [0.574], [$0.625 plus.minus 0.133$], [$0.503 plus.minus 0.127$], [confermato],
+  )
+]
+
+*cancer e sonar* confermano il vantaggio della SVM praticamente invariato (cancer) o addirittura più marcato (sonar, ma con deviazione standard grande, $0.12$-$0.13$ su MCC - compatibile con rumore statistico oltre che con un guadagno reale): il vantaggio è troppo ampio perché il winner's curse lo intacchi. *german* mostra invece un ridimensionamento chiaro e quantificabile (MCC onesto più basso di $0.10$-$0.13$ punti rispetto alla stima in-sample, in entrambe le varianti), pur restando la SVM nettamente avanti a SVC_KT. Su *churn (normale)* e *ionosphere (sbilanciata)* il nested *ribalta* la conclusione: SVC_KT onesto ottiene un MCC medio più alto (churn) o comparabile entro l'incertezza (ionosphere) - sono i due casi con meno margine nella stima in-sample (churn era già in fallback, ionosphere sbilanciata aveva solo 5 sopravvissute su 52) e vanno riportati in tesi come non confermati, non nascosti dietro il numero più favorevole di 07.
+
+#align(center)[
+  #image("../iterazioni/08_nested/cancer/risultati_nested/bias_mcc_normale.svg", width: 30%)
+  #image("../iterazioni/08_nested/german/risultati_nested/bias_mcc_normale.svg", width: 30%)
+  #image("../iterazioni/08_nested/churn/risultati_nested/bias_mcc_normale.svg", width: 30%)
+]
+
+#align(center)[
+  #image("../iterazioni/08_nested/cancer/risultati_nested/metriche_normale.svg", width: 80%)
+]
+
+#placeholder[Da qui, scegliere quali altri grafici includere tra quelli generati per tutti e 5 i dataset in entrambe le varianti - `iterazioni/08_nested/{dataset}/risultati_nested/metriche_{variante}.svg` (le 7 metriche di qualità SVM vs SVC_KT, media $plus.minus$ std sui 5 outer fold) e `tempo_{variante}.svg` (tempo del fit finale). Galleria completa e discussione estesa (inclusa la stabilità di $(C,lambda)$ e del numero di colonne selezionate tra i 5 fold esterni) in `iterazioni/08_nested/analisi.typ`.]
