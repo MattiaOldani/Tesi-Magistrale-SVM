@@ -111,8 +111,8 @@ $ "score"_j = op("mean")_k (g_j^((k))) + lambda dot op("std")_k (g_j^((k))) $
 (*`mean_and_std`*, con $lambda=2$ nella selezione originale di 05): 14 vittorie su 14 confronti sull'f1, e tra le più veloci. La seconda migliore è *`min_across_folds`* (score $= min_k g_j^((k))$, la più conservativa: aggiunge una colonna solo se migliora l'obiettivo su OGNI fold), 13 vittorie su 14 - staccata di poco su qualità, ma sistematicamente più lenta. Il criterio di stop resta sempre $min_j "score"_j gt.eq 0$, applicato allo score aggregato invece che al gradiente di un solo fold.
 
 #align(center)[
-  #image("../iterazioni/03_confronto_SVM_regole_SVC/cancer/risultati_regole/8_fold/f1.svg")
-  #image("../iterazioni/03_confronto_SVM_regole_SVC/cancer/risultati_regole/8_fold/total_wall_time.svg")
+  #image("../img/03_regole_f1.svg")
+  #image("../img/03_regole_wall_time.svg")
 ]
 
 == Motore di ottimizzazione <sec-motore>
@@ -143,7 +143,7 @@ Sulle metriche di qualità (recall, f1, ...) i 7 motori risultano *sempre in par
 Tra questi due, la scelta finale è *`warm_primal`*, non `svc_linear`, nonostante il pareggio su qualità e tempo: `svc_linear` fallisce sistematicamente (raggiungimento del numero massimo di iterazioni) a $C$ alta sia su `german` sia su `churn`, mentre `warm_primal` non ha mai prodotto un fallimento su nessun dataset o valore di $C$ testato. È la scelta robusta per una macchina definitiva unica, anche a costo di non essere sempre il motore più veloce in assoluto (`svc_linear` resta più veloce su `sonar`).
 
 #align(center)[
-  #image("../iterazioni/04_confronto_SVM_motore_SVC/cancer/risultati_motore/8_fold/total_wall_time.svg")
+  #image("../img/04_motore_wall_time.svg")
 ]
 
 == Stima degli iperparametri: C e lambda
@@ -153,13 +153,13 @@ Fissati regola (`mean_and_std`) e motore (`warm_primal`), restano due iperparame
 *Griglia di $C$*: 13 valori su scala logaritmica, base 10, passo di mezza decade, da $10^(-3)$ a $10^3$ ($C in {0.001, 0.00316, 0.01, ..., 316, 1000}$). È un infittimento della griglia standard usata comunemente per una SVC (potenze intere di 10 da $10^(-3)$ a $10^3$, 7 valori) - qui raddoppiata in risoluzione perché, fissati regola e motore, il costo per dataset si era ridotto abbastanza da potersi permettere una griglia più fine.
 
 #align(center)[
-  #image("../iterazioni/06_stima_del_C/cancer/risultati_C/8_fold/mcc.svg")
+  #image("../img/06_stima_C_mcc.svg")
 ]
 
 *Griglia di $lambda$*: ${0, 1, 2, 3}$. Range determinato empiricamente in tre giri successivi: un primo giro $lambda in {1,...,5}$ e un secondo $lambda in {2,...,10}$ hanno entrambi mostrato la combinazione vincente cadere quasi sempre sul valore *massimo* testato (perché $lambda$ più alto rende la condizione di stop della CG più severa, quindi si selezionano meno colonne e il problema risolto è più piccolo e veloce - il criterio di spareggio finale premia sempre il $lambda$ più severo disponibile, quando la soglia di qualità è già soddisfatta). Continuare ad allargare la griglia non convergeva: il bordo si spostava sempre più in là. La griglia finale ${0,1,2,3}$ è stata scelta invece a priori, con una motivazione statistica: sotto ipotesi di normalità, $plus.minus 3 sigma$ copre il 99.85% della massa di probabilità - oltre $lambda=3$, la deviazione standard (stimata su appena $K$ valori, quindi già rumorosa) perde la sua interpretazione come "quante deviazioni standard di margine di sicurezza", e $lambda$ diventa una manopola arbitraria di severità della CG piuttosto che un parametro con un significato statistico preciso.
 
 #align(center)[
-  #image("../iterazioni/07_stima_del_lambda/cancer/risultati_lambda/heatmap_valore_mcc.svg")
+  #image("../img/07_stima_lambda_heatmap_mcc.svg")
 ]
 
 === Variante normale e sbilanciata
@@ -225,9 +225,9 @@ Con soli 5 fold esterni appaiati nessun test di significatività è possibile (i
 *cancer e sonar* confermano il vantaggio della SVM praticamente invariato (cancer) o addirittura più marcato (sonar, ma con deviazione standard grande, $0.12$-$0.13$ su MCC - compatibile con rumore statistico oltre che con un guadagno reale): il vantaggio è troppo ampio perché il winner's curse lo intacchi. *german* mostra invece un ridimensionamento chiaro e quantificabile (MCC onesto più basso di $0.10$-$0.13$ punti rispetto alla stima in-sample, in entrambe le varianti), pur restando la SVM nettamente avanti a SVC_KT. Su *churn (normale)* e *ionosphere (sbilanciata)* il nested *ribalta* la conclusione: SVC_KT onesto ottiene un MCC medio più alto (churn) o comparabile entro l'incertezza (ionosphere) - sono i due casi con meno margine nella stima in-sample (churn era già in fallback, ionosphere sbilanciata aveva solo 5 sopravvissute su 52) e vanno riportati in tesi come non confermati, non nascosti dietro il numero più favorevole di 07.
 
 #align(center)[
-  #image("../iterazioni/08_nested/cancer/risultati_nested/bias_mcc_normale.svg")
+  #image("../img/08_nested_bias_mcc.svg")
 ]
 
 #align(center)[
-  #image("../iterazioni/08_nested/cancer/risultati_nested/metriche_normale.svg")
+  #image("../img/08_nested_metriche.svg")
 ]

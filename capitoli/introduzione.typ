@@ -25,5 +25,3 @@ Questo schema - lo stesso, concettualmente, usato per instradare colonne (cammin
 == Struttura della tesi
 
 Il capitolo successivo formalizza il modello (SVM soft margin, espansione esplicita del kernel quadratico, criterio di gradiente della column generation) e ne descrive il setup sperimentale: le estensioni necessarie per un confronto onesto (scaler, K-fold), il confronto statistico tra le diverse regole di selezione della colonna e tra i diversi motori di ottimizzazione usati per risolvere il problema ridotto a ogni iterazione, la stima degli iperparametri del modello (il peso $C$ delle violazioni di margine e il peso $lambda$ della regola di selezione scelta), e infine una validazione onesta (nested cross-validation) del confronto tra la SVM incrementale così costruita e una SVM di riferimento allenata con il kernel trick classico sullo stesso kernel quadratico, su cinque dataset di classificazione binaria.
-
-#bibliography("riferimenti.bib", title: "Riferimenti", style: "ieee")
