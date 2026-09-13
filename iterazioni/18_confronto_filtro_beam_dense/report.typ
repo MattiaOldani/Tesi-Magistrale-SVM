@@ -30,114 +30,116 @@ La griglia di $B$ e' stata scelta densa (17): con poche feature base (13 su `chu
   #image("beam_reference_17/beam_width_curve_orange_sbilanciata.svg")
 ]
 
+#pagebreak()
+
 == Tabella completa: tutti i $B$, MCC e accuracy
 
 Ogni tabella riporta l'intera griglia densa (da $B=1$ fino al massimo testabile, $n_"base"-1$), con classic e meta\_exhaustive in fondo come riferimento.
 
 #text(size: 8pt)[
-#grid(
-  columns: (1fr, 1fr),
-  gutter: 1.2em,
-  [
-    *churn normale*
-    #table(
-      columns: 4,
-      align: (center, center, center, center),
-      [*$B$*], [*tempo*], [*MCC*], [*accuracy*],
-      [1], [8.8s], [0.6233 $plus.minus$ 0.0580], [0.9111 $plus.minus$ 0.0114],
-      [2], [28.3s], [0.6722 $plus.minus$ 0.0357], [0.9210 $plus.minus$ 0.0071],
-      [3], [48.5s], [0.7037 $plus.minus$ 0.0580], [0.9279 $plus.minus$ 0.0126],
-      [4], [98.6s], [0.7375 $plus.minus$ 0.0353], [0.9337 $plus.minus$ 0.0092],
-      [5], [151.8s], [0.7537 $plus.minus$ 0.0284], [0.9384 $plus.minus$ 0.0065],
-      [6], [212.7s], [0.7853 $plus.minus$ 0.0286], [0.9457 $plus.minus$ 0.0068],
-      [7], [249.9s], [0.7564 $plus.minus$ 0.0188], [0.9384 $plus.minus$ 0.0044],
-      [8], [335.9s], [0.7868 $plus.minus$ 0.0371], [0.9454 $plus.minus$ 0.0081],
-      [9], [378.1s], [0.7869 $plus.minus$ 0.0273], [0.9457 $plus.minus$ 0.0066],
-      [10], [385.3s], [0.7707 $plus.minus$ 0.0254], [0.9410 $plus.minus$ 0.0053],
-      [11], [533.8s], [0.7980 $plus.minus$ 0.0112], [0.9479 $plus.minus$ 0.0034],
-      [*12*], [*607.4s*], [*0.8221 $plus.minus$ 0.0242*], [*0.9533 $plus.minus$ 0.0052*],
-      [classic], [10.3s], [0.6305 $plus.minus$ 0.0127], [0.9124 $plus.minus$ 0.0027],
-      [meta\_exh.], [7951.2s], [0.8126 $plus.minus$ 0.0088], [0.9508 $plus.minus$ 0.0027],
-    )
-  ],
-  [
-    *churn sbilanciata*
-    #table(
-      columns: 4,
-      align: (center, center, center, center),
-      [*$B$*], [*tempo*], [*MCC*], [*accuracy*],
-      [1], [6.1s], [0.6348 $plus.minus$ 0.0408], [0.8673 $plus.minus$ 0.0246],
-      [2], [24.8s], [0.6469 $plus.minus$ 0.0364], [0.8752 $plus.minus$ 0.0189],
-      [3], [41.6s], [0.6806 $plus.minus$ 0.0453], [0.8946 $plus.minus$ 0.0219],
-      [4], [85.8s], [0.7230 $plus.minus$ 0.0374], [0.9124 $plus.minus$ 0.0153],
-      [5], [124.5s], [0.7487 $plus.minus$ 0.0191], [0.9229 $plus.minus$ 0.0083],
-      [6], [198.3s], [0.7877 $plus.minus$ 0.0345], [0.9359 $plus.minus$ 0.0116],
-      [7], [236.1s], [0.7698 $plus.minus$ 0.0239], [0.9302 $plus.minus$ 0.0091],
-      [8], [338.7s], [0.7674 $plus.minus$ 0.0179], [0.9298 $plus.minus$ 0.0060],
-      [9], [344.8s], [0.7594 $plus.minus$ 0.0140], [0.9254 $plus.minus$ 0.0067],
-      [10], [399.7s], [0.7334 $plus.minus$ 0.0191], [0.9162 $plus.minus$ 0.0093],
-      [*11*], [*401.4s*], [*0.7912 $plus.minus$ 0.0400*], [*0.9387 $plus.minus$ 0.0129*],
-      [12], [418.7s], [0.7890 $plus.minus$ 0.0195], [0.9362 $plus.minus$ 0.0053],
-      [classic], [14.0s], [0.6041 $plus.minus$ 0.0202], [0.8467 $plus.minus$ 0.0098],
-      [meta\_exh.], [3270.8s], [0.8592 $plus.minus$ 0.0156], [0.9597 $plus.minus$ 0.0050],
-    )
-  ],
-)
+  #grid(
+    columns: (1fr, 1fr),
+    gutter: 1.2em,
+    [
+      *churn normale*
+      #table(
+        columns: 4,
+        align: (center, center, center, center),
+        [*$B$*], [*tempo*], [*MCC*], [*accuracy*],
+        [1], [8.8s], [0.6233 $plus.minus$ 0.0580], [0.9111 $plus.minus$ 0.0114],
+        [2], [28.3s], [0.6722 $plus.minus$ 0.0357], [0.9210 $plus.minus$ 0.0071],
+        [3], [48.5s], [0.7037 $plus.minus$ 0.0580], [0.9279 $plus.minus$ 0.0126],
+        [4], [98.6s], [0.7375 $plus.minus$ 0.0353], [0.9337 $plus.minus$ 0.0092],
+        [5], [151.8s], [0.7537 $plus.minus$ 0.0284], [0.9384 $plus.minus$ 0.0065],
+        [6], [212.7s], [0.7853 $plus.minus$ 0.0286], [0.9457 $plus.minus$ 0.0068],
+        [7], [249.9s], [0.7564 $plus.minus$ 0.0188], [0.9384 $plus.minus$ 0.0044],
+        [8], [335.9s], [0.7868 $plus.minus$ 0.0371], [0.9454 $plus.minus$ 0.0081],
+        [9], [378.1s], [0.7869 $plus.minus$ 0.0273], [0.9457 $plus.minus$ 0.0066],
+        [10], [385.3s], [0.7707 $plus.minus$ 0.0254], [0.9410 $plus.minus$ 0.0053],
+        [11], [533.8s], [0.7980 $plus.minus$ 0.0112], [0.9479 $plus.minus$ 0.0034],
+        [*12*], [*607.4s*], [*0.8221 $plus.minus$ 0.0242*], [*0.9533 $plus.minus$ 0.0052*],
+        [classic], [10.3s], [0.6305 $plus.minus$ 0.0127], [0.9124 $plus.minus$ 0.0027],
+        [meta\_exh.], [7951.2s], [0.8126 $plus.minus$ 0.0088], [0.9508 $plus.minus$ 0.0027],
+      )
+    ],
+    [
+      *churn sbilanciata*
+      #table(
+        columns: 4,
+        align: (center, center, center, center),
+        [*$B$*], [*tempo*], [*MCC*], [*accuracy*],
+        [1], [6.1s], [0.6348 $plus.minus$ 0.0408], [0.8673 $plus.minus$ 0.0246],
+        [2], [24.8s], [0.6469 $plus.minus$ 0.0364], [0.8752 $plus.minus$ 0.0189],
+        [3], [41.6s], [0.6806 $plus.minus$ 0.0453], [0.8946 $plus.minus$ 0.0219],
+        [4], [85.8s], [0.7230 $plus.minus$ 0.0374], [0.9124 $plus.minus$ 0.0153],
+        [5], [124.5s], [0.7487 $plus.minus$ 0.0191], [0.9229 $plus.minus$ 0.0083],
+        [6], [198.3s], [0.7877 $plus.minus$ 0.0345], [0.9359 $plus.minus$ 0.0116],
+        [7], [236.1s], [0.7698 $plus.minus$ 0.0239], [0.9302 $plus.minus$ 0.0091],
+        [8], [338.7s], [0.7674 $plus.minus$ 0.0179], [0.9298 $plus.minus$ 0.0060],
+        [9], [344.8s], [0.7594 $plus.minus$ 0.0140], [0.9254 $plus.minus$ 0.0067],
+        [10], [399.7s], [0.7334 $plus.minus$ 0.0191], [0.9162 $plus.minus$ 0.0093],
+        [*11*], [*401.4s*], [*0.7912 $plus.minus$ 0.0400*], [*0.9387 $plus.minus$ 0.0129*],
+        [12], [418.7s], [0.7890 $plus.minus$ 0.0195], [0.9362 $plus.minus$ 0.0053],
+        [classic], [14.0s], [0.6041 $plus.minus$ 0.0202], [0.8467 $plus.minus$ 0.0098],
+        [meta\_exh.], [3270.8s], [0.8592 $plus.minus$ 0.0156], [0.9597 $plus.minus$ 0.0050],
+      )
+    ],
+  )
 ]
 
 #text(size: 8pt)[
-#grid(
-  columns: (1fr, 1fr),
-  gutter: 1.2em,
-  [
-    *orange normale*
-    #table(
-      columns: 4,
-      align: (center, center, center, center),
-      [*$B$*], [*tempo*], [*MCC*], [*accuracy*],
-      [1], [25.9s], [0.2549 $plus.minus$ 0.0583], [0.8662 $plus.minus$ 0.0055],
-      [2], [29.4s], [0.3437 $plus.minus$ 0.0380], [0.8746 $plus.minus$ 0.0043],
-      [3], [37.5s], [0.4051 $plus.minus$ 0.0423], [0.8818 $plus.minus$ 0.0063],
-      [4], [68.8s], [0.4248 $plus.minus$ 0.0334], [0.8839 $plus.minus$ 0.0055],
-      [5], [87.2s], [0.4071 $plus.minus$ 0.0559], [0.8815 $plus.minus$ 0.0081],
-      [6], [120.9s], [0.4472 $plus.minus$ 0.0200], [0.8866 $plus.minus$ 0.0036],
-      [7], [170.3s], [0.4536 $plus.minus$ 0.0489], [0.8878 $plus.minus$ 0.0074],
-      [8], [176.7s], [0.4529 $plus.minus$ 0.0460], [0.8863 $plus.minus$ 0.0082],
-      [9], [269.2s], [0.4637 $plus.minus$ 0.0631], [0.8893 $plus.minus$ 0.0103],
-      [10], [289.5s], [0.4698 $plus.minus$ 0.0454], [0.8890 $plus.minus$ 0.0091],
-      [11], [242.9s], [0.4660 $plus.minus$ 0.0562], [0.8887 $plus.minus$ 0.0103],
-      [12], [419.0s], [*0.4743 $plus.minus$ 0.0416*], [0.8902 $plus.minus$ 0.0081],
-      [13], [380.1s], [0.4731 $plus.minus$ 0.0574], [0.8890 $plus.minus$ 0.0105],
-      [*14*], [*424.8s*], [0.4734 $plus.minus$ 0.0224], [*0.8878 $plus.minus$ 0.0044*],
-      [classic], [33.4s], [0.3667 $plus.minus$ 0.0439], [0.8770 $plus.minus$ 0.0058],
-      [meta\_exh.], [7646.7s], [0.4248 $plus.minus$ 0.0486], [0.8680 $plus.minus$ 0.0141],
-    )
-  ],
-  [
-    *orange sbilanciata*
-    #table(
-      columns: 4,
-      align: (center, center, center, center),
-      [*$B$*], [*tempo*], [*MCC*], [*accuracy*],
-      [1], [11.2s], [0.3827 $plus.minus$ 0.0425], [0.7813 $plus.minus$ 0.0116],
-      [2], [33.9s], [0.4763 $plus.minus$ 0.0323], [0.8461 $plus.minus$ 0.0155],
-      [*3*], [*37.2s*], [*0.5040 $plus.minus$ 0.0177*], [*0.8581 $plus.minus$ 0.0081*],
-      [4], [81.4s], [0.4927 $plus.minus$ 0.0200], [0.8518 $plus.minus$ 0.0113],
-      [5], [69.7s], [0.4899 $plus.minus$ 0.0136], [0.8524 $plus.minus$ 0.0088],
-      [6], [137.2s], [0.4852 $plus.minus$ 0.0127], [0.8461 $plus.minus$ 0.0071],
-      [7], [203.8s], [0.4733 $plus.minus$ 0.0099], [0.8419 $plus.minus$ 0.0036],
-      [8], [154.1s], [0.4714 $plus.minus$ 0.0143], [0.8392 $plus.minus$ 0.0067],
-      [9], [231.5s], [0.4527 $plus.minus$ 0.0214], [0.8314 $plus.minus$ 0.0099],
-      [10], [312.6s], [0.4536 $plus.minus$ 0.0343], [0.8326 $plus.minus$ 0.0112],
-      [11], [251.4s], [0.4725 $plus.minus$ 0.0173], [0.8383 $plus.minus$ 0.0049],
-      [12], [385.9s], [0.4596 $plus.minus$ 0.0204], [0.8365 $plus.minus$ 0.0089],
-      [13], [448.0s], [0.4651 $plus.minus$ 0.0272], [0.8386 $plus.minus$ 0.0085],
-      [14], [447.2s], [0.4542 $plus.minus$ 0.0475], [0.8359 $plus.minus$ 0.0130],
-      [classic], [66.9s], [0.4498 $plus.minus$ 0.0249], [0.8155 $plus.minus$ 0.0075],
-      [meta\_exh.], [2918.1s], [0.4261 $plus.minus$ 0.0303], [0.8263 $plus.minus$ 0.0101],
-    )
-  ],
-)
+  #grid(
+    columns: (1fr, 1fr),
+    gutter: 1.2em,
+    [
+      *orange normale*
+      #table(
+        columns: 4,
+        align: (center, center, center, center),
+        [*$B$*], [*tempo*], [*MCC*], [*accuracy*],
+        [1], [25.9s], [0.2549 $plus.minus$ 0.0583], [0.8662 $plus.minus$ 0.0055],
+        [2], [29.4s], [0.3437 $plus.minus$ 0.0380], [0.8746 $plus.minus$ 0.0043],
+        [3], [37.5s], [0.4051 $plus.minus$ 0.0423], [0.8818 $plus.minus$ 0.0063],
+        [4], [68.8s], [0.4248 $plus.minus$ 0.0334], [0.8839 $plus.minus$ 0.0055],
+        [5], [87.2s], [0.4071 $plus.minus$ 0.0559], [0.8815 $plus.minus$ 0.0081],
+        [6], [120.9s], [0.4472 $plus.minus$ 0.0200], [0.8866 $plus.minus$ 0.0036],
+        [7], [170.3s], [0.4536 $plus.minus$ 0.0489], [0.8878 $plus.minus$ 0.0074],
+        [8], [176.7s], [0.4529 $plus.minus$ 0.0460], [0.8863 $plus.minus$ 0.0082],
+        [9], [269.2s], [0.4637 $plus.minus$ 0.0631], [0.8893 $plus.minus$ 0.0103],
+        [10], [289.5s], [0.4698 $plus.minus$ 0.0454], [0.8890 $plus.minus$ 0.0091],
+        [11], [242.9s], [0.4660 $plus.minus$ 0.0562], [0.8887 $plus.minus$ 0.0103],
+        [12], [419.0s], [*0.4743 $plus.minus$ 0.0416*], [0.8902 $plus.minus$ 0.0081],
+        [13], [380.1s], [0.4731 $plus.minus$ 0.0574], [0.8890 $plus.minus$ 0.0105],
+        [*14*], [*424.8s*], [0.4734 $plus.minus$ 0.0224], [*0.8878 $plus.minus$ 0.0044*],
+        [classic], [33.4s], [0.3667 $plus.minus$ 0.0439], [0.8770 $plus.minus$ 0.0058],
+        [meta\_exh.], [7646.7s], [0.4248 $plus.minus$ 0.0486], [0.8680 $plus.minus$ 0.0141],
+      )
+    ],
+    [
+      *orange sbilanciata*
+      #table(
+        columns: 4,
+        align: (center, center, center, center),
+        [*$B$*], [*tempo*], [*MCC*], [*accuracy*],
+        [1], [11.2s], [0.3827 $plus.minus$ 0.0425], [0.7813 $plus.minus$ 0.0116],
+        [2], [33.9s], [0.4763 $plus.minus$ 0.0323], [0.8461 $plus.minus$ 0.0155],
+        [*3*], [*37.2s*], [*0.5040 $plus.minus$ 0.0177*], [*0.8581 $plus.minus$ 0.0081*],
+        [4], [81.4s], [0.4927 $plus.minus$ 0.0200], [0.8518 $plus.minus$ 0.0113],
+        [5], [69.7s], [0.4899 $plus.minus$ 0.0136], [0.8524 $plus.minus$ 0.0088],
+        [6], [137.2s], [0.4852 $plus.minus$ 0.0127], [0.8461 $plus.minus$ 0.0071],
+        [7], [203.8s], [0.4733 $plus.minus$ 0.0099], [0.8419 $plus.minus$ 0.0036],
+        [8], [154.1s], [0.4714 $plus.minus$ 0.0143], [0.8392 $plus.minus$ 0.0067],
+        [9], [231.5s], [0.4527 $plus.minus$ 0.0214], [0.8314 $plus.minus$ 0.0099],
+        [10], [312.6s], [0.4536 $plus.minus$ 0.0343], [0.8326 $plus.minus$ 0.0112],
+        [11], [251.4s], [0.4725 $plus.minus$ 0.0173], [0.8383 $plus.minus$ 0.0049],
+        [12], [385.9s], [0.4596 $plus.minus$ 0.0204], [0.8365 $plus.minus$ 0.0089],
+        [13], [448.0s], [0.4651 $plus.minus$ 0.0272], [0.8386 $plus.minus$ 0.0085],
+        [14], [447.2s], [0.4542 $plus.minus$ 0.0475], [0.8359 $plus.minus$ 0.0130],
+        [classic], [66.9s], [0.4498 $plus.minus$ 0.0249], [0.8155 $plus.minus$ 0.0075],
+        [meta\_exh.], [2918.1s], [0.4261 $plus.minus$ 0.0303], [0.8263 $plus.minus$ 0.0101],
+      )
+    ],
+  )
 ]
 
 *Non esiste un $B$ universale*. Su `churn`, in entrambe le varianti, l'MCC cresce in modo sostanzialmente monotono con $B$ fino al tetto teorico $n_"base" - 1$, senza mostrare alcun plateau - il valore piu' alto testabile e' anche il migliore osservato, e sulla variante normale arriva a pareggiare `meta_exhaustive` (0.8221 contro 0.8126) a una frazione del tempo di selezione (607s contro 7951s, un tredicesimo). Su `orange` il quadro e' opposto: nella variante sbilanciata la griglia densa rivela un gomito netto e stretto a $B=3$ (MCC 0.5040, il massimo assoluto tra tutti i $B$ testati), con un peggioramento progressivo per $B$ crescente fino a valori vicini alla column generation classica - un beam piu' largo qui *peggiora* la qualita', probabile overfitting della selezione stessa (pool che tende gia' a saturarsi da solo su questo dataset, coerente con quanto osservato senza beam). Sulla variante normale di `orange` il comportamento e' intermedio, un plateau rumoroso oltre $B approx 9$ senza un massimo netto.
@@ -175,94 +177,96 @@ La griglia di soglie e' stata scelta rada, non densa come quella di $B$: a diffe
 
 $tau=0.1$ e' incluso in tabella ma *non calcolato*: il tentativo e' stato abbandonato a meta' del secondo outer fold perche' troppo lento (stessa traiettoria di crescita del pool gia' vista, senza convergenza, a $tau=0.20$ - vedi sezione costo). Nessun numero affidabile e' disponibile per quella riga.
 
+#pagebreak()
+
 #text(size: 8pt)[
-#grid(
-  columns: (1fr, 1fr),
-  gutter: 1.2em,
-  [
-    *churn normale*
-    #table(
-      columns: 4,
-      align: (center, center, center, center),
-      [*$tau$*], [*tempo*], [*MCC*], [*accuracy*],
-      [0.90], [44.7s $plus.minus$ 4.5], [0.6522 $plus.minus$ 0.0518], [0.9156 $plus.minus$ 0.0114],
-      [0.80], [26.0s $plus.minus$ 3.5], [0.6513 $plus.minus$ 0.0507], [0.9152 $plus.minus$ 0.0111],
-      [0.70], [47.5s $plus.minus$ 8.2], [0.6631 $plus.minus$ 0.0440], [0.9178 $plus.minus$ 0.0103],
-      [0.60], [34.2s $plus.minus$ 6.7], [0.7050 $plus.minus$ 0.0652], [0.9276 $plus.minus$ 0.0146],
-      [0.50], [81.1s $plus.minus$ 15.8], [0.7129 $plus.minus$ 0.0568], [0.9292 $plus.minus$ 0.0128],
-      [0.40], [86.3s $plus.minus$ 42.9], [0.7752 $plus.minus$ 0.0254], [0.9429 $plus.minus$ 0.0052],
-      [*0.30*], [*1402.5s $plus.minus$ 1855.4*], [*0.7954 $plus.minus$ 0.0165*], [*0.9476 $plus.minus$ 0.0043*],
-      [0.20], [5786.5s $plus.minus$ 7001.9], [0.7936 $plus.minus$ 0.0207], [0.9467 $plus.minus$ 0.0054],
-      [0.10], [abortita], [--- troppo lento ---], [---],
-      [classic], [10.3s], [0.6305 $plus.minus$ 0.0127], [0.9124 $plus.minus$ 0.0027],
-      [meta\_exh.], [7951.2s], [0.8126 $plus.minus$ 0.0088], [0.9508 $plus.minus$ 0.0027],
-    )
-  ],
-  [
-    *churn sbilanciata*
-    #table(
-      columns: 4,
-      align: (center, center, center, center),
-      [*$tau$*], [*tempo*], [*MCC*], [*accuracy*],
-      [0.90], [97.2s $plus.minus$ 9.1], [0.6403 $plus.minus$ 0.0455], [0.8679 $plus.minus$ 0.0254],
-      [0.80], [61.5s $plus.minus$ 15.2], [0.6913 $plus.minus$ 0.0515], [0.8940 $plus.minus$ 0.0231],
-      [0.70], [118.4s $plus.minus$ 21.1], [0.6977 $plus.minus$ 0.0471], [0.8952 $plus.minus$ 0.0226],
-      [0.60], [68.6s $plus.minus$ 12.1], [0.6382 $plus.minus$ 0.0362], [0.8679 $plus.minus$ 0.0201],
-      [0.50], [131.7s $plus.minus$ 37.8], [0.6744 $plus.minus$ 0.0642], [0.8829 $plus.minus$ 0.0313],
-      [0.40], [163.2s $plus.minus$ 70.8], [0.7198 $plus.minus$ 0.0471], [0.9111 $plus.minus$ 0.0213],
-      [0.30], [757.9s $plus.minus$ 611.3], [0.7764 $plus.minus$ 0.0739], [0.9317 $plus.minus$ 0.0262],
-      [*0.20*], [*2113.3s $plus.minus$ 851.5*], [*0.8336 $plus.minus$ 0.0273*], [*0.9511 $plus.minus$ 0.0086*],
-      [0.10], [abortita], [--- troppo lento ---], [---],
-      [classic], [14.0s], [0.6041 $plus.minus$ 0.0202], [0.8467 $plus.minus$ 0.0098],
-      [meta\_exh.], [3270.8s], [0.8592 $plus.minus$ 0.0156], [0.9597 $plus.minus$ 0.0050],
-    )
-  ],
-)
+  #grid(
+    columns: (1fr, 1fr),
+    gutter: 1.2em,
+    [
+      *churn normale*
+      #table(
+        columns: 4,
+        align: (center, center, center, center),
+        [*$tau$*], [*tempo*], [*MCC*], [*accuracy*],
+        [0.90], [44.7s $plus.minus$ 4.5], [0.6522 $plus.minus$ 0.0518], [0.9156 $plus.minus$ 0.0114],
+        [0.80], [26.0s $plus.minus$ 3.5], [0.6513 $plus.minus$ 0.0507], [0.9152 $plus.minus$ 0.0111],
+        [0.70], [47.5s $plus.minus$ 8.2], [0.6631 $plus.minus$ 0.0440], [0.9178 $plus.minus$ 0.0103],
+        [0.60], [34.2s $plus.minus$ 6.7], [0.7050 $plus.minus$ 0.0652], [0.9276 $plus.minus$ 0.0146],
+        [0.50], [81.1s $plus.minus$ 15.8], [0.7129 $plus.minus$ 0.0568], [0.9292 $plus.minus$ 0.0128],
+        [0.40], [86.3s $plus.minus$ 42.9], [0.7752 $plus.minus$ 0.0254], [0.9429 $plus.minus$ 0.0052],
+        [*0.30*], [*1402.5s $plus.minus$ 1855.4*], [*0.7954 $plus.minus$ 0.0165*], [*0.9476 $plus.minus$ 0.0043*],
+        [0.20], [5786.5s $plus.minus$ 7001.9], [0.7936 $plus.minus$ 0.0207], [0.9467 $plus.minus$ 0.0054],
+        [0.10], [+$infinity$], [---], [---],
+        [classic], [10.3s], [0.6305 $plus.minus$ 0.0127], [0.9124 $plus.minus$ 0.0027],
+        [meta\_exh.], [7951.2s], [0.8126 $plus.minus$ 0.0088], [0.9508 $plus.minus$ 0.0027],
+      )
+    ],
+    [
+      *churn sbilanciata*
+      #table(
+        columns: 4,
+        align: (center, center, center, center),
+        [*$tau$*], [*tempo*], [*MCC*], [*accuracy*],
+        [0.90], [97.2s $plus.minus$ 9.1], [0.6403 $plus.minus$ 0.0455], [0.8679 $plus.minus$ 0.0254],
+        [0.80], [61.5s $plus.minus$ 15.2], [0.6913 $plus.minus$ 0.0515], [0.8940 $plus.minus$ 0.0231],
+        [0.70], [118.4s $plus.minus$ 21.1], [0.6977 $plus.minus$ 0.0471], [0.8952 $plus.minus$ 0.0226],
+        [0.60], [68.6s $plus.minus$ 12.1], [0.6382 $plus.minus$ 0.0362], [0.8679 $plus.minus$ 0.0201],
+        [0.50], [131.7s $plus.minus$ 37.8], [0.6744 $plus.minus$ 0.0642], [0.8829 $plus.minus$ 0.0313],
+        [0.40], [163.2s $plus.minus$ 70.8], [0.7198 $plus.minus$ 0.0471], [0.9111 $plus.minus$ 0.0213],
+        [0.30], [757.9s $plus.minus$ 611.3], [0.7764 $plus.minus$ 0.0739], [0.9317 $plus.minus$ 0.0262],
+        [*0.20*], [*2113.3s $plus.minus$ 851.5*], [*0.8336 $plus.minus$ 0.0273*], [*0.9511 $plus.minus$ 0.0086*],
+        [0.10], [+$infinity$], [], [---],
+        [classic], [14.0s], [0.6041 $plus.minus$ 0.0202], [0.8467 $plus.minus$ 0.0098],
+        [meta\_exh.], [3270.8s], [0.8592 $plus.minus$ 0.0156], [0.9597 $plus.minus$ 0.0050],
+      )
+    ],
+  )
 ]
 
 #text(size: 8pt)[
-#grid(
-  columns: (1fr, 1fr),
-  gutter: 1.2em,
-  [
-    *orange normale*
-    #table(
-      columns: 4,
-      align: (center, center, center, center),
-      [*$tau$*], [*tempo*], [*MCC*], [*accuracy*],
-      [0.90], [59.4s $plus.minus$ 13.3], [0.3816 $plus.minus$ 0.0487], [0.8785 $plus.minus$ 0.0065],
-      [0.80], [33.0s $plus.minus$ 4.0], [0.3816 $plus.minus$ 0.0487], [0.8785 $plus.minus$ 0.0065],
-      [0.70], [62.6s $plus.minus$ 10.2], [0.3813 $plus.minus$ 0.0503], [0.8785 $plus.minus$ 0.0069],
-      [0.60], [36.9s $plus.minus$ 6.5], [0.4045 $plus.minus$ 0.0437], [0.8812 $plus.minus$ 0.0060],
-      [0.50], [83.8s $plus.minus$ 17.6], [0.4110 $plus.minus$ 0.0411], [0.8824 $plus.minus$ 0.0054],
-      [*0.40*], [*58.0s $plus.minus$ 12.6*], [*0.4489 $plus.minus$ 0.0212*], [*0.8878 $plus.minus$ 0.0034*],
-      [0.30], [196.7s $plus.minus$ 78.8], [0.4458 $plus.minus$ 0.0318], [0.8869 $plus.minus$ 0.0054],
-      [0.20], [341.3s $plus.minus$ 96.9], [0.4659 $plus.minus$ 0.0261], [0.8893 $plus.minus$ 0.0048],
-      [0.10], [escluso], [--- troppo lento ---], [---],
-      [classic], [33.4s], [0.3667 $plus.minus$ 0.0439], [0.8770 $plus.minus$ 0.0058],
-      [meta\_exh.], [7646.7s], [0.4248 $plus.minus$ 0.0486], [0.8680 $plus.minus$ 0.0141],
-    )
-  ],
-  [
-    *orange sbilanciata*
-    #table(
-      columns: 4,
-      align: (center, center, center, center),
-      [*$tau$*], [*tempo*], [*MCC*], [*accuracy*],
-      [0.90], [95.9s $plus.minus$ 19.7], [0.4463 $plus.minus$ 0.0299], [0.8152 $plus.minus$ 0.0110],
-      [0.80], [52.8s $plus.minus$ 12.7], [0.4472 $plus.minus$ 0.0277], [0.8158 $plus.minus$ 0.0090],
-      [0.70], [99.8s $plus.minus$ 20.8], [0.4502 $plus.minus$ 0.0280], [0.8164 $plus.minus$ 0.0092],
-      [0.60], [60.1s $plus.minus$ 15.7], [0.4472 $plus.minus$ 0.0277], [0.8158 $plus.minus$ 0.0090],
-      [0.50], [108.2s $plus.minus$ 14.9], [0.4576 $plus.minus$ 0.0426], [0.8245 $plus.minus$ 0.0208],
-      [*0.40*], [*69.9s $plus.minus$ 19.2*], [0.4612 $plus.minus$ 0.0421], [*0.8254 $plus.minus$ 0.0208*],
-      [0.30], [118.2s $plus.minus$ 24.6], [0.4574 $plus.minus$ 0.0378], [0.8239 $plus.minus$ 0.0192],
-      [0.20], [146.7s $plus.minus$ 31.1], [*0.4669 $plus.minus$ 0.0214*], [0.8323 $plus.minus$ 0.0054],
-      [0.10], [escluso], [--- troppo lento ---], [---],
-      [classic], [66.9s], [0.4498 $plus.minus$ 0.0249], [0.8155 $plus.minus$ 0.0075],
-      [meta\_exh.], [2918.1s], [0.4261 $plus.minus$ 0.0303], [0.8263 $plus.minus$ 0.0101],
-    )
-  ],
-)
+  #grid(
+    columns: (1fr, 1fr),
+    gutter: 1.2em,
+    [
+      *orange normale*
+      #table(
+        columns: 4,
+        align: (center, center, center, center),
+        [*$tau$*], [*tempo*], [*MCC*], [*accuracy*],
+        [0.90], [59.4s $plus.minus$ 13.3], [0.3816 $plus.minus$ 0.0487], [0.8785 $plus.minus$ 0.0065],
+        [0.80], [33.0s $plus.minus$ 4.0], [0.3816 $plus.minus$ 0.0487], [0.8785 $plus.minus$ 0.0065],
+        [0.70], [62.6s $plus.minus$ 10.2], [0.3813 $plus.minus$ 0.0503], [0.8785 $plus.minus$ 0.0069],
+        [0.60], [36.9s $plus.minus$ 6.5], [0.4045 $plus.minus$ 0.0437], [0.8812 $plus.minus$ 0.0060],
+        [0.50], [83.8s $plus.minus$ 17.6], [0.4110 $plus.minus$ 0.0411], [0.8824 $plus.minus$ 0.0054],
+        [*0.40*], [*58.0s $plus.minus$ 12.6*], [*0.4489 $plus.minus$ 0.0212*], [*0.8878 $plus.minus$ 0.0034*],
+        [0.30], [196.7s $plus.minus$ 78.8], [0.4458 $plus.minus$ 0.0318], [0.8869 $plus.minus$ 0.0054],
+        [0.20], [341.3s $plus.minus$ 96.9], [0.4659 $plus.minus$ 0.0261], [0.8893 $plus.minus$ 0.0048],
+        [0.10], [escluso], [---], [---],
+        [classic], [33.4s], [0.3667 $plus.minus$ 0.0439], [0.8770 $plus.minus$ 0.0058],
+        [meta\_exh.], [7646.7s], [0.4248 $plus.minus$ 0.0486], [0.8680 $plus.minus$ 0.0141],
+      )
+    ],
+    [
+      *orange sbilanciata*
+      #table(
+        columns: 4,
+        align: (center, center, center, center),
+        [*$tau$*], [*tempo*], [*MCC*], [*accuracy*],
+        [0.90], [95.9s $plus.minus$ 19.7], [0.4463 $plus.minus$ 0.0299], [0.8152 $plus.minus$ 0.0110],
+        [0.80], [52.8s $plus.minus$ 12.7], [0.4472 $plus.minus$ 0.0277], [0.8158 $plus.minus$ 0.0090],
+        [0.70], [99.8s $plus.minus$ 20.8], [0.4502 $plus.minus$ 0.0280], [0.8164 $plus.minus$ 0.0092],
+        [0.60], [60.1s $plus.minus$ 15.7], [0.4472 $plus.minus$ 0.0277], [0.8158 $plus.minus$ 0.0090],
+        [0.50], [108.2s $plus.minus$ 14.9], [0.4576 $plus.minus$ 0.0426], [0.8245 $plus.minus$ 0.0208],
+        [*0.40*], [*69.9s $plus.minus$ 19.2*], [0.4612 $plus.minus$ 0.0421], [*0.8254 $plus.minus$ 0.0208*],
+        [0.30], [118.2s $plus.minus$ 24.6], [0.4574 $plus.minus$ 0.0378], [0.8239 $plus.minus$ 0.0192],
+        [0.20], [146.7s $plus.minus$ 31.1], [*0.4669 $plus.minus$ 0.0214*], [0.8323 $plus.minus$ 0.0054],
+        [0.10], [escluso], [---], [---],
+        [classic], [66.9s], [0.4498 $plus.minus$ 0.0249], [0.8155 $plus.minus$ 0.0075],
+        [meta\_exh.], [2918.1s], [0.4261 $plus.minus$ 0.0303], [0.8263 $plus.minus$ 0.0101],
+      )
+    ],
+  )
 ]
 
 Su `churn` normale la curva MCC-vs-$tau$ e' sostanzialmente monotona fino a un plateau tra $tau=0.30$ e $tau=0.20$ (0.7954 contro 0.7936, equivalenti entro le deviazioni standard) - ma $tau=0.30$ ci arriva a un quarto del tempo medio e con una variabilita' di tempo molto piu' contenuta: e' il vero punto di lavoro migliore del filtro su questa combinazione. Su `churn` sbilanciata la curva *non* e' monotona (un minimo locale a $tau=0.60$, sotto sia $tau=0.70$ che $tau=0.50$), e il massimo assoluto resta $tau=0.20$ - un punto isolato, non l'estremo di una regione piu' ampia (il valore adiacente, $tau=0.30$, gia' scende a 0.7764). Su `orange`, in entrambe le varianti, il tetto sul grado non viene mai raggiunto (0/5 fold, a ogni soglia) e il miglioramento con $tau$ decrescente e' modesto e monotono.
@@ -362,10 +366,33 @@ Domanda diretta: quali valori di $B$ e $tau$ raggiungono metriche vicine (o migl
     columns: 6,
     align: (left, left, center, center, center, left),
     [*dataset*], [*variante*], [*meta\_exh. (MCC/acc/tempo)*], [*miglior $B$*], [*miglior $tau$*], [*nota*],
-    [churn], [normale], [0.8126 / 0.9508 / 7951s], [*$B=12$*: 0.8221/0.9533/607s (13$times$ piu' veloce, supera)], [$tau=0.30$: 0.7954/0.9476/1403s (5.7$times$ piu' veloce, quasi pari)], [beam decisamente preferibile],
-    [churn], [sbilanciata], [0.8592 / 0.9597 / 3271s], [nessuno si avvicina (max $B=12$: 0.789/0.936)], [$tau=0.20$: 0.8336/0.9511/2113s (1.5$times$ piu' veloce, il piu' vicino)], [gap reale con entrambi, filtro meno peggio],
-    [orange], [normale], [0.4248 / 0.8680 / 7647s], [*$B=4$*: 0.4248/0.8839/69s (111$times$ piu' veloce, pareggia MCC, supera acc)], [$tau=0.40$: 0.4489/0.8878/58s (132$times$ piu' veloce, supera)], [entrambi banalmente sufficienti],
-    [orange], [sbilanciata], [0.4261 / 0.8263 / 2918s], [*$B=3$*: 0.5040/0.8581/37s (78$times$ piu' veloce, supera nettamente)], [$tau=0.40$: 0.4612/0.8254/70s (42$times$ piu' veloce, supera)], [entrambi banalmente sufficienti],
+    [churn],
+    [normale],
+    [0.8126 / 0.9508 / 7951s],
+    [*$B=12$*: 0.8221/0.9533/607s (13$times$ piu' veloce, supera)],
+    [$tau=0.30$: 0.7954/0.9476/1403s (5.7$times$ piu' veloce, quasi pari)],
+    [beam decisamente preferibile],
+
+    [churn],
+    [sbilanciata],
+    [0.8592 / 0.9597 / 3271s],
+    [nessuno si avvicina (max $B=12$: 0.789/0.936)],
+    [$tau=0.20$: 0.8336/0.9511/2113s (1.5$times$ piu' veloce, il piu' vicino)],
+    [gap reale con entrambi, filtro meno peggio],
+
+    [orange],
+    [normale],
+    [0.4248 / 0.8680 / 7647s],
+    [*$B=4$*: 0.4248/0.8839/69s (111$times$ piu' veloce, pareggia MCC, supera acc)],
+    [$tau=0.40$: 0.4489/0.8878/58s (132$times$ piu' veloce, supera)],
+    [entrambi banalmente sufficienti],
+
+    [orange],
+    [sbilanciata],
+    [0.4261 / 0.8263 / 2918s],
+    [*$B=3$*: 0.5040/0.8581/37s (78$times$ piu' veloce, supera nettamente)],
+    [$tau=0.40$: 0.4612/0.8254/70s (42$times$ piu' veloce, supera)],
+    [entrambi banalmente sufficienti],
   )
 ]
 
