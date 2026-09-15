@@ -1,0 +1,22 @@
+{
+  "normale": {
+    "beam_screening_wins": "10/11",
+    "filtro_screening_wins": "7/7",
+    "rule_wins": {
+      "variance": 28,
+      "correlation": 90,
+      "redundancy": 44
+    },
+    "rule_total": 162
+  },
+  "sbilanciata": {
+    "beam_screening_wins": "9/11",
+    "filtro_screening_wins": "5/7",
+    "rule_wins": {
+      "variance": 18,
+      "correlation": 125,
+      "redundancy": 19
+    },
+    "rule_total": 162
+  }
+}
