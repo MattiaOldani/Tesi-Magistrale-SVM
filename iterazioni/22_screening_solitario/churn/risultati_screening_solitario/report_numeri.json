@@ -1,0 +1,26 @@
+{
+  "normale": {
+    "baseline_meta_exhaustive_mcc": 0.8125796223364391,
+    "baseline_meta_exhaustive_time": 7951.244627761841,
+    "baseline_classic_mcc": 0.6305303424044222,
+    "screening_wins_vs_meta_exhaustive": "0/15",
+    "rule_wins": {
+      "variance": 1,
+      "correlation": 4,
+      "redundancy": 0
+    },
+    "rule_total": 5
+  },
+  "sbilanciata": {
+    "baseline_meta_exhaustive_mcc": 0.8592326758446875,
+    "baseline_meta_exhaustive_time": 3270.773438358307,
+    "baseline_classic_mcc": 0.6040638039054753,
+    "screening_wins_vs_meta_exhaustive": "0/15",
+    "rule_wins": {
+      "variance": 0,
+      "correlation": 4,
+      "redundancy": 1
+    },
+    "rule_total": 5
+  }
+}
