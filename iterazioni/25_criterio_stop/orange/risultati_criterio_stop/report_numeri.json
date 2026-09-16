@@ -1,0 +1,40 @@
+{
+  "normale": {
+    "baseline_meta_exhaustive_mcc": 0.42481354528781956,
+    "baseline_meta_exhaustive_time": 7646.671141004563,
+    "baseline_classic_mcc": 0.3666690890095602,
+    "best_by_mode": {
+      "patience": {
+        "best_param": 55,
+        "best_mcc": 0.4691177611255829
+      },
+      "miglioramento_minimo": {
+        "best_param": 0.001,
+        "best_mcc": 0.12603139672232655
+      },
+      "gradiente_quasi_zero": {
+        "best_param": 0.05,
+        "best_mcc": 0.36772421306014413
+      }
+    }
+  },
+  "sbilanciata": {
+    "baseline_meta_exhaustive_mcc": 0.4261056468177489,
+    "baseline_meta_exhaustive_time": 2918.1095122814177,
+    "baseline_classic_mcc": 0.44976134033545695,
+    "best_by_mode": {
+      "patience": {
+        "best_param": 21,
+        "best_mcc": 0.4852903601178128
+      },
+      "miglioramento_minimo": {
+        "best_param": 0.002,
+        "best_mcc": 0.4641801691487122
+      },
+      "gradiente_quasi_zero": {
+        "best_param": 0.3,
+        "best_mcc": 0.45488944239764234
+      }
+    }
+  }
+}
