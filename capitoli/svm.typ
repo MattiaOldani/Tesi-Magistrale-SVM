@@ -231,3 +231,27 @@ Con soli 5 fold esterni appaiati nessun test di significatività è possibile (i
 #align(center)[
   #image("../img/08_nested_metriche.svg")
 ]
+
+== Altre baseline a grado fisso: primale-duale, gradi diversi e approssimazione del kernel
+
+Il confronto precedente lascia due domande aperte: come si comporta la SVM rispetto a un solutore duale a parita' di spazio esplicito (isolando l'effetto del solo solver), e come si comporta rispetto a `SVC_KT` a gradi diversi da due, oltre che rispetto a una SVC che approssima il kernel invece di calcolarlo esattamente. Una ventiseiesima iterazione estende il protocollo nested a tre baseline aggiuntive, tutte valutate - non usate per la selezione, che resta guidata unicamente da `SVC_KT` a grado due come nell'ottava iterazione: una SVC primale sullo stesso spazio esplicito scelto dalla selezione incrementale (nessun kernel trick), una `SVC_KT` a gradi da due a cinque, e una SVC con approssimazione del kernel polinomiale tramite Tensor Sketch, il cui numero di componenti e' espresso come multiplo relativo del numero di colonne selezionate dalla SVM. Ciascuna baseline sceglie il proprio iperparametro di regolarizzazione con una ricerca indipendente sui soli dati di training di ciascun fold esterno, senza ereditare quello scelto per la SVM.
+
+#align(center)[
+  #image("../img/26_baseline_primal_bar_churn_normale.svg", width: 100%)
+]
+
+A parita' di spazio esplicito, il solutore duale batte il primale in otto casi su dieci (cinque dataset, due varianti), con margini piccoli ma sistematici - una conferma, dentro il protocollo nested e su piu' dataset, della stessa osservazione emersa in una fase precedente del lavoro confrontando i due solutori sullo stesso spazio di feature.
+
+#align(center)[
+  #image("../img/26_baseline_degree_curve_churn_normale.svg", width: 100%)
+]
+
+Estendendo `SVC_KT` a gradi superiori a due, il grado tre risulta quasi sempre il punto migliore per l'avversario (otto casi su dieci), con un andamento non monotono in tutti i dataset: la qualita' sale dal grado due al tre ma scende ai gradi quattro e cinque, coerente con l'instabilita' numerica a gradi alti gia' osservata nella selezione a grado variabile. Su quattro dei cinque dataset `SVC_KT` al proprio grado migliore supera la SVM a grado due fisso con margini ampi; sull'unico dataset restante (il credito tedesco) la SVM resta superiore a qualunque grado testato.
+
+#align(center)[
+  #image("../img/26_baseline_approx_curve_churn_normale.svg", width: 100%)
+]
+
+L'approssimazione del kernel richiede uno sketch molto piu' grande del numero di colonne che la selezione incrementale sceglie esplicitamente per arrivare a competere: sui due dataset dove supera la SVM lo fa solo al multiplier piu' alto testato, con la curva ancora in crescita. Su un dataset (il tumore al seno, noto in letteratura per essere quasi linearmente separabile) la selezione incrementale non ha scelto nessuna colonna quadratica su nessun fold, rendendo il confronto con questa specifica baseline non significativo in quel caso - la definizione relativa del numero di componenti degenera quando non ci sono colonne selezionate a cui essere relativa.
+
+Nessuna di queste tre baseline aggiuntive cambia la conclusione principale del capitolo, che riguarda il vantaggio della selezione incrementale rispetto al kernel trick completo; completano pero' il quadro lasciato aperto dal solo confronto con `SVC_KT` a grado due, mostrando che il vantaggio della SVM non e' uniforme rispetto a ogni possibile avversario a grado fisso.

@@ -277,4 +277,23 @@ Anche qui il cap sul grado e' stato abbassato due volte, e la seconda correzione
 
 Il beneficio di questa leva non e' sistemico come per le due precedenti. Su `churn` la perdita di qualita' rispetto a `meta_exhaustive` e' netta e cresce con lo sbilanciamento (fino a -0.160 di MCC), e il miglior numero di componenti trovato scarta una sola dimensione su tredici - segno che su un dataset gia' a bassa dimensionalita' comprimere la base prima della ricerca costa piu' di quanto liberi in velocita'. Su `orange`, che parte da qualche feature in piu', il quadro si ribalta parzialmente: in variante normale la PCA resta leggermente sotto `meta_exhaustive` ma con uno speedup molto piu' marcato di quello osservato per le altre leve (oltre 150 volte); in variante sbilanciata supera nettamente `meta_exhaustive` (+0.064 di MCC) restando comunque un ordine di grandezza piu' veloce - lo stesso effetto regolarizzante gia' osservato per screening e criterio di stop su questo dataset, qui ottenuto pero' comprimendo la rappresentazione invece di tagliare candidati o fermarsi prima. La variante pesata per correlazione batte sempre quella standard su `orange`, ma solo in una minoranza dei casi su `churn`.
 
+== Rimozione fisica delle colonne
+
+Un'ottava leva agisce, a differenza delle precedenti, in piu' punti possibili della pipeline: invece di escludere una colonna scartata solo come generatrice futura (il filtro sul peso descritto sopra), la si rimuove fisicamente dal modello Gurobi, cosicche' non contribuisca piu' ne' all'obiettivo ne' al fit finale. Sono state confrontate tre varianti, mai cumulabili tra loro: una rimozione a fine fase (valutazione sulle sole colonne aggiunte in quella fase, prima di costruire il pool del grado successivo), una dopo ogni singola colonna aggiunta (rivalutando il peso di tutte le colonne ancora vive, non solo dell'ultima), e una a fine intera selezione (un solo sfoltimento sui pesi finali, equivalente a `meta_exhaustive` puro fino a quel momento). Come per il filtro sul peso, la soglia $tau$ e' relativa al peso massimo tra le colonne valutate in ciascun controllo, con una griglia completa da 0.90 a 0.10.
+
+La rimozione a fine intera selezione si e' rivelata la peggiore delle tre in modo netto: non vince mai su `churn` e vince una sola volta su `orange`, e alle soglie piu' aggressive il fit finale non converge su nessuno dei cinque fold esterni per diverse combinazioni. La causa e' la stessa crescita esponenziale del pool con il grado gia' documentata per `meta_exhaustive` puro: rimuovere una sola volta a fine selezione non impedisce che la ricerca stessa richieda un tempo proibitivo (fino a oltre 9000 secondi medi per una singola combinazione su `churn`, coerente con le piu' di dodici ore osservate per l'intero run su questo dataset).
+
+#align(center)[
+  #image("../img/24_rimozione_mode_win_count_churn_normale.svg", width: 47%)
+  #image("../img/24_rimozione_matched_churn_normale.svg", width: 100%)
+]
+
+Tra le due varianti restanti, la rimozione a fine fase e' quella piu' costantemente competitiva (fino a nove vittorie su nove soglie contro le altre due, specialmente su `churn`), ma il miglior risultato assoluto non le appartiene sempre: su `orange` e' la rimozione dopo ogni colonna a raggiungere il MCC piu' alto in entrambe le varianti. Su `churn` nessuna delle due supera `meta_exhaustive` (perdita di 0.11-0.13 punti di MCC), pur restando sopra il riferimento a kernel statico e offrendo uno speedup reale (1.6-2.7 volte). Su `orange` il quadro si ribalta: il miglior risultato (rimozione dopo ogni colonna, soglia intermedia) supera `meta_exhaustive` in entrambe le varianti, con uno speedup molto piu' marcato (3.9-4.1 volte) - lo stesso effetto regolarizzante gia' osservato per le altre leve su questo dataset.
+
+#align(center)[
+  #image("../img/24_rimozione_matched_orange_sbilanciata.svg", width: 100%)
+]
+
+In nessuno dei quattro incroci dataset-variante la soglia migliore si trova agli estremi della griglia: valori troppo alti rimuovono troppo poco per fare la differenza, valori troppo bassi iniziano a scartare colonne effettivamente utili, fino al collasso completo della qualita' nei casi piu' estremi.
+
 A differenza di screening e criterio di stop, quindi, la PCA a inizio pipeline non si candida come leva universale: il suo contributo sembra dipendere dal dataset, forse dalla dimensionalita' di partenza, in un modo che andra' chiarito in fase di assemblaggio insieme alla domanda se convenga includerla nella macchina finale o riservarla solo ai dataset dove ha effettivamente mostrato un vantaggio.
