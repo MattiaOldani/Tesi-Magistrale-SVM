@@ -1,0 +1,28 @@
+{
+  "normale": {
+    "svm_mcc": 0.4195966702834314,
+    "svm_total_wall_time": 0.36617364883422854,
+    "svc_primal_mcc": 0.4249595888453873,
+    "svm_beats_svc_primal": false,
+    "best_svc_kt_degree": 3,
+    "best_svc_kt_mcc": 0.3184039613839755,
+    "svm_beats_best_svc_kt": true,
+    "best_svc_approx_degree": 3,
+    "best_svc_approx_multiplier": 50,
+    "best_svc_approx_mcc": 0.33677951523358673,
+    "svm_beats_best_svc_approx": true
+  },
+  "sbilanciata": {
+    "svm_mcc": 0.3759690638775238,
+    "svm_total_wall_time": 0.2636125564575195,
+    "svc_primal_mcc": 0.3817459507201644,
+    "svm_beats_svc_primal": false,
+    "best_svc_kt_degree": 3,
+    "best_svc_kt_mcc": 0.31970862190790494,
+    "svm_beats_best_svc_kt": true,
+    "best_svc_approx_degree": 3,
+    "best_svc_approx_multiplier": 50,
+    "best_svc_approx_mcc": 0.2927760591022415,
+    "svm_beats_best_svc_approx": true
+  }
+}
