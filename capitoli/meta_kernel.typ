@@ -279,6 +279,51 @@ Il beneficio di questa leva non e' sistemico come per le due precedenti. Su `chu
 
 A differenza di screening e criterio di stop, quindi, la PCA a inizio pipeline non si candida come leva universale: il suo contributo sembra dipendere dal dataset, forse dalla dimensionalita' di partenza, in un modo che andra' chiarito in fase di assemblaggio insieme alla domanda se convenga includerla nella macchina finale o riservarla solo ai dataset dove ha effettivamente mostrato un vantaggio.
 
+== Quarta macchina di assemblaggio: screening, filtro e beam
+
+Una quarta macchina riparte anch'essa dalla prima (screening pre-round e filtro sul peso, pool $\{0.7,0.8,0.9\} times \{0.1,0.2,0.3\}$), ma sostituisce il criterio di stop `patience` della terza macchina con il beam descritto in precedenza: dentro il ciclo greedy di ogni fase di grado, la ricerca si interrompe non appena `beam_width` colonne sono state accettate in quella fase, anche se il gradiente potrebbe scendere ancora - un troncamento diretto della ricerca, diverso dal filtro sul peso, che agisce invece dopo la fase senza mai interromperla. La griglia di `beam_width` enumera direttamente ogni intero da 1 a $n_"base"$ incluso (tredici valori su `churn`, quindici su `orange` - stessa regola di generazione della griglia di componenti usata per PCA e feature agglomeration, lunghezza diversa solo perche' $n_"base"$ lo e'). L'obiettivo di questa macchina e' stabilire il criterio di stop definitivo, confrontando a tre - sulla stessa base di screening e filtro - il gradiente puro (prima macchina), la patience (terza macchina) e il beam.
+
+#align(center)[
+  #image("../img/31_macchina5_mcc_vs_beam_churn.svg", width: 47%)
+  #image("../img/31_macchina5_mcc_vs_beam_orange.svg", width: 47%)
+]
+
+Il comportamento fortemente divergente tra dataset gia' osservato per il beam testato in isolamento si ripete quasi identico anche qui. Su `churn`, in entrambe le varianti, l'MCC cresce con `beam_width` senza mai saturare nel range testato: il valore massimo della griglia resta il migliore. Su `orange` normale il comportamento e' simile, ma in variante sbilanciata compare lo stesso gomito netto visto in isolamento - il picco e' a `beam_width`=3, seguito da un calo verso un plateau piu' basso per valori superiori: qui un beam largo costa qualita', non solo tempo. A differenza di screening, filtro e patience, che convergevano su un pool quasi identico tra i due dataset, il beam non si comprime in un pool piccolo condiviso: c'e' un conflitto reale tra la preferenza di `churn` per un beam ampio e quella di `orange` sbilanciata per un beam ristretto.
+
+Lo stesso test di Friedman con post-hoc di Nemenyi, ripetuto separatamente per dataset (qui il numero di trattamenti differisce, tredici contro quindici, quindi non ha senso un'aggregazione unica), confirma un effetto fortemente significativo in entrambi i casi (`churn`: statistica 585.52, $p=1.3 times 10^(-117)$; `orange`: statistica 404.76, $p=1.3 times 10^(-77)$), ma i pool risultanti raccontano storie opposte: su `churn` il pool e' relativamente stretto e coerente con un beam ampio ($\{8,...,13\}$), mentre su `orange` copre quasi tutta la griglia ($\{3,...,15\}$, tredici valori su quindici) - il test aggregato sulle due varianti nasconde il conflitto tra normale e sbilanciata visto sopra, che nella media dei ranghi si compensa piuttosto che risolversi.
+
+#align(center)[
+  #image("../img/31_macchina5_friedman_cd_beam_churn.svg", width: 47%)
+  #image("../img/31_macchina5_friedman_cd_beam_orange.svg", width: 47%)
+]
+
+#align(center)[
+  #image("../img/31_macchina5_confronto_tre_criteri_churn.svg", width: 47%)
+  #image("../img/31_macchina5_confronto_tre_criteri_orange.svg", width: 47%)
+]
+
+Il confronto a tre tra gradiente puro, patience e beam, sulle stesse quattro combinazioni dataset-variante, non produce un vincitore netto sulla qualita': l'MCC medio sulle quattro celle e' praticamente indistinguibile tra i tre criteri (0.6733, 0.6663 e 0.6629 rispettivamente, differenze ben dentro la deviazione standard per-fold tipica di questi combo). Sul tempo, invece, l'ordinamento e' netto: il beam e' il piu' rapido dei tre (390 secondi medi, contro 817 della patience e 2642 del gradiente puro), circa 2.1 volte piu' rapido della patience e 6.8 volte del gradiente. Su due delle quattro celle (`orange`, entrambe le varianti) il beam raggiunge inoltre l'MCC assoluto piu' alto tra i tre criteri, non solo il tempo migliore.
+
+Il beam risulta quindi preferibile al gradiente puro (stessa qualita', molto piu' rapido) ed e' competitivo con la patience (leggermente piu' rapido, qualita' comparabile), ma la sua adozione come criterio di stop di default comporta un problema che gli altri iperparametri di questo capitolo non hanno: l'assenza di un pool piccolo e condiviso da poter fissare a priori. Il valore migliore di `beam_width` dipende fortemente dal dataset e dalla variante, in direzioni opposte, per cui in una macchina finale dovrebbe restare un vero iperparametro di ricerca nested, non un valore fissato come si e' potuto fare con la patience ($\{21,34,55\}$). La patience resta quindi la scelta piu' sicura per un pool fisso da portare avanti senza nested search sul criterio di stop; il beam converrebbe solo accettando di cercarlo per intero, o quasi, ad ogni fold esterno, vanificando parte del risparmio di tempo che lo rende altrimenti attraente.
+
+== Feature agglomeration a inizio pipeline
+
+Una variante alla PCA appena descritta occupa la stessa posizione nella pipeline (ExhaustiveSearch pura, nessun'altra leva attiva) ma sostituisce la proiezione su componenti principali con un clustering gerarchico delle feature di base (linkage di Ward): invece di combinare linearmente tutte le feature in nuove direzioni, si raggruppano quelle piu' simili e si sostituisce ciascun gruppo con la media delle feature che lo compongono. Come per la PCA, due varianti - una diretta sulle feature scalate e una pesata per la correlazione assoluta con l'etichetta prima del clustering - e una griglia che enumera direttamente ogni numero intero di cluster da 1 a $n_"base" - 1$.
+
+#align(center)[
+  #image("../img/32_agglomeration_curva_mcc_churn_normale.svg", width: 100%)
+]
+
+Su `churn` il numero di cluster migliore e' $n_"base" - 1$, il massimo della griglia: l'aggregazione che funziona meglio e' quella che fonde una sola coppia di feature su tredici, lasciando tutte le altre isolate - un segnale ancora piu' netto di quanto osservato per la PCA sullo stesso dataset, dove il numero di componenti scartate era comunque minimo. Su `orange`, al contrario, il punto migliore comprime aggressivamente da quindici feature base a sole tre, mostrando che l'aggregazione puo' avere un ruolo reale quando la dimensionalita' di partenza e' piu' alta. La variante pesata per correlazione batte quella diretta in modo quasi sistematico su entrambi i dataset (undici vittorie su dodici valori di cluster su `churn`, dodici su quattordici su `orange`, in entrambe le varianti), piu' costantemente di quanto osservato per la PCA pesata.
+
+#align(center)[
+  #image("../img/32_agglomeration_vs_pca_orange_sbilanciata.svg", width: 60%)
+]
+
+Confrontata direttamente con la PCA sulle stesse quattro combinazioni dataset-variante, la feature agglomeration vince una sola volta - su `churn` in variante sbilanciata, con un margine netto di MCC ma a un costo quasi diciannove volte superiore rispetto al corrispondente risultato PCA. Sulle medie delle quattro celle la qualita' risulta sostanzialmente equivalente tra le due tecniche (differenza di MCC nel rumore), ma il tempo medio di selezione e' quasi un ordine di grandezza piu' alto per l'agglomerazione - conseguenza diretta del fatto che, sui due casi in cui vince, il numero di cluster migliore lascia la rappresentazione quasi alla dimensionalita' originale, senza ottenere il beneficio computazionale che normalmente ci si aspetterebbe da una riduzione dimensionale.
+
+La feature agglomeration non emerge quindi come un'alternativa preferibile alla PCA: a parita' di qualita' media, il costo computazionale e' sistematicamente peggiore. Entrambe le tecniche di riduzione dimensionale a monte, testate in isolamento, condividono la stessa conclusione di fondo - nessun beneficio netto quando il motore di selezione a valle (screening, filtro, criterio di stop) sta gia' facendo un lavoro di selezione mirato sulle feature originali.
+
 == Rimozione fisica delle colonne
 
 Un'ottava leva agisce, a differenza delle precedenti, in piu' punti possibili della pipeline: invece di escludere una colonna scartata solo come generatrice futura (il filtro sul peso descritto sopra), la si rimuove fisicamente dal modello Gurobi, cosicche' non contribuisca piu' ne' all'obiettivo ne' al fit finale. Sono state confrontate tre varianti, mai cumulabili tra loro: una rimozione a fine fase (valutazione sulle sole colonne aggiunte in quella fase, prima di costruire il pool del grado successivo), una dopo ogni singola colonna aggiunta (rivalutando il peso di tutte le colonne ancora vive, non solo dell'ultima), e una a fine intera selezione (un solo sfoltimento sui pesi finali, equivalente a `meta_exhaustive` puro fino a quel momento). Come per il filtro sul peso, la soglia $tau$ e' relativa al peso massimo tra le colonne valutate in ciascun controllo, con una griglia completa da 0.90 a 0.10.
@@ -375,3 +420,5 @@ Lo stesso test di Friedman con post-hoc di Nemenyi gia' applicato a screening e 
 ]
 
 Il pool statisticamente giustificato per la patience e' quindi $\{21, 34, 55\}$, che si affianca ai pool gia' fissati per screening e filtro nella macchina precedente, riducendo ulteriormente il numero di iperparametri che la ricerca nested dovra' stimare per ogni fold esterno. Combinando i tre pool, la griglia della macchina successiva (quarta macchina, rimozione fisica delle colonne) scende a ventisette combinazioni per la parte ereditata da questa macchina, prima di aggiungere la nuova dimensione.
+
+Il tentativo di estendere questa macchina con la rimozione fisica delle colonne in modalita' `dopo_colonna` (l'unica delle tre varianti non ridondante con il filtro sul peso gia' presente, si veda la sezione precedente) e' stato interrotto prima del completamento per costo computazionale eccessivo: a parita' di core il tasso di completamento osservato era di circa la meta' di quello della macchina con la sola patience, coerente con l'ipotesi che la rimozione fisica, a differenza del filtro soft, comporti un costo aggiuntivo reale - toglie dal modello colonne che erano state selezionate perche' miglioravano l'obiettivo, costringendo a un nuovo fit senza quel contributo, mentre il filtro si limita a escludere quelle stesse colonne come generatrici del grado successivo senza mai rimuoverle dal modello. Sui dati parziali raccolti prima dell'interruzione (un solo fold esterno, un solo dataset), anche l'assetto piu' permissivo della soglia di rimozione - quello che rimuove meno e quindi si allontana meno dalla macchina precedente - non recupera la qualita' della macchina con la sola patience, mentre il tasso di combinazioni che si arrestano per raggiungimento del limite di grado piu' che raddoppia rispetto a quanto osservato in quest'ultima. La rimozione fisica delle colonne non viene quindi portata avanti nell'assemblaggio: il filtro sul peso, gia' presente, ottiene concettualmente lo stesso obiettivo di restringere il pool generatore del grado successivo, senza il costo aggiuntivo di dover rifittare il modello dopo ogni rimozione.
