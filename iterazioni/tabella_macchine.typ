@@ -166,7 +166,7 @@
     [0.5575],
     [0.8809],
     [6.7 min],
-    [PCA_weighted riduce più di PCA normale. Sempre pari/peggio di sf. PCA classico degenere (MCC=0) su tutta "orange" normale.],
+    [PCA_weighted riduce più di PCA normale. Sempre pari/peggio di sf. PCA classico degenere (MCC=0) su orange normale.],
   ),
 
   ..row(
@@ -209,5 +209,19 @@
     [N.D.],
     [N.D.],
     [Costo eccessivo, nessun beneficio di qualità nemmeno nell'assetto più permissivo.],
+  ),
+
+  ..row(
+    col-definitiva,
+    [*sfs_no_limits* (sfsnl)],
+    [#emoji.crossmark],
+    [#emoji.checkmark.box],
+    [#emoji.checkmark.box],
+    [#emoji.checkmark.box],
+    [#emoji.crossmark],
+    [0.6667],
+    [0.9127],
+    [22.2 min],
+    [Cap di grado rimosso quindi più lenta di sfs ma 4x più rapida di meta_exh.],
   ),
 )
