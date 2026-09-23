@@ -255,3 +255,85 @@ Estendendo `SVC_KT` a gradi superiori a due, il grado tre risulta quasi sempre i
 L'approssimazione del kernel richiede uno sketch molto piu' grande del numero di colonne che la selezione incrementale sceglie esplicitamente per arrivare a competere: sui due dataset dove supera la SVM lo fa solo al multiplier piu' alto testato, con la curva ancora in crescita. Su un dataset (il tumore al seno, noto in letteratura per essere quasi linearmente separabile) la selezione incrementale non ha scelto nessuna colonna quadratica su nessun fold, rendendo il confronto con questa specifica baseline non significativo in quel caso - la definizione relativa del numero di componenti degenera quando non ci sono colonne selezionate a cui essere relativa.
 
 Nessuna di queste tre baseline aggiuntive cambia la conclusione principale del capitolo, che riguarda il vantaggio della selezione incrementale rispetto al kernel trick completo; completano pero' il quadro lasciato aperto dal solo confronto con `SVC_KT` a grado due, mostrando che il vantaggio della SVM non e' uniforme rispetto a ogni possibile avversario a grado fisso.
+
+= Riordino della linea a kernel fisso: la SVM a piu' gradi, tunata, contro tutte le baseline
+
+Le sezioni precedenti confrontavano la SVM - sempre ferma a grado due, con una column generation grezza (nessuna regola di selezione condivisa tra fold, motore Gurobi non ancora scelto) - contro le baseline a grado fisso. Un riordino successivo estende il confronto su tre fronti contemporaneamente: la SVM stessa viene testata a piu' gradi (non solo due), la sua meccanica interna (regola di selezione, motore di ottimizzazione) viene scelta con lo stesso rigore statistico gia' usato per gli iperparametri $C$ e $lambda$, e il confronto finale con le baseline viene ripetuto sulla macchina cosi' tunata - a parita' di protocollo (nested 5+5, stessi fold), cosi' da poter leggere direttamente l'effetto del tuning.
+
+== Punto di partenza: la SVM grezza a piu' gradi
+
+Il primo passo generalizza il protocollo nested visto sopra: la SVM (ancora con column generation grezza, motore `cold_barrier` senza crossover, nessuna regola condivisa tra i cinque fold interni) viene valutata a grado $2$, $3$ e $4$ - non piu' solo due - contro le tre baseline a grado fisso (`SVC_KT`, `SVC_L` nello stesso spazio esplicito, `SVC_A` con approssimazione Tensor Sketch), ciascuna a sua volta libera di scegliere il proprio grado e il proprio $C$ migliore indipendentemente. Il grado massimo e' stato fissato a quattro su tutti i dataset per coerenza (il pool di monomi cresce come $binom(n+d-1,d)$: a grado cinque arriva fino a 7.6 milioni di colonne su `sonar`, troppo per la costruzione esplicita).
+
+#align(center)[
+  #table(
+    columns: 5,
+    align: (left, left, left, left, right),
+    [*dataset*], [*variante*], [*SVM (miglior grado)*], [*miglior baseline*], [*scarto MCC*],
+    [cancer], [normale], [grado 3: 0.892], [SVC_L @ grado 2: 0.947], [$-0.056$],
+    [cancer], [sbilanciata], [grado 3: 0.887], [SVC_L @ grado 2: 0.928], [$-0.041$],
+    [churn], [normale], [grado 3: 0.804], [SVC_A(x20) @ grado 3: 0.844], [$-0.040$],
+    [churn], [sbilanciata], [grado 3: 0.789], [SVC_A(x10) @ grado 3: 0.841], [$-0.052$],
+    [german], [normale], [grado 2: 0.318], [SVC_L @ grado 2: 0.343], [$-0.025$],
+    [german], [sbilanciata], [grado 2: 0.329], [SVC_KT @ grado 3: 0.320], [$+0.010$],
+    [ionosphere], [normale], [grado 3: 0.678], [SVC_A(x5) @ grado 2: 0.824], [$-0.146$],
+    [ionosphere], [sbilanciata], [grado 3: 0.678], [SVC_KT @ grado 2: 0.793], [$-0.115$],
+    [sonar], [normale], [grado 2: 0.608], [SVC_KT @ grado 3: 0.736], [$-0.128$],
+    [sonar], [sbilanciata], [grado 2: 0.588], [SVC_KT @ grado 3: 0.736], [$-0.149$],
+  )
+]
+
+Il quadro e' netto: su nove combinazioni dataset/variante su dieci la migliore baseline a grado fisso resta superiore alla SVM grezza, spesso con margini ampi (fino a $0.15$ punti di MCC su `ionosphere` e `sonar`). L'unica eccezione e' `german` in variante sbilanciata, dove la SVM supera lievemente `SVC_KT` al proprio grado migliore. Questo e' il punto di partenza da migliorare: la macchina non e' ancora tunata, e il confronto a piu' gradi mostra che il vantaggio della selezione incrementale visto nelle sezioni precedenti su `german` non si generalizza automaticamente agli altri dataset una volta che le baseline stesse possono scegliere il proprio grado migliore.
+
+== Come l'abbiamo migliorata: scelta della regola e del motore
+
+Due scelte interne alla SVM erano rimaste fissate per comodita' nei capitoli precedenti - la regola che combina il gradiente dei cinque fold interni in un'unica decisione di selezione, e il motore Gurobi usato per risolvere il problema quadratico - e vengono ora scelte con lo stesso rigore usato per $C$ e $lambda$: un confronto statistico (Wilcoxon appaiato, correzione Holm-Bonferroni) su tutti e cinque i dataset insieme, K-fold semplice ($K=2 dots 10$, $C=1$ fisso, non nested - la scelta della meccanica interna non richiede il costo di una validazione nested completa, quella arriva dopo sulla macchina gia' decisa).
+
+*Regola di selezione*: diciassette configurazioni confrontate - le undici regole storiche del capitolo (minimizza feature negative, mediana, massimizza singole metriche, min/max tra i fold) piu' `mean_and_std` (media piu' $lambda$ volte la deviazione standard del gradiente tra i cinque fold) a $lambda in {0,1,2,3}$, incluse le due nuove regole `maximize_mcc` e `maximize_baccuracy` pensate apposta per le due metriche piu' recenti del progetto. Il risultato e' netto: `mean_and_std` a $lambda=2$ o $lambda=3$ domina ogni altra regola su ogni metrica di qualita' (zero sconfitte su tutti i confronti diretti, sia in variante normale che sbilanciata) - nessuna delle regole nuove basate su MCC/balanced accuracy si avvicina. Tra $lambda=2$ e $lambda=3$, pari merito sulla qualita': lo spareggio va sulla velocita', dove $lambda=3$ vince nettamente. *Scelta: `mean_and_std`, $lambda=3$.*
+
+*Motore di ottimizzazione*: sette motori confrontati (barrier con e senza crossover, simplesso primale e duale a freddo con e senza focus numerico extra, e `warm_primal` con vero warm-start incrementale), a regola ormai fissa. Sulla qualita' i sette motori sono statisticamente indistinguibili (atteso: stesso problema quadratico, stessa soluzione se risolto correttamente) - la differenza e' tutta su velocita' e robustezza. `warm_primal` e la SVC lineare duale risultano appaiati come i piu' veloci; ma `warm_primal` non fallisce mai su nessun dataset, mentre la SVC duale fallisce ripetutamente su `german` (margine quasi separabile, il solutore SMO non converge). *Scelta: `warm_primal`.*
+
+== Come siamo messi alla fine: la macchina tunata contro le baseline
+
+Con regola e motore fissati, il confronto nested a piu' gradi contro le tre baseline viene ripetuto sulla macchina tunata - stesso protocollo, stessi fold, stesse baseline, cosi' che ogni differenza rispetto alla tabella della sezione precedente sia attribuibile solo al tuning.
+
+#align(center)[
+  #table(
+    columns: 5,
+    align: (left, left, left, left, right),
+    [*dataset*], [*variante*], [*SVM tunata (miglior grado)*], [*miglior baseline*], [*scarto MCC*],
+    [cancer], [normale], [grado 2: 0.910], [SVC_L @ grado 2: 0.948], [$-0.038$],
+    [cancer], [sbilanciata], [grado 3: 0.929], [SVC_L @ grado 2: 0.948], [$-0.018$],
+    [churn], [normale], [grado 4: 0.799], [SVC_A(x50) @ grado 3: 0.847], [$-0.048$],
+    [churn], [sbilanciata], [grado 4: 0.751], [SVC_KT @ grado 3: 0.827], [$-0.076$],
+    [german], [normale], [grado 2: 0.396], [SVC_L @ grado 2: 0.387], [$+0.009$],
+    [german], [sbilanciata], [grado 2: 0.367], [SVC_L @ grado 2: 0.358], [$+0.009$],
+    [ionosphere], [normale], [grado 2: 0.702], [SVC_KT @ grado 2: 0.788], [$-0.086$],
+    [ionosphere], [sbilanciata], [grado 3: 0.692], [SVC_KT @ grado 2: 0.793], [$-0.102$],
+    [sonar], [normale], [grado 2: 0.588], [SVC_KT @ grado 3: 0.736], [$-0.149$],
+    [sonar], [sbilanciata], [grado 2: 0.617], [SVC_KT @ grado 3: 0.736], [$-0.119$],
+  )
+]
+
+Il tuning non produce un miglioramento uniforme, ma un quadro piu' favorevole nel complesso: su `german` la SVM ora supera la miglior baseline in *entrambe* le varianti (non solo la sbilanciata come prima), lo scarto resta identico e positivo nelle due ($+0.009$). Su `cancer` e `ionosphere` lo scarto negativo si riduce sensibilmente (cancer sbilanciata: da $-0.041$ a $-0.018$; ionosphere normale: da $-0.146$ a $-0.086$). Su `churn` e `sonar` il quadro resta sostanzialmente invariato o lievemente peggiore (churn sbilanciata: da $-0.052$ a $-0.076$) - il tuning di regola e motore aiuta a scegliere meglio *quali* colonne selezionare e a fittarle in modo piu' affidabile, ma non compensa uno svantaggio strutturale quando la baseline (tipicamente `SVC_KT` a grado tre) ha semplicemente piu' informazione disponibile a quel grado.
+
+La conclusione onesta di questo riordino: la selezione incrementale a kernel fisso, anche dopo aver scelto con rigore statistico ogni sua componente interna, resta in una posizione di svantaggio rispetto al miglior avversario a grado fisso sulla maggioranza dei dataset testati - `german` e' l'eccezione strutturale gia' nota dalle iterazioni 06/07, ora confermata su entrambe le varianti. Il resto del capitolo (regole aggiuntive come screening/rimozione colonne, e in prospettiva l'approssimazione via power iteration del gradiente per accelerare la ricerca a gradi piu' alti senza pagarne il costo combinatorio) resta aperto come sviluppo successivo.
+
+= Accelerare la ricerca: power iteration sul gradiente
+
+Il collo di bottiglia della column generation a kernel fisso e' strutturale: il pool di monomi candidati a grado $d$ cresce come $binom(n+d-1,d) = O(n^d)$, e a ogni round della ricerca il gradiente di *ogni* candidato va ricalcolato per trovare il migliore - il costo per round e' $O(m dot n^d)$, gia' a grado quattro diventa proibitivo su dataset con molte feature (`sonar`, 60 feature base, arriva a 595665 candidati a grado quattro).
+
+L'idea, sviluppata algebricamente (si veda `prossima_iterazione.typ`), e' evitare del tutto la costruzione e scansione del pool completo: il gradiente di un monomio di grado due e' una forma quadratica $z^top X^top "diag"(w) X z$ nel senso che il suo valore per la coppia $(i,j)$ e' l'elemento $(i,j)$ della matrice $X^top "diag"(w) X$ - la sua direzione dominante si trova con una *power iteration* classica ($z <- X^top(w * (X z))$, una ventina di passi, costo $O(m dot n)$ per passo, mai $O(m dot n^2)$), generalizzata a grado $d$ contraendo il gradiente su $d-1$ assi ($z <- X^top(w * (X z)^(d-1))$, stesso costo per passo, cambia solo l'esponente). Le $K=ceil(sqrt(n))$ feature con la coordinata di $z$ piu' grande in valore assoluto formano una shortlist; solo le combinazioni costruite ESCLUSIVAMENTE da quella shortlist (AND, non OR - un bug di implementazione scoperto e corretto durante questa iterazione aveva inizialmente incluso un candidato se anche una sola delle sue $d$ feature era in shortlist, vanificando quasi del tutto il vantaggio a grado alto) vengono costruite e valutate per davvero, on demand, mai il pool intero: $binom(K+d-1,d) = O(K^d)$ candidati invece di $O(n^d)$.
+
+#align(center)[
+  #image("../img/36_power_iteration_speedup_qualita.svg", width: 100%)
+]
+
+Il guadagno di velocita' e' netto e cresce con il grado, esattamente come previsto dalla teoria: da $63.0$ volte (grado due, variante normale) fino a $42.5$ volte (grado quattro, variante sbilanciata), aggregato sui cinque dataset del capitolo. Il prezzo e' in qualita': l'MCC medio della power iteration resta sistematicamente sotto quello della scansione esaustiva a ogni grado e variante (es. grado quattro normale: $0.6905$ contro $0.7642$) - un divario che non si restringe al crescere del grado, segno che non e' un problema di assestamento iniziale ma un limite strutturale del metodo.
+
+#align(center)[
+  #image("../img/36_power_iteration_hitrate.svg", width: 70%)
+]
+
+Una diagnostica indipendente conferma direttamente l'origine del divario: quanto spesso la shortlist (unione sui fold) contiene davvero la coppia di feature con il gradiente piu' negativo in assoluto, misurato con un ground truth a scansione completa? Aggregato sui cinque dataset, solo il $17.9%$ delle volte - varia da un minimo del $12.6%$ su `sonar` (il dataset con piu' feature base, dove la shortlist a $K=sqrt(n)$ e' relativamente piu' stretta) a un massimo del $29.1%$ su `german`. La power iteration a un solo autovettore dominante, come dichiarato onestamente nella nota che la propone, da' una *direzione*, non l'argmin esatto: su matrici con piu' direzioni forti comparabili (autovalori vicini) l'autovettore dominante mescola feature provenienti da coppie diverse, perdendo sistematicamente candidati che una regola piu' ricca (rango superiore a uno, invece di un solo autovettore) probabilmente recupererebbe - lo sviluppo naturale successivo, non ancora tentato in questa iterazione.
+
+In sintesi: la power iteration funziona esattamente come promette sul fronte della velocita' (l'argomento asintotico si conferma empiricamente, non solo sulla carta), ma non e' - allo stato attuale - un sostituto della scansione esaustiva a costo zero. E' un compromesso esplicito velocita'/qualita', utile quando il grado o il numero di feature rendono la scansione completa impraticabile, non ancora una tecnica da preferire di default a parita' di risorse.
