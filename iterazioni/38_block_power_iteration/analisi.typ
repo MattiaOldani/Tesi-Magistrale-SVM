@@ -1,0 +1,21 @@
+= 38: power iteration a blocco (rango r) - analisi
+
+Evoluzione diretta di 36/11-12 e 37 (rango 1): invece di un solo autovettore/vettore singolare dominante, si mantiene un sottospazio di dimensione r (block power iteration con ri-ortogonalizzazione QR per il caso a matrice/bipartito; deflazione sequenziale del tensor power method per il caso tensoriale grado >=3 kernel fisso, dove non c'e' un QR pulito). Motivazione: 36/11-12 e 37 avevano mostrato hit-rate basso (17.9% aggregato) col rango 1 - la shortlist da una sola direzione perde sistematicamente le coppie che caricano su direzioni secondarie. Derivazione matematica completa in `prossima_iterazione.typ`, verificata numericamente su dati sintetici prima di ogni deploy (matrice: proiezione energia >99% su rango 3 contro eigh/SVD esatti; tensore: senza deflazione le componenti collassano, con deflazione si separano nettamente).
+
+== 38/1-2: kernel fisso, grado 2
+
+Hit-rate cresce nettamente con r (24.8% -> 80.2% da r=1 a r=5, rank medio 25.7 -> 1.2). Sulla pipeline reale (5 dataset, protocollo di 36/11) il pattern e' identico su tutti e 5: r=1 velocissimo (2.4x-6.25x) ma MCC sotto il bare; gia' r=2/3 l'MCC pareggia o supera il bare mantenendo uno speedup reale (1.05x-1.9x); da r=4 in su lo speedup collassa verso 1x o sotto - il pool candidati (piccolo su questi dataset, n_base 13-60) satura e la PI diventa puro overhead senza piu' guadagno. Il punto dolce pratico e' r=2/3.
+
+== 38/3-4: kernel fisso, grado 3/4 (tensoriale, deflazione)
+
+Rango 1 molto peggio che a grado 2 (hit-rate 4.8%/2.3% a grado 3/4 contro 24.8% a grado 2 - pool molto piu' grandi, la direzione dominante singola copre una frazione minore dello spazio). La deflazione recupera comunque in modo netto (grado 3: fino a 53.5% a r=5; grado 4: fino a 40.3%). Sulla pipeline il pattern e' molto piu' marcato che a grado 2, coerente con pool piu' grandi: r=1 resta velocissimo (~24x su entrambi i gradi) con un gap di qualita' vero (mcc 0.71/0.68 vs bare 0.78/0.77); gia' r=3/4 pareggia quasi il bare mantenendo pero' uno speedup reale (1.3x-2x), a differenza di grado 2 dove lo speedup a quel punto era gia' quasi azzerato - conferma diretta che il vantaggio del rango r cresce con la dimensione del pool.
+
+== 38/5-6: kernel variabile (bipartito)
+
+Stesso meccanismo, generalizzato al caso rettangolare (SVD troncata a rango r via block orthogonal iteration per grado >=3; matrice quadrata per grado 2). Recupero ancora piu' netto che nel kernel fisso: grado 2 arriva al 94.7%/95.4% di hit-rate a r=4/5; le fasi grado >=3 (aggregate su tutta la ladder, fino a grado 10 raggiunto in alcune configurazioni) arrivano all'81.2% a r=5.
+
+Sulla pipeline reale, orange (0 fallimenti, dato pulito) conferma la stessa storia con margine ancora maggiore: da r=3 in su l'MCC supera il bare (0.5382/0.5434/0.5382 contro bare 0.5333), e lo speedup non scende mai sotto 1x nemmeno a r=5 (1.16x) - i pool piu' grandi del kernel variabile non saturano come nel kernel fisso. Churn ha una fragilita' numerica nota su diversi (K, balanced) - GIA' presente in 37 (rango 1) sugli stessi identici K/balanced, verificato confrontando i fallimenti dei due run: non e' un bug introdotto qui, e' una proprieta' del dataset/protocollo a gradi alti con pesi bilanciati. Sui superstiti (n ridotto, 7-18 a seconda della variante) il pattern e' comunque coerente: recupero graduale con r, quasi a pareggio col bare a r=5 (0.8098 contro 0.8291).
+
+== Conclusione
+
+Il rango r chiude quasi del tutto il gap di qualita' del rango 1 su tutte e 4 le varianti testate (matrice, tensore, bipartito grado 2, bipartito grado >=3), mantenendo comunque uno speedup reale - tanto piu' grande quanto piu' grande e' il pool originale (kernel variabile > kernel fisso grado 3/4 > kernel fisso grado 2). Il punto dolce pratico va scelto in base alla dimensione del problema: r piccolo (2-3) quando il pool e' piccolo e satura in fretta, r piu' alto (4-5) quando il pool e' grande e c'e' ancora margine. Nessun singolo r "vince" universalmente - e' il parametro esplicito, gia' teorizzato in `prossima_iterazione.typ`, che permette di scegliere il punto della curva velocita'/qualita' piu' adatto al problema, invece del compromesso fisso e poco controllabile del rango 1.
