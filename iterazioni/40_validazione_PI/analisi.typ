@@ -35,3 +35,16 @@ Tempo, a parità di configurazione (stesso fold, variante e C, sui 25 casi in co
 == Conclusione
 
 Nel test sincero la PI a rango r è competitiva con SVC_KT solo a grado 2 (kernel fisso), mentre a grado 3 è sistematicamente peggiore e a grado 4 misto. Nel kernel variabile invece la PI a rango 4 è alla pari o migliore della ricerca esaustiva `meta_exhaustive` (migliore su orange in entrambe le varianti e su churn normale, peggiore di 0.02 su churn sbilanciata) con modelli molto più piccoli e, a parità di configurazione, più rapida su orange (3-4.5 volte) e mista su churn: è il risultato positivo della linea PI. Il kernel fisso resta il punto debole.
+
+== Quadro completo delle baseline (SVM esaustiva, SVC_L, SVC_A)
+
+Il confronto nested di 40 sostituisce solo il motore di ricerca interna rispetto a 35/05: SVC_KT e' riusata da 35/02 (stessi fold, MCC identici nei due JSON, verificato), SVC_L e SVC_A sono ricalcolate sulle colonne scelte dalla PI, la SVM a scansione esaustiva e' quella di 35/05. L'analisi di 40 commentava solo PI contro SVC_KT; i dati di SVC_L e SVC_A erano nel JSON ma non analizzati. Script `analisi_40_quadro_completo.py`, output `risultati_validazione_PI/quadro_completo_40.json`.
+
+MCC medio sul test esterno, media dei 5 dataset (media dei fold esterni per dataset, poi dei dataset). SVC_A con moltiplicatore x1 e x50 e con il miglior moltiplicatore, scelto a posteriori sul test (quindi ottimistico; il moltiplicatore non e' selezionato sui fold interni):
+
+- normale: grado 2, SVM esaustiva 0.641, SVM PI 0.651, SVC_KT 0.612, SVC_L 0.648, SVC_A x1 0.247 / x50 0.481 / miglior 0.483; grado 3, 0.619, 0.642, 0.700, 0.633, 0.395 / 0.632 / 0.656; grado 4, 0.611, 0.579, 0.570, 0.605, 0.268 / 0.468 / 0.468.
+- sbilanciata: grado 2, 0.636, 0.644, 0.601, 0.646, 0.263 / 0.458 / 0.460; grado 3, 0.624, 0.622, 0.700, 0.633, 0.419 / 0.673 / 0.687; grado 4, 0.562, 0.591, 0.568, 0.596, 0.273 / 0.447 / 0.454.
+
+Letture: (i) la PI e la scansione esaustiva sono nel rumore a ogni grado (differenza PI - esaustiva: +0.010, +0.023, -0.032 normale; +0.008, -0.002, +0.029 sbilanciata), coerente con hit-rate e MCC di 38; (ii) SVC_L, cioe' la SVC primale sullo stesso insieme di colonne, fa quanto la SVM o poco meglio (SVC_L - SVM tra -0.01 e +0.03): il vantaggio o svantaggio della SVM incrementale rispetto a SVC_KT e' dovuto alla scelta delle colonne, non al motore di fit; (iii) la SVC_KT domina a grado 3 (0.700 in entrambe le varianti, +0.06-0.08 sulla SVM) e non a grado 2 e 4, dove e' pari o sotto; (iv) SVC_A e' la baseline piu' debole a ogni grado e molto sensibile al moltiplicatore (x1 0.25-0.42, x50 0.45-0.67), con un massimo di 0.687 a grado 3 sbilanciata solo con il moltiplicatore scelto sul test.
+
+Costo di selezione (somma sulle 13 C, media su dataset e fold, secondi) e colonne selezionate (normale): grado 2, esaustiva 16.0 s / 13.5 colonne, PI 16.7 s / 10.3; grado 3, 873.7 s / 295.8 colonne, PI 300.0 s / 69.6 (speedup 2.9x, modello 4.2 volte piu' piccolo con MCC +0.023); grado 4, 2935.9 s / 62.8, PI 2480.3 s / 38.5 (speedup 1.18x). Sbilanciata: 16.9 / 914.2 / 2968.4 s contro 18.1 / 282.9 / 2603.7 s. Lo speedup del nested e' quindi 0.9-1x a grado 2, circa 3.2x a grado 3 e 1.1-1.2x a grado 4: piu' basso di quello del protocollo diretto di 38 perche' a grado 4 molti task sono chiusi dal limite di tempo per task.
