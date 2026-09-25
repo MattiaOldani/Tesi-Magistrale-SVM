@@ -22,7 +22,7 @@
   )
 ]
 
-Tutti e cinque i dataset sono problemi di classificazione binaria, scelti per coprire situazioni diverse (bilanciamento delle classi, numero di feature rispetto al numero di punti) su cui confrontare SVM incrementale e SVC di riferimento nelle sezioni seguenti.
+Tutti e cinque i dataset sono problemi di classificazione binaria, scelti per coprire situazioni diverse (bilanciamento delle classi, numero di feature rispetto al numero di punti) su cui confrontare SVM incrementale e SVC di riferimento nelle sezioni seguenti. Un sesto dataset, Parkinson speech (756 righe, 752 feature continue), e' introdotto solo nell'ultima sezione del capitolo, dove serve a verificare il comportamento dei metodi di ricerca della shortlist con un numero molto elevato di feature base.
 
 = La SVM primale con column generation
 
@@ -355,3 +355,89 @@ A grado due l'hit-rate cresce in modo monotono e marcato con $r$: dal $24.8%$ de
 A grado tre e quattro il quadro e' qualitativamente identico ma quantitativamente piu' netto, coerente con pool di candidati molto piu' grandi: il rango uno parte da un hit-rate assai piu' basso ($4.8%$ a grado tre, $2.3%$ a grado quattro - la direzione dominante singola copre una frazione ancora minore di uno spazio piu' ampio) ma la deflazione recupera comunque terreno in modo sostanziale ($53.5%$ e $40.3%$ a $r=5$, rispettivamente). Sulla pipeline lo speedup resta molto piu' alto ancora a $r$ non banale: a $r=1$ circa $24$ volte su entrambi i gradi (con un divario di qualita' reale, MCC $0.709$/$0.678$ contro $0.778$/$0.772$ del bare), ma gia' a $r=3$-$4$ l'MCC pareggia quasi il bare mantenendo comunque uno speedup di $1.3$-$2$ volte - a differenza del grado due, dove alla stessa qualita' lo speedup era gia' pressoche' azzerato. Il vantaggio pratico del rango $r$ cresce dunque con la dimensione del pool originale: piu' grande il pool, piu' a lungo conviene alzare $r$ prima che la shortlist saturi.
 
 Il rango $r$ non elimina il compromesso velocita'/qualita' della power iteration, ma lo rende esplicito e controllabile: invece di un singolo punto fisso (il rango uno, veloce ma impreciso), offre una curva continua tra scansione quasi-esatta e scorciatoia aggressiva, con il punto pratico migliore che dipende dalla scala del problema - piccolo su pool gia' piccoli, piu' alto su pool grandi dove c'e' ancora margine prima della saturazione.
+
+== Validazione nested del rango $r$ e sottospazio di Krylov
+
+I confronti precedenti sulla power iteration usano un protocollo diretto (un solo $C$, nessuna selezione degli iperparametri sull'insieme di test), adatto a misurare velocita' e hit-rate ma non a produrre un confronto sincero con le baseline. La validazione conclusiva ripete quindi il protocollo della nested cross-validation ($K_"out" = 5$, $K_"in" = 5$) sostituendo la scansione esaustiva con la power iteration a blocco: per ogni fold esterno e per ciascuna delle due varianti (normale e sbilanciata) il valore di $C$ e' scelto su 13 candidati ($10^(-3)$ ... $10^3$) con lo stesso criterio di sopravvivenza e distanza usato dalle macchine precedenti, e le metriche sono riportate sul solo test esterno.
+
+#align(center)[
+  #image("../img/40_validazione_PI_kernel_fisso_pi_vs_kt.svg", width: 100%)
+]
+
+Rispetto alla SVC con trucco del kernel (`SVC_KT`) allo stesso grado, la differenza media di MCC sui cinque dataset e' favorevole alla power iteration a grado due ($+0.039$ nella variante normale, $+0.043$ nella sbilanciata; 15 fold esterni su 25 a favore), sfavorevole a grado tre ($-0.058$ e $-0.078$; 9 e 8 fold su 25 a favore) e prossima alla parita' a grado quattro ($+0.009$ e $+0.022$). Il quadro per dataset non e' uniforme: a grado due la power iteration migliora `cancer` ($+0.18$/$+0.22$), `german` ($+0.16$/$+0.12$) e `sonar` ($+0.10$), peggiora `churn` ($-0.18$/$-0.13$) e `ionosphere` ($-0.06$/$-0.09$); a grado tre e' peggiore sulla maggior parte dei dataset (`sonar` $-0.22$/$-0.20$, `churn` $-0.09$/$-0.12$). Sui dati di `cancer` a gradi due e quattro la stessa `SVC_KT` mostra valori di MCC molto bassi ($0.72$ e $0.60$ nella variante normale, contro $0.94$ della SVC primale nello stesso spazio): i grandi scarti positivi su questo dataset riflettono in parte la fragilita' della baseline, non solo la qualita' della power iteration. Il costo della selezione cresce rapidamente con il grado (somma sui 13 valori di $C$ fino a circa $6000$ secondi per fold a grado quattro su `sonar`), mentre il fit finale e' un singolo problema di ottimizzazione di frazioni di secondo.
+
+Sul piano della qualita' il risultato della validazione sincera e' quindi piu' cauto di quello del protocollo diretto: il rango $r$ chiude il divario di hit-rate, ma a parita' di protocollo nested la power iteration non supera in modo sistematico la baseline a kernel fisso.
+
+Il quadro completo dei riferimenti, sugli stessi fold esterni e con la stessa griglia di $C$, comprende oltre alla SVC con trucco del kernel anche la SVM con scansione esaustiva della sezione precedente, la SVC primale nello stesso spazio delle colonne scelte (`SVC_L`) e la SVC approssimata con sketch polinomiale (`SVC_A`). La tabella riporta l'MCC medio sul test esterno, mediato prima sui fold esterni e poi sui cinque dataset; per `SVC_A` sono indicati il moltiplicatore piu' piccolo e il piu' grande della griglia e il valore migliore, quest'ultimo scelto a posteriori guardando il test e quindi ottimistico.
+
+#align(center)[
+  #table(
+    columns: 8,
+    align: (left, left, right, right, right, right, right, right),
+    [*variante*], [*grado*], [*SVM esaustiva*], [*SVM PI*], [*SVC_KT*], [*SVC_L*], [*SVC_A x1 / x50*], [*SVC_A migliore*],
+    [normale], [2], [0.641], [0.651], [0.612], [0.648], [0.247 / 0.481], [0.483],
+    [normale], [3], [0.619], [0.642], [0.700], [0.633], [0.395 / 0.632], [0.656],
+    [normale], [4], [0.611], [0.579], [0.570], [0.605], [0.268 / 0.468], [0.468],
+    [sbilanciata], [2], [0.636], [0.644], [0.601], [0.646], [0.263 / 0.458], [0.460],
+    [sbilanciata], [3], [0.624], [0.622], [0.700], [0.633], [0.419 / 0.673], [0.687],
+    [sbilanciata], [4], [0.562], [0.591], [0.568], [0.596], [0.273 / 0.447], [0.454],
+  )
+]
+
+La power iteration a rango $r$ e la scansione esaustiva danno risultati equivalenti a ogni grado (differenze di MCC comprese tra $-0.032$ e $+0.029$, di segno alterno), coerentemente con la stima dell'hit-rate. La SVC primale sullo stesso insieme di colonne ottiene valori vicini a quelli della SVM, in genere leggermente superiori (differenza tra la SVC primale e la SVM compresa tra $-0.01$ e $+0.03$): la differenza rispetto alla SVC con trucco del kernel dipende quindi dalla scelta delle colonne e non dal motore di ottimizzazione del fit finale. La SVC con trucco del kernel prevale a grado tre ($0.700$ contro $0.62$-$0.64$), mentre a grado due e a grado quattro le tre macchine sono confrontabili. La SVC approssimata e' la baseline piu' debole a ogni grado ed e' molto sensibile al moltiplicatore.
+
+Sul fronte del costo, il tempo di selezione (somma sulle 13 valori di $C$, media su dataset e fold) passa nella variante normale da $874$ a $300$ secondi a grado tre, con un modello di $70$ colonne contro $296$ e un MCC medio piu' alto di $0.023$, mentre a grado due i due metodi sono equivalenti ($16.0$ e $16.7$ secondi) e a grado quattro il guadagno e' modesto ($2936$ contro $2480$ secondi, fattore $1.18$): a questo grado numerosi task sono chiusi dal limite di tempo per task, per cui il tempo della power iteration e' sottostimato. Lo speedup misurato in questo protocollo e' dunque inferiore a quello del protocollo diretto della sezione precedente.
+
+Come ulteriore tentativo di migliorare la shortlist, il rango $r$ e' stato confrontato con il sottospazio di Krylov: la ricerca della direzione dominante mediante l'iterazione di Lanczos con piena ri-ortogonalizzazione, a parita' di budget di prodotti matrice-vettore $m = r s$.
+
+#align(center)[
+  #image("../img/41_lanczos_krylov_lanczos_vs_pi_grado2.svg", width: 100%)
+]
+
+Sui cinque dataset (18 task per variante, protocollo diretto) la differenza media di MCC tra Lanczos e power iteration e' compresa tra $-0.0065$ e $+0.0028$ nelle otto configurazioni provate ($r in {3,4}$, $m$ da $6$ a $80$), senza vittorie sistematiche (ad esempio $37$ contro $35$ a $r = 3$, $m = 6$; $22$ contro $33$ a $r = 3$, $m = 30$) e con tempo totale a parita' di budget indistinguibile (rapporto tra $0.94$ e $1.06$): il tempo della ricerca della shortlist e' dell'ordine dei centesimi di secondo, trascurabile rispetto ai problemi di ottimizzazione risolti a ogni round. I pool di questi dataset sono troppo piccoli perche' un metodo a convergenza piu' rapida possa fare la differenza: quando $m$ raggiunge il numero di feature di base la ricerca di Krylov e' esatta, e la power iteration a blocco converge comunque agli stessi sottospazi dominanti. Il sottospazio di Krylov non aggiunge quindi valore a questa scala, e il rango $r$ della power iteration a blocco resta la variante adottata.
+
+== Il criterio di stop a grado tre: la patience
+
+A grado tre la power iteration selezionava molte colonne (fino a $175$ su `sonar`, che ha $208$ righe) e, nella validazione nested, restava alla pari della scansione completa a grado fisso e sotto la SVC con trucco del kernel. Poiche' la shortlist non e' il fattore limitante, si e' isolato un solo cambiamento, il criterio di stop: la *patience*, cioe' fermare la selezione dopo $P$ round consecutivi in cui l'MCC di validazione interna non migliora e restituire il modello del miglior round. Tutto il resto (fold, regola, rango, griglia di $C$, limiti di tempo) e' identico alla validazione precedente. Poiche' la traiettoria di selezione non dipende dalla patience, una sola ricerca per fold, variante e $C$ e' sufficiente: il taglio per ogni $P in {1, 2, 3, 5, 8, 13, 21, 34, 55}$ e' ricostruito a posteriori, e la coppia $(C, P)$ e' scelta sui soli fold interni con lo stesso criterio di sopravvivenza usato altrove. Sul server la ricerca senza patience riproduce le colonne selezionate della validazione precedente in tutti i casi.
+
+#align(center)[
+  #image("../img/42_patience_grado3_mcc.svg", width: 100%)
+]
+
+Con la patience l'MCC medio sui cinque dataset sale da $0.643$ a $0.663$ nella variante normale e da $0.623$ a $0.665$ nella sbilanciata, e il divario con la SVC con trucco del kernel scende da $-0.057$ e $-0.077$ a circa $-0.035$ in entrambe. Il miglioramento e' concentrato: su `german` l'MCC passa da $0.249$ a $0.376$ (normale) e da $0.287$ a $0.379$ (sbilanciata), superando la SVC con trucco del kernel ($0.318$ e $0.320$), con $2$-$18$ colonne selezionate invece di oltre $120$; su `cancer` e `ionosphere` sbilanciata il guadagno e' di $0.03$ e $0.095$; su `churn` la patience non cambia il risultato. Su `sonar` il guadagno e' nullo o negativo con la scelta congiunta di $(C, P)$, e la SVC con trucco del kernel resta molto avanti ($0.74$ contro $0.53$). Complessivamente la power iteration con patience supera la SVC con trucco del kernel su tre dataset su cinque (`cancer`, `german`, `ionosphere`), ma non su `churn` e `sonar`.
+
+#align(center)[
+  #image("../img/42_patience_grado3_curva_P.svg", width: 100%)
+]
+
+La curva dell'MCC in funzione di $P$ (con $P$ fissato, quindi da leggere come andamento e non come risultato, dato che il valore migliore sarebbe scelto guardando il test) mostra un effetto positivo per $P$ da $1$ a $21$, con massimo per $P$ tra $2$ e $8$, che si attenua per $P >= 34$, quando la patience scatta di rado. Il risultato e' cauto: con cinque fold esterni e cinque dataset, e un rumore di $0.01$-$0.02$ di MCC dovuto alla scelta del vincitore per tempo di calcolo, la patience va presentata come un rimedio al sovradattamento della selezione incrementale a grado tre, non come la chiusura del confronto con la SVC con trucco del kernel.
+
+== Un dataset ad alta dimensione: Lanczos e power iteration su Parkinson
+
+I confronti precedenti tra sottospazio di Krylov e power iteration a blocco sono stati condotti su dataset con al piu' 60 feature base, dove la ricerca di Krylov e' gia' esatta con pochi prodotti matrice-vettore e la power iteration converge comunque agli stessi sottospazi. Per verificare se il quadro cambi quando le feature base sono molte, il confronto e' stato ripetuto con il protocollo nested ($K_"out" = 5$, $K_"in" = 5$, 13 valori di $C$, varianti normale e sbilanciata) sul dataset Parkinson speech (UCI): 756 righe, $752$ feature continue e due classi (564 e 192 esempi). Il dataset presenta tre registrazioni per paziente, ma i fold non sono costruiti per paziente, per cui le registrazioni dello stesso soggetto possono cadere in fold diversi: i valori assoluti di MCC sono quindi da intendersi come ottimistici, mentre il confronto tra metodi, condotto a parita' di fold, resta valido. Altri dataset candidati sono stati scartati: Madelon ha $500$ feature ma una SVC lineare, polinomiale di grado due e RBF ottengono MCC compreso tra $0.54$ e $0.57$ (poco piu' che casuale), mentre Musk v2 contiene $6598$ righe ricavate da soli $102$ molecole (i fold non sarebbero indipendenti).
+
+Con $752$ feature base il pool dei candidati a grado due contiene $283128$ monomi. Sono state confrontate quattro configurazioni a rango $r = 3$, a coppie di pari budget di prodotti matrice-vettore: la power iteration con $s = 20$ passi contro Lanczos con $m = 60$ (60 prodotti), e la power iteration con $s = 5$ contro Lanczos con $m = 15$ (15 prodotti), insieme alla SVC con trucco del kernel a grado due come baseline. Per contenere il costo, la selezione incrementale e' stata arrestata a $60$ colonne per ciascun task.
+
+#align(center)[
+  #image("../img/43_lanczos_alte_feature_mcc_test_esterno.svg", width: 100%)
+]
+
+Sul test esterno le differenze sono contenute nella variabilita' tra fold. Nella variante normale l'MCC medio e' $0.637$ per la power iteration con $s = 5$, $0.625$ per Lanczos con $m = 15$, $0.612$ per Lanczos con $m = 60$ e per la SVC con trucco del kernel, $0.596$ per la power iteration con $s = 20$; nella sbilanciata $0.639$, $0.633$ ($m = 60$), $0.601$ ($m = 15$) e $0.591$ ($s = 20$), contro $0.612$ della baseline, con deviazioni standard sui cinque fold esterni comprese tra $0.04$ e $0.11$. A parita' di budget la differenza media di MCC tra Lanczos e power iteration ha segno diverso a seconda della coppia e della variante (da $-0.038$ a $+0.042$) e le vittorie fold per fold sono quasi equamente divise: con cinque fold accoppiati il test di Wilcoxon esatto non puo' scendere sotto $p = 0.0625$, per cui non e' possibile dichiarare alcuna differenza significativa. Anche il confronto con la SVC con trucco del kernel non separa i metodi (differenze medie tra $-0.020$ e $+0.027$).
+
+#align(center)[
+  #image("../img/43_lanczos_alte_feature_diagnostiche_shortlist.svg", width: 100%)
+]
+
+La differenza tra i due metodi si vede invece nella qualita' della shortlist. Misurata con la diagnostica esatta su tutti i round di tutti i task, la power iteration con $s = 20$ ha un hit-rate medio di $0.82$ (angolo principale massimo, in termini di seno, pari a $0.29$) e con $s = 5$ di $0.56$ (seno $0.72$); Lanczos con $m = 60$ e' esatto ($1.00$, seno $3 dot 10^(-8)$) e con soli $m = 15$ prodotti raggiunge $0.99$ (seno mediano $0.0065$). Con un quarto dei prodotti matrice-vettore, Lanczos ottiene dunque una shortlist migliore di quella della power iteration con $s = 20$: e' la conferma sperimentale del vantaggio atteso alle alte dimensioni, assente nei dataset piccoli.
+
+#align(center)[
+  #image("../img/43_lanczos_alte_feature_traiettorie_mcc_interno.svg", width: 100%)
+]
+
+Una shortlist piu' esatta non produce pero' modelli migliori. Le sequenze di colonne scelte da Lanczos e dalla power iteration divergono presto (il prefisso comune e' in media di $2.7$ colonne a $m = 60$, l'insieme delle $60$ colonne ha indice di Jaccard $0.35$ e solo il $23%$ dei task produce la stessa sequenza), ma la traiettoria dell'MCC di validazione interna in funzione del numero di colonne e' praticamente sovrapposta per tutti i metodi: molte colonne diverse sono equivalenti per la qualita' del modello. Anche il costo non offre un vantaggio pratico: la ricerca della shortlist richiede in media $1.4$-$7.6$ secondi per task (Lanczos e' piu' rapido a pari budget: $5.2$ contro $7.6$ secondi a $60$ prodotti), ma un task dura in media circa $500$ secondi, dominati dalla soluzione del problema di ottimizzazione a ogni round e dal calcolo esatto del gradiente sui candidati della shortlist; la ricerca pesa quindi tra lo $0.3%$ e l'$1.6%$ del tempo.
+
+Due osservazioni condizionano la lettura del risultato. La prima riguarda la baseline: la SVC con trucco del kernel ha lo stesso MCC per tutti i valori di $C$ della griglia e per entrambe le varianti, perche' il problema e' linearmente separabile nello spazio quadratico (283128 dimensioni contro 604 righe di addestramento) e con la scala del kernel (diagonale media $1.8 dot 10^6$) nessun moltiplicatore duale raggiunge il bordo $C = 10^(-3)$: la macchina si comporta da margine rigido e va letta come un singolo punto, non come una macchina con iperparametri ottimizzati. La seconda riguarda il tetto di $60$ colonne, che e' stato raggiunto nel $62$-$65%$ dei task e limita la selezione mentre il modello sta ancora migliorando: l'MCC di validazione interna medio cresce da $0.54$ senza colonne a circa $0.88$ al sessantesimo round, guadagnando ancora in media $0.016$-$0.028$ nelle ultime dieci colonne. L'MCC interno ($0.88$) e' molto piu' alto di quello sul test esterno ($0.60$-$0.64$), segno del forte bias di selezione tra $283128$ candidati e $752$ feature. Il test esterno di questo confronto non comprende inoltre le altre baseline delle validazioni precedenti (SVC primale nello stesso spazio, SVC approssimata, SVM a scansione esaustiva), che sono da aggiungere per completare il quadro.
+
+In sintesi, su un dataset con $752$ feature base Lanczos ottiene una shortlist molto piu' accurata della power iteration, con meno prodotti matrice-vettore e a costo inferiore, ma senza alcun effetto misurabile sulla qualita' del modello finale. Il risultato della sezione precedente sul sottospazio di Krylov non viene quindi smentito dall'estensione a dimensioni piu' alte: la shortlist esatta non e' necessaria, e la power iteration a blocco con pochi passi e' sufficiente.
+
+Sulla base di questi risultati la tecnica adottata per la ricerca della shortlist e' la power iteration a blocco di rango $r$, con $s = 5$ passi: tra le configurazioni provate e' quella con il costo di ricerca piu' basso e con gli MCC medi piu' alti sul test esterno ($0.637$-$0.650$ nella variante normale a kernel fisso e variabile), senza differenze distinguibili dal rumore rispetto a $s = 20$ e a Lanczos. La scelta di $s = 5$ si basa su un solo dataset ad alta dimensione e non e' stata verificata sui dataset a poche feature con lo stesso protocollo, dove la shortlist e' comunque quasi sempre esatta.
