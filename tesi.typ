@@ -5,7 +5,7 @@
   unilogo: image("img/logo.svg", height: 50mm),
   faculty: [Facoltà di Scienze e Tecnologie],
   department: [Dipartimento di Informatica \ Giovanni degli Antoni],
-  cdl: [Corso di Laurea Magistrale in \ Informatica],
+  cdl: [Corso di Laurea Magistrale in Informatica],
 
   printedtitle: [SVM primale incrementale con column generation: \ un'alternativa esplicita al kernel trick],
   title: "SVM primale incrementale con column generation: un'alternativa esplicita al kernel trick",

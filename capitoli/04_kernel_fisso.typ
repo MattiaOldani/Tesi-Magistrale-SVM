@@ -1,11 +1,5 @@
 #set heading(numbering: "1.")
 
-#let placeholder(desc) = align(center)[
-  #box(width: 90%, inset: 8pt, stroke: (paint: gray, dash: "dashed"))[
-    #align(center)[#text(fill: gray, size: 9pt)[#desc]]
-  ]
-]
-
 = SVM a kernel fisso
 
 Nel paradigma a *kernel fisso* il grado $d$ del polinomio è stabilito a priori e i candidati sono i monomi di quel grado. Il capitolo descrive la macchina che applica la column generation a questo caso, ne presenta la versione iniziale, i due miglioramenti (regola di selezione e motore di ottimizzazione) e la versione migliorata, e confronta le due versioni con le baseline del Capitolo 3.
@@ -107,54 +101,25 @@ I risultati sono mostrati per due dataset, scelti a priori. `churn` è il datase
 
 Nei grafici seguenti vengono mostrati i tempi di fit della Versione iniziale: SVM contro `SVC_L`, MCC medio contro tempo (in scala logaritmica) per grado e dataset. Barre di errore: deviazione standard sui 5 fold esterni.
 
+// aggiungi caption
 #figure(
-  image("../img/04_iniziale_fit_g2_churn.svg"),
-)
-
-#figure(
-  image("../img/04_iniziale_fit_g2_cancer.svg"),
-)
-
-#figure(
-  image("../img/04_iniziale_fit_g3_churn.svg"),
-)
-
-#figure(
-  image("../img/04_iniziale_fit_g3_cancer.svg"),
-)
-
-#figure(
-  image("../img/04_iniziale_fit_g4_churn.svg"),
-)
-
-#figure(
-  image("../img/04_iniziale_fit_g4_cancer.svg"),
+  grid(
+    columns: 2,
+    image("../img/04_iniziale_fit_g2_churn.svg"), image("../img/04_iniziale_fit_g2_cancer.svg"),
+    image("../img/04_iniziale_fit_g3_churn.svg"), image("../img/04_iniziale_fit_g3_cancer.svg"),
+    image("../img/04_iniziale_fit_g4_churn.svg"), image("../img/04_iniziale_fit_g4_cancer.svg"),
+  ),
 )
 
 Nei grafici seguenti invece vengono mostrati i tempi di esecuzione, intesi come ricerca di $C$ più fit finale su SVM, `SVC_KT` e `SVC_A`, con la stessa disposizione delle figure precedenti.
 
 #figure(
-  image("../img/04_iniziale_esecuzione_g2_churn.svg"),
-)
-
-#figure(
-  image("../img/04_iniziale_esecuzione_g2_cancer.svg"),
-)
-
-#figure(
-  image("../img/04_iniziale_esecuzione_g3_churn.svg"),
-)
-
-#figure(
-  image("../img/04_iniziale_esecuzione_g3_cancer.svg"),
-)
-
-#figure(
-  image("../img/04_iniziale_esecuzione_g4_churn.svg"),
-)
-
-#figure(
-  image("../img/04_iniziale_esecuzione_g4_cancer.svg"),
+  grid(
+    columns: 2,
+    image("../img/04_iniziale_esecuzione_g2_churn.svg"), image("../img/04_iniziale_esecuzione_g2_cancer.svg"),
+    image("../img/04_iniziale_esecuzione_g3_churn.svg"), image("../img/04_iniziale_esecuzione_g3_cancer.svg"),
+    image("../img/04_iniziale_esecuzione_g4_churn.svg"), image("../img/04_iniziale_esecuzione_g4_cancer.svg"),
+  ),
 )
 
 Su `cancer` la versione iniziale della SVM è la migliore a grado 2 ($0.933$ contro $0.929$ di `SVC_L` e $0.725$ di `SVC_KT`) e a grado 4 ($0.809$ contro $0.797$ e $0.603$), mentre a grado 3 è appena sotto $0.899$ di `SVC_KT` e `SVC_A` ($0.891$). Il grande scarto da `SVC_KT` ai gradi 2 e 4, $0.208$ e $0.206$ di MCC, riflette in parte la fragilità della baseline su questo dataset, che ha MCC molto bassi e deviazioni elevate ($0.082$ e $0.084$). Su `churn` la SVM resta sotto le baseline a ogni grado: $0.626$ contro $0.741$ di `SVC_KT` a grado 2 ($-0.115$), $0.795$ contro $0.827$ a grado 3 ($-0.032$) e $0.766$ contro $0.826$ a grado 4 ($-0.060$). Con cinque fold esterni le deviazioni standard sono di $0.02$-$0.05$ e non è possibile un test di significatività (Capitolo 3): gli scarti di pochi centesimi vanno letti come indicativi.
@@ -195,11 +160,11 @@ Le regole confrontate sono 17. Sono definite dal punteggio $s_j$ che assegnano a
 
 Le regole di media e deviazione standard combinano i gradienti di tutti i fold e differiscono per il peso dato alla variabilità: con $lambda = 0$ conta solo la media, con $lambda$ crescente una colonna è preferita se il suo gradiente è negativo in modo consistente. Le altre regole decidono in base a un solo fold, scelto con un criterio diverso, oppure a un'aggregazione estrema (`min_across_folds`, `max_across_folds`).
 
-La tabella riporta, per le regole più significative, vittorie, sconfitte e pareggi nei 16 confronti a coppie, sull'MCC e sul tempo di calcolo (le altre metriche seguono lo stesso ordinamento).
+La tabella riporta, per le regole più significative, in ordine vittorie, sconfitte e pareggi nei 16 confronti a coppie, sull'MCC e sul tempo di calcolo (le altre metriche seguono lo stesso ordinamento).
 
 #align(center)[
   #table(
-    columns: 5,
+    columns: (1.75fr, 1fr, 1fr, 1fr, 1fr),
     align: center + horizon,
     [*Regola*], [*MCC normale*], [*MCC sbilanciata*], [*Tempo normale*], [*Tempo sbilanciata*],
     [`mean_and_std_3`], [15/0/1], [14/0/2], [16/0/0], [16/0/0],
@@ -263,9 +228,10 @@ Il warm start è possibile perché aggiungere una colonna a un problema già ris
 
 Sulla qualità i sette motori sono indistinguibili: sull'MCC tutti i 21 confronti sono pareggi in entrambe le modalità, come atteso, perché il problema è convesso e i motori convergono alla stessa soluzione. Le differenze riguardano tempo e affidabilità. Nella tabella, i tempi mediani di un'esecuzione di selezione (secondi, escluse quelle fallite o scadute) e i fallimenti su 90 esecuzioni.
 
+// sistema
 #align(center)[
   #table(
-    columns: 7,
+    columns: (3.25fr, 1fr, 1fr, 1fr, 1fr, 1fr, 1fr),
     align: (left, right, right, right, right, right, right),
     [*Motore*], [*`cancer`*], [*`churn`*], [*`german`*], [*`ionosphere`*], [*`sonar`*], [*Falliti*],
     [`cold_barrier`], [2.3], [9.7], [81.9], [6.5], [35.7], [0],

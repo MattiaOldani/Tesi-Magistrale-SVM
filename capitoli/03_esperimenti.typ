@@ -22,13 +22,13 @@ Il riferimento per le SVM in Python è la classe `SVC` di scikit-learn, che impl
 
 - *`SVC_KT`* (*kernel trick*): la SVC con kernel polinomiale omogeneo $K(x, z) = (x^T z)^d$ sulle feature standardizzate, addestrata nel duale senza costruire la mappa. È il riferimento standard, e il confronto con la SVM è il confronto tra paradigma duale e paradigma primale a selezione esplicita.
 - *`SVC_L`* (*lineare sulle stesse colonne*): una SVC con kernel lineare sulle sole colonne scelte dalla nostra SVM, senza kernel trick. Le due macchine lavorano nello stesso spazio esplicito e differiscono soltanto per il solver, primale con Gurobi contro duale con LIBSVM: il confronto isola l'effetto del solver dalla scelta delle colonne.
-- *`SVC_A`* (*approssimata*): la mappa polinomiale di grado $d$ è approssimata con il Tensor Sketch @pham2013tensorsketch (`PolynomialCountSketch` di scikit-learn), con un numero di componenti pari a un multiplo del numero di colonne scelte dalla SVM (multipli $1, 2, 5, 10, 20, 50$, con tetto di 10000 componenti), e su di essa si addestra una SVC lineare. Risponde alla domanda se un'approssimazione casuale con un numero comparabile di colonne regga il confronto con la selezione mirata.
+- *`SVC_A`* (*approssimata*): la mappa polinomiale di grado $d$ è approssimata con il Tensor Sketch @pham2013tensorsketch (`PolynomialCountSketch` di scikit-learn), con un numero di componenti pari a un multiplo del numero di colonne scelte dalla SVM (multipli $1, 2, 5, 10, 20, 50$, con tetto di $10000$ componenti), e su di essa si addestra una SVC lineare. Risponde alla domanda se un'approssimazione casuale con un numero comparabile di colonne regga il confronto con la selezione mirata.
 
 `SVC_KT` e `SVC_A` sono valutate ai gradi da 2 a 4, e ciascuna sceglie il proprio iperparametro $C$ e il proprio grado migliore. Tutte usano gli stessi pesi per classe della SVM nella variante sbilanciata e un limite di un milione di iterazioni, con la convergenza registrata a ogni fit tramite `fit_status_`. Nella linea a kernel variabile `SVC_KT` non ha un equivalente diretto, perché il grado non è fissato: il riferimento diventa la ricerca esaustiva della SVM stessa, come discusso nel Capitolo 5.
 
 == Ambiente di esecuzione
 
-Gli esperimenti sono sviluppati e provati in locale su piccola scala, ed eseguiti su un server dell'Università condiviso con altri utenti, raggiunto via SSH e lanciato con `nohup` perché sopravviva alla disconnessione.
+Gli esperimenti sono sviluppati e provati in locale su piccola scala, ed eseguiti su un server dell'Università, raggiunto via SSH.
 
 #align(center)[
   #table(
@@ -51,8 +51,8 @@ I task indipendenti di un esperimento (una combinazione di dataset, variante, fo
 == Dataset analizzati
 
 I dataset sono sei problemi di classificazione binaria, scelti per coprire dimensioni, numero di feature e sbilanciamento diversi:
-- cinque -- `cancer`, `churn`, `german`, `ionosphere`, `sonar` -- sono usati nella linea a kernel fisso;
-- due -- `churn` e `orange` -- sono usati invece nella linea a kernel variabile.
+- `cancer`, `churn`, `german`, `ionosphere` e `sonar` sono usati nella linea a kernel fisso;
+- `churn` e `orange` sono usati invece nella linea a kernel variabile.
 
 #align(center)[
   #table(
@@ -78,7 +78,14 @@ Il dataset `orange` è quello churn di Orange Telecom, scaricato da Kaggle. Il r
 
 Tutti i dataset contengono solo feature numeriche continue o di conteggio e non hanno valori mancanti. Su `orange` sono state rimosse in fase di preparazione le colonne categoriche e binarie, lasciando 15 feature numeriche. L'etichetta è convertita in $-1$ e $+1$ assegnando $-1$ al valore più piccolo, e le righe sono mescolate con un seme fisso (25) prima di ogni altra operazione, per la riproducibilità.
 
-I sei dataset coprono situazioni diverse. `sonar` ha pochissime righe (208) rispetto alle feature (60); `ionosphere` e `cancer` sono piccoli, e `cancer` è noto per essere quasi linearmente separabile; `german` è un problema difficile con sbilanciamento moderato; `churn` e `orange` hanno oltre 3000 righe e uno sbilanciamento intorno a 5.4:1 e 5.9:1, il più marcato del progetto. Il kernel variabile è stato provato solo su questi ultimi due, che hanno poche feature base (13 e 15), per le quali la ricerca a gradi elevati è praticabile.
+I sei dataset coprono situazioni diverse:
++ `sonar` ha pochissime righe (208) rispetto alle feature (60);
++ `ionosphere` e `cancer` sono piccoli;
++ `cancer` è noto per essere quasi linearmente separabile;
++ `german` è un problema difficile con sbilanciamento moderato;
++ `churn` e `orange` hanno oltre 3000 righe e uno sbilanciamento intorno a 5.4:1 e 5.9:1, il più marcato del progetto.
+
+Il kernel variabile è stato provato solo su questi ultimi due, che hanno poche feature base (13 e 15), per le quali la ricerca a gradi elevati è praticabile.
 
 == Ambiente di test
 
@@ -92,7 +99,7 @@ posto pari a zero quando il denominatore si annulla. L'MCC vale 1 per una classi
 
 === Scaler
 
-Le feature sono standardizzate con `StandardScaler` di scikit-learn (media zero e varianza unitaria), con un'attenzione precisa a *dove* lo scaler è adattato. Ad ogni suddivisione in addestramento e test, lo scaler è adattato *solo* sui dati di addestramento e poi applicato a entrambi, per evitare che l'informazione sulla scala dei dati di test filtri nell'addestramento. La standardizzazione avviene *prima* dell'espansione polinomiale, e non dopo: così $(x_"s"^T z_"s")^d$ resta il prodotto scalare nello spazio delle feature standardizzate espanse, e `SVC_KT` e la SVM lavorano nello stesso spazio. Nel kernel variabile ogni colonna selezionata è riscalata a sua volta con uno scaler indipendente, adattato sui soli dati di addestramento, prima di diventare generatrice delle colonne del grado successivo.
+Le feature sono standardizzate con `StandardScaler` di scikit-learn (media zero e varianza unitaria), con un'attenzione precisa a *dove* lo scaler è adattato. Ad ogni suddivisione in addestramento e test, lo scaler è adattato *solo* sui dati di addestramento e poi applicato a entrambi, per evitare che l'informazione sulla scala dei dati di test filtri nell'addestramento. La standardizzazione avviene *prima* dell'espansione polinomiale, e non dopo: così $(x_"s"^T z_"s")^d$ resta il prodotto scalare nello spazio delle feature standardizzate espanse, e `SVC_KT` e la SVM lavorano nello stesso spazio. Nel kernel variabile ogni colonna selezionata è ri-scalata a sua volta con uno scaler indipendente, adattato sui soli dati di addestramento, prima di diventare generatrice delle colonne del grado successivo.
 
 La standardizzazione è necessaria anche per la stabilità numerica. In una fase iniziale del lavoro, su `cancer`, feature come `area` (fino a 4254) e `fractal_dimension` (circa 0.05) senza scaling producevano nel kernel quadratico valori della matrice di Gram fino a circa $6 dot 10^14$, e SMO impiegava circa 136 milioni di iterazioni per convergere.
 

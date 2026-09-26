@@ -64,20 +64,7 @@ Poiché il primale è un programma convesso con soluzione ammissibile, vale la d
 
 Nel duale i punti compaiono solo attraverso i prodotti scalari $x_i^T x_j$, ed è questo che rende possibile il *kernel trick* @boser1992. Sostituendo $x_i^T x_j$ con $K(x_i, x_j)$ nel problema duale e nella funzione di decisione si addestra la SVM nello spazio mappato senza costruirlo mai: le variabili sono gli $m$ moltiplicatori $alpha_i$ e i dati entrano solo attraverso la matrice di Gram $m times m$. Il costo dipende dal numero di esempi e non dalla dimensione $N$ dello spazio di feature.
 
-Nel primale, invece, la mappa non può essere nascosta. Il vincolo di margine diventa $y_i (w^T phi(x_i) + b) gt.eq 1 - xi_i$ con $w in RR^N$, e per scriverlo occorre conoscere esplicitamente i valori $phi_p (x_i)$: non esiste un analogo del kernel trick. Addestrare una SVM nel primale è possibile @chapelle2007primal, ma per una mappa di grande dimensione il problema sembra impraticabile, dato che con $n = 752$ e $d = 2$ il vettore $w$ avrebbe $283.128$ componenti. Il primale offre però un vantaggio strutturale che il duale non ha: a ogni componente di $w$ corrisponde una colonna precisa, cioè un monomio identificabile. È possibile quindi decidere quali colonne includere, limitarne il numero, escluderne alcune o imporre vincoli su gruppi di esse, ed è questa la proprietà che serve per integrare la selezione delle feature nell'addestramento, come motivato nell'introduzione @bradley1998fs.
-
-#align(center)[
-  #table(
-    columns: 3,
-    align: (left, left, left),
-    [], [*Primale*], [*Duale*],
-    [Variabili], [$w in RR^N$, $b$, $xi in RR^m$], [$alpha in RR^m$],
-    [Dati del problema], [matrice $m times N$ delle colonne $phi_p (x_i)$], [matrice di Gram $m times m$],
-    [Da cosa dipende il costo], [dimensione $N$ dello spazio di feature], [numero $m$ di esempi],
-    [Kernel trick], [no: la mappa deve essere esplicita], [sì: bastano i valori $K(x_i, x_j)$],
-    [Accesso alle componenti di $phi$], [sì: un peso per ogni colonna], [no],
-  )
-]
+Nel primale, invece, la mappa non può essere nascosta. Il vincolo di margine diventa $y_i (w^T phi(x_i) + b) gt.eq 1 - xi_i$ con $w in RR^N$, e per scriverlo occorre conoscere esplicitamente i valori $phi_p (x_i)$: non esiste un analogo del kernel trick. Addestrare una SVM nel primale è possibile @chapelle2007primal, ma per una mappa di grande dimensione il problema sembra impraticabile: ad esempio, un dataset che è stato preso in considerazione aveva $n = 752$ features, che a grado $d = 2$ fa esplodere il vettore $w$ a $283.128$ componenti. Il primale offre però un vantaggio strutturale che il duale non ha: a ogni componente di $w$ corrisponde una colonna precisa, cioè un monomio identificabile. È possibile quindi decidere quali colonne includere, limitarne il numero, escluderne alcune o imporre vincoli su gruppi di esse, ed è questa la proprietà che serve per integrare la selezione delle feature nell'addestramento, come motivato nell'introduzione @bradley1998fs.
 
 I due formalismi non differiscono nella soluzione, che è la stessa se lo spazio di feature è lo stesso, ma in ciò che rendono accessibile e nel costo. Restare nel primale significa dunque cercare un modo per lavorare con una mappa esplicita evitando di costruirla per intero. La column generation risponde a questa esigenza.
 

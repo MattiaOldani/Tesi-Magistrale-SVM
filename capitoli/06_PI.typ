@@ -93,17 +93,11 @@ La power iteration è valutata con il protocollo nested del Capitolo 3, sui due 
 
 #figure(
   table(
-    columns: 7,
-    align: (left, center, center, center, center, center, center),
-    [*Dataset*],
-    [*SVM, power iteration*],
-    [*SVM, scansione*],
-    [*`SVC_KT`*],
-    [*`SVC_L`*],
-    [*`SVC_A`*],
-    [*Colonne (PI / scansione)*],
+    columns: (1.25fr, 1fr, 1fr, 1fr, 1fr, 1fr, 1.5fr),
+    align: center + horizon,
+    [*Dataset*], [*SVM PI*], [*SVM*], [*`SVC_KT`*], [*`SVC_L`*], [*`SVC_A`*], [*Colonne (PI/scansione)*],
 
-    [`churn`, grado 2],
+    [`churn` g2],
     [$0.608 plus.minus 0.029$],
     [$0.605 plus.minus 0.028$],
     [*$0.741 plus.minus 0.022$*],
@@ -111,7 +105,7 @@ La power iteration è valutata con il protocollo nested del Capitolo 3, sui due 
     [$0.731 plus.minus 0.017$],
     [9.0 / 10.4],
 
-    [`churn`, grado 3],
+    [`churn` g3],
     [$0.722 plus.minus 0.045$],
     [$0.740 plus.minus 0.047$],
     [$0.827 plus.minus 0.045$],
@@ -119,7 +113,7 @@ La power iteration è valutata con il protocollo nested del Capitolo 3, sui due 
     [*$0.829 plus.minus 0.023$*],
     [27.4 / 35.6],
 
-    [`churn`, grado 4],
+    [`churn` g4],
     [$0.721 plus.minus 0.037$],
     [$0.756 plus.minus 0.019$],
     [*$0.826 plus.minus 0.029$*],
@@ -127,7 +121,7 @@ La power iteration è valutata con il protocollo nested del Capitolo 3, sui due 
     [$0.815 plus.minus 0.026$],
     [38.0 / 60.2],
 
-    [`cancer`, grado 2],
+    [`cancer` g2],
     [$0.925 plus.minus 0.051$],
     [*$0.948 plus.minus 0.031$*],
     [$0.725 plus.minus 0.082$],
@@ -135,7 +129,7 @@ La power iteration è valutata con il protocollo nested del Capitolo 3, sui due 
     [$0.677 plus.minus 0.056$],
     [3.6 / 12.8],
 
-    [`cancer`, grado 3],
+    [`cancer` g3],
     [$0.910 plus.minus 0.043$],
     [*$0.925 plus.minus 0.054$*],
     [$0.899 plus.minus 0.038$],
@@ -143,7 +137,7 @@ La power iteration è valutata con il protocollo nested del Capitolo 3, sui due 
     [$0.893 plus.minus 0.042$],
     [9.6 / 14.8],
 
-    [`cancer`, grado 4],
+    [`cancer` g4],
     [$0.898 plus.minus 0.043$],
     [$0.883 plus.minus 0.049$],
     [$0.603 plus.minus 0.084$],
@@ -212,66 +206,31 @@ La power iteration è valutata con lo stesso protocollo nested del Capitolo 5: s
 
 #figure(
   table(
-    columns: 7,
-    align: (left, center, center, center, center, center, center),
-    [*Cella*],
-    [*MCC baseline*],
-    [*MCC migliorata*],
-    [*MCC power iteration*],
-    [*MCC power iteration, 6 $C$*],
-    [*Colonne*],
-    [*Grado massimo*],
+    columns: (1.25fr, 1fr, 1fr, 1fr),
+    align: center + horizon,
+    [*Cella*], [*MCC baseline*], [*MCC migliorata*], [*MCC power iteration*],
 
-    [`churn`, normale],
-    [$0.823 plus.minus 0.025$],
-    [$0.802 plus.minus 0.031$],
-    [*$0.832 plus.minus 0.029$*],
-    [$0.813 plus.minus 0.040$],
-    [1416 / 276 / 195],
-    [10.0 / 13.8 / 18.2],
+    [`churn` normale], [$0.823 plus.minus 0.025$], [$0.802 plus.minus 0.031$], [*$0.832 plus.minus 0.029$*],
 
-    [`churn`, sbilanciata],
-    [*$0.853 plus.minus 0.027$*],
-    [$0.841 plus.minus 0.041$],
-    [$0.842 plus.minus 0.018$],
-    [$0.842 plus.minus 0.018$],
-    [1375 / 365 / 433],
-    [10.0 / 12.8 / 25.6],
+    [`churn` sbilanciata], [*$0.853 plus.minus 0.027$*], [$0.841 plus.minus 0.041$], [$0.842 plus.minus 0.018$],
 
-    [`orange`, normale],
-    [$0.439 plus.minus 0.074$],
-    [*$0.485 plus.minus 0.070$*],
-    [$0.477 plus.minus 0.042$],
-    [$0.453 plus.minus 0.038$],
-    [590 / 119 / 166],
-    [14.2 / 7.8 / 9.0],
+    [`orange` normale], [$0.439 plus.minus 0.074$], [*$0.485 plus.minus 0.070$*], [$0.477 plus.minus 0.042$],
 
-    [`orange`, sbilanciata],
-    [$0.410 plus.minus 0.021$],
-    [*$0.507 plus.minus 0.041$*],
-    [$0.487 plus.minus 0.038$],
-    [$0.462 plus.minus 0.044$],
-    [185 / 124 / 303],
-    [9.8 / 8.0 / 10.8],
+    [`orange` sbilanciata], [$0.410 plus.minus 0.021$], [*$0.507 plus.minus 0.041$*], [$0.487 plus.minus 0.038$],
   ),
-  caption: [MCC medio $plus.minus$ deviazione standard sui 5 fold esterni; in grassetto il valore più alto di ogni riga. "Colonne" e "Grado massimo" sono medie sui fold, per baseline, versione migliorata e power iteration (griglia di 13 $C$), in questo ordine.],
+  caption: [MCC medio $plus.minus$ deviazione standard sui 5 fold esterni; in grassetto il valore più alto di ogni riga.],
 )
 
 #figure(
   table(
-    columns: 6,
-    align: (left, center, center, center, center, center),
-    [*Cella*],
-    [*Baseline (s)*],
-    [*Migliorata (s)*],
-    [*Power iteration (s)*],
-    [*Power iteration, 6 $C$ (s)*],
-    [*Quota del tempo in selezioni interrotte*],
+    columns: (1.25fr, 1fr, 1fr, 1.25fr),
+    align: center + horizon,
+    [*Cella*], [*Baseline (s)*], [*Migliorata (s)*], [*Power iteration (s)*],
 
-    [`churn`, normale], [7993], [979], [14617], [5687], [84%],
-    [`churn`, sbilanciata], [3310], [1405], [15670], [6745], [83%],
-    [`orange`, normale], [7664], [841], [10234], [1852], [50%],
-    [`orange`, sbilanciata], [2731], [481], [3794], [954], [19%],
+    [`churn` normale], [7993], [979], [14617],
+    [`churn` sbilanciata], [3310], [1405], [15670],
+    [`orange` normale], [7664], [841], [10234],
+    [`orange` sbilanciata], [2731], [481], [3794],
   ),
   caption: [Tempo di esecuzione medio sui 5 fold esterni (ricerca su tutta la griglia di $C$ più fit finale). L'ultima colonna è la quota del tempo di ricerca della power iteration sulla griglia di 13 $C$ speso in selezioni interrotte al limite di 30 minuti.],
 )

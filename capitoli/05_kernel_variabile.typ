@@ -1,11 +1,5 @@
 #set heading(numbering: "1.")
 
-#let placeholder(desc) = align(center)[
-  #box(width: 90%, inset: 8pt, stroke: (paint: gray, dash: "dashed"))[
-    #align(center)[#text(fill: gray, size: 9pt)[#desc]]
-  ]
-]
-
 = SVM a kernel variabile
 
 Nel paradigma a *kernel variabile* il grado del polinomio non è stabilito a priori: la column generation parte dalle $n$ feature originali e può aggiungere monomi di grado crescente, per cui il modello finale contiene colonne di gradi diversi. Il capitolo discute le formulazioni possibili di questa idea, definisce quella adottata, che diventa la baseline del capitolo, ne presenta i risultati, descrive i miglioramenti provati e confronta la versione migliorata con la baseline.
@@ -44,7 +38,7 @@ $
   P_2 = { phi_(i j) : 1 <= i <= j <= n }, quad phi_(i j)(x) = c_(i j) x_i x_j, quad c_(i j) = cases(1 & "se" i = j, sqrt(2) & "se" i < j),
 $
 
-e ha $n (n + 1) / 2$ colonne. Il pool della fase $g >= 3$ è formato dai prodotti tra una feature originale e una colonna di grado $g - 1$ scelta nella fase precedente,
+e ha $(n (n + 1)) / 2$ colonne. Il pool della fase $g >= 3$ è formato dai prodotti tra una feature originale e una colonna di grado $g - 1$ scelta nella fase precedente,
 
 $ P_g = { sqrt(2) thin x_i psi : i = 1, dots, n, thin psi in S_(g-1) }, $
 
@@ -54,7 +48,7 @@ e ha $n |S_(g-1)|$ colonne. I prodotti tra due colonne di grado $g - 1$ sono esc
 
 *Fit finale e iperparametri.* Le colonne scelte, di gradi diversi, sono fissate; il modello finale è un unico problema quadratico sull'intero insieme di addestramento esterno, valutato una sola volta sul test, come nel Capitolo 4. La ricerca usa il motore `warm_primal` scelto nel Capitolo 4. Il fit finale usa invece il metodo a barriera di Gurobi con crossover, non il `cold_barrier` del kernel fisso: sulle colonne di grado alto il simplesso primale a freddo falliva in 15 dei 20 fit finali provati su `orange`, mentre barriera, barriera con crossover e simplesso duale riuscivano in tutti i casi e con lo stesso ottimo, come atteso per un problema strettamente convesso. Il crossover, che non cambia il valore ottimo, restituisce una soluzione in forma più standard.
 
-Due iperparametri sono fissati a priori, per ragioni di costo. Il parametro $lambda$ vale 3, la regola scelta nel Capitolo 4, e non è più cercato: con $lambda$ basso il numero di colonne accettate per fase è molto più alto e il pool cresce di fase in fase senza segno di convergenza. La griglia di $C$ è ristretta da 13 a 6 valori, $C in {0.1, 0.316, 1, 3.16, 10, 31.6}$, perché gli estremi della griglia del Capitolo 3 non sono praticabili in due modi opposti. A $C gt.eq 100$ il solver non raggiunge lo stato ottimale per malcondizionamento del problema quadratico: il fallimento è rapido, ma senza risultato. A $C lt.eq 0.01$ il solver non fallisce mai, ma il pool non smette di crescere e la ricerca non converge in tempi utili. Anche $C = 0.0316$ è stato tolto: su un fold di `orange` ha da solo occupato per oltre 11 ore l'intera coda di calcolo. La scelta di $C$ segue la regola unica del Capitolo 3, l'MCC medio interno più alto tra i valori per cui la selezione riesce.
+L'iperparametro $C$ ha subito una modifica a priori, per ragioni di costo. La griglia di $C$ è ristretta da 13 a 6 valori, $C in {0.1, 0.316, 1, 3.16, 10, 31.6}$, perché gli estremi della griglia del Capitolo 3 non sono praticabili in due modi opposti. A $C gt.eq 100$ il solver non raggiunge lo stato ottimale per malcondizionamento del problema quadratico: il fallimento è rapido, ma senza risultato. A $C lt.eq 0.01$ il solver non fallisce mai, ma il pool non smette di crescere e la ricerca non converge in tempi utili. Anche $C = 0.0316$ è stato tolto: su un fold di `orange` ha da solo occupato per oltre 11 ore l'intera coda di calcolo. La scelta di $C$ segue la regola unica del Capitolo 3, l'MCC medio interno più alto tra i valori per cui la selezione riesce.
 
 *Tetto sul grado.* Su `orange` la ricerca termina per convergenza, senza alcun tetto. Su `churn` un tentativo senza tetto non converge: il pool non mostra alcuna saturazione, e il tempo di una singola fase passa da poche centinaia di secondi a oltre 20000 al grado 15. La baseline usa quindi su `churn` un tetto pratico $g_max = 10$, per analogia con il troncamento di un polinomio di Taylor a ordine finito; il risultato registra se la ricerca si è fermata per il tetto o per convergenza. Nessun altro limite di tempo è imposto.
 
@@ -64,13 +58,13 @@ La baseline è valutata con il protocollo nested del Capitolo 3, con $K_"out" = 
 
 #figure(
   table(
-    columns: 7,
-    align: (left, center, center, center, center, center, center),
-    [*Cella*], [*MCC*], [*Recall*], [*Precisione*], [*Colonne*], [*Grado massimo*], [*Tempo di esecuzione (s)*],
-    [`churn`, normale], [$0.823 plus.minus 0.025$], [$0.830$], [$0.871$], [1416], [$10.0$], [7993],
-    [`churn`, sbilanciata], [$0.853 plus.minus 0.027$], [$0.941$], [$0.819$], [1375], [$10.0$], [3310],
-    [`orange`, normale], [$0.439 plus.minus 0.074$], [$0.451$], [$0.581$], [590], [$14.2$], [7664],
-    [`orange`, sbilanciata], [$0.410 plus.minus 0.021$], [$0.635$], [$0.416$], [185], [$9.8$], [2731],
+    columns: (1.5fr, 1fr, 1fr, 1fr, 1.25fr),
+    align: center + horizon,
+    [*Cella*], [*MCC*], [*Colonne*], [*Grado massimo*], [*Tempo di esecuzione*],
+    [`churn` normale], [$0.823 plus.minus 0.025$], [1416], [$10.0$ (cap)], [7993],
+    [`churn` sbilanciata], [$0.853 plus.minus 0.027$], [1375], [$10.0$ (cap)], [3310],
+    [`orange` normale], [$0.439 plus.minus 0.074$], [590], [$14.2$], [7664],
+    [`orange` sbilanciata], [$0.410 plus.minus 0.021$], [185], [$9.8$], [2731],
   ),
   caption: [Versione iniziale (`meta_exhaustive`), nested 5 $times$ 5. MCC medio $plus.minus$ deviazione standard sui 5 fold esterni (con $n - 1$ a denominatore); recall e precisione medie; "Colonne" e "Grado massimo" sono le medie sui fold; il tempo di esecuzione è la media sui fold di ricerca su tutta la griglia di 6 valori di $C$ più il fit finale.],
 )
@@ -116,7 +110,7 @@ Le due tecniche di questo gruppo agiscono prima che la ricerca cominci, sulla ra
 - L'*agglomerazione* di feature raggruppa le feature simili con un clustering gerarchico (metodo di Ward @ward1963) e sostituisce ciascun gruppo con la media delle feature che lo compongono.
 Di ciascuna esiste una variante *pesata*: le feature standardizzate sono moltiplicate per il valore assoluto della loro correlazione con l'etichetta, calcolata sui soli dati di addestramento, prima della riduzione.
 
-La pesatura aiuta in modo sistematico: a 12 componenti la PCA pesata perde $0.105$ di MCC, contro $0.255$ della PCA semplice. Nessuna configurazione mantiene però la qualità della baseline: la perdita resta di $0.07$-$0.11$ di MCC con la PCA pesata per tutti i valori di $k$ da 10 in su. Sui dati di questo gruppo la compressione è un compromesso sfavorevole: su dataset che partono da 13-15 feature, ridurre la base costa più di quanto il taglio del pool restituisca in tempo. *Il pre processing non è adottato.*
+La pesatura aiuta in modo sistematico: a 12 componenti la PCA pesata perde $0.105$ di MCC, contro $0.255$ della PCA semplice. Nessuna configurazione mantiene però la qualità della baseline: la perdita resta di $0.07$-$0.11$ di MCC con la PCA pesata per tutti i valori di $k$ da 10 in su. Sui dati di questo gruppo la compressione è un compromesso sfavorevole: su dataset che partono da 13-15 feature, ridurre la base costa più di quanto il taglio del pool restituisca in tempo. *Il pre processing non è stato adottato.*
 
 === Pre ricerca esaustiva
 
@@ -130,8 +124,8 @@ A parità di percentile la correlazione è nettamente migliore delle altre due (
 #figure(
   grid(
     columns: 1,
-    image("../img/05_screening_dmcc.svg"),
-    image("../img/05_screening_accel.svg"),
+    image("../img/05_screening_dmcc.svg", width: 87.5%),
+    image("../img/05_screening_accel.svg", width: 87.5%),
   ),
   caption: [Screening: differenza di MCC dalla baseline (sopra) e accelerazione (sotto, scala logaritmica) per i tre punteggi e i nove percentili tenuti, sui punti in cui baseline e tecnica completano, con i due dataset e le due modalità insieme.],
 )
@@ -147,8 +141,8 @@ Il criterio *`patience`*, una forma di *early stopping* @prechelt1998early, usa 
 #figure(
   grid(
     columns: 1,
-    image("../img/05_stop_patience_dmcc.svg"),
-    image("../img/05_stop_patience_accel.svg"),
+    image("../img/05_stop_patience_dmcc.svg", width: 87.5%),
+    image("../img/05_stop_patience_accel.svg", width: 87.5%),
   ),
   caption: [`patience`: differenza di MCC dalla baseline (sopra) e accelerazione (sotto, scala logaritmica) per i nove valori di $N$, per dataset (le due modalità insieme), sui punti in cui baseline e tecnica completano.],
 )
@@ -156,8 +150,8 @@ Il criterio *`patience`*, una forma di *early stopping* @prechelt1998early, usa 
 #figure(
   grid(
     columns: 1,
-    image("../img/05_stop_traiettoria_churn.svg"),
-    image("../img/05_stop_traiettoria_orange.svg"),
+    image("../img/05_stop_traiettoria_churn.svg", width: 87.5%),
+    image("../img/05_stop_traiettoria_orange.svg", width: 87.5%),
   ),
   caption: [MCC medio sui fold interni a ogni iterazione, in un fold esterno di ciascun dataset (modalità normale) con la macchina migliorata. La stella è il round migliore, a cui torna il modello (rollback); le linee tratteggiate indicano dove si fermerebbe la selezione con $N = 8$, $21$ e $55$.],
 )
@@ -171,8 +165,8 @@ Il *filtro sul peso* valuta, a fine fase, le colonne appena scelte: per ciascuna
 #figure(
   grid(
     columns: 1,
-    image("../img/05_filtro_dmcc.svg"),
-    image("../img/05_filtro_accel.svg"),
+    image("../img/05_filtro_dmcc.svg", width: 87.5%),
+    image("../img/05_filtro_accel.svg", width: 87.5%),
   ),
   caption: [Filtro sul peso: differenza di MCC dalla baseline (sopra) e accelerazione (sotto, scala logaritmica) per le nove soglie $tau$, per dataset (le due modalità insieme), sui punti in cui baseline e tecnica completano.],
 )
@@ -211,66 +205,51 @@ La versione migliorata usa una griglia di $C$ di 13 valori, mentre la baseline n
 
 #figure(
   table(
-    columns: 7,
-    align: (left, center, center, center, center, center, center),
-    [*Cella*],
-    [*MCC baseline*],
-    [*MCC migliorata*],
-    [*MCC migliorata, 6 $C$*],
-    [*Colonne*],
-    [*Grado massimo*],
-    [*$C$ scelti dalla migliorata*],
+    columns: (1.75fr, 1fr, 1fr, 1fr, 1fr, 1fr),
+    align: center + horizon,
+    [*Cella*], [*MCC baseline*], [*MCC migliorata*], [*MCC migliorata, 6 $C$*], [*Colonne*], [*Grado massimo*],
 
-    [`churn`, normale],
+    [`churn` normale],
     [$0.823 plus.minus 0.025$],
     [$0.802 plus.minus 0.031$],
     [$0.802 plus.minus 0.031$],
     [1416 $arrow.r$ 276],
     [$10.0 arrow.r 13.8$],
-    [da $0.316$ a $10$],
 
-    [`churn`, sbilanciata],
+    [`churn` sbilanciata],
     [$0.853 plus.minus 0.027$],
     [$0.841 plus.minus 0.041$],
     [$0.840 plus.minus 0.042$],
     [1375 $arrow.r$ 365],
     [$10.0 arrow.r 12.8$],
-    [$0.003$-$0.316$],
 
-    [`orange`, normale],
+    [`orange` normale],
     [$0.439 plus.minus 0.074$],
     [$0.485 plus.minus 0.070$],
     [$0.485 plus.minus 0.070$],
     [590 $arrow.r$ 119],
     [$14.2 arrow.r 7.8$],
-    [da $3.16$ a $31.6$],
 
-    [`orange`, sbilanciata],
+    [`orange` sbilanciata],
     [$0.410 plus.minus 0.021$],
     [$0.507 plus.minus 0.041$],
     [$0.469 plus.minus 0.020$],
     [185 $arrow.r$ 124],
     [$9.8 arrow.r 8.0$],
-    [$0.003$ in tutti i fold],
   ),
   caption: [MCC medio $plus.minus$ deviazione standard sui 5 fold esterni della baseline e della versione migliorata (griglia di 13 $C$ e, nella colonna successiva, ristretta ai 6 $C$ della baseline). "Colonne" e "Grado massimo" sono le medie sui fold, dalla baseline (a sinistra della freccia) alla versione migliorata. L'ultima colonna riporta l'intervallo dei $C$ scelti dalla versione migliorata nei 5 fold.],
 )
 
 #figure(
   table(
-    columns: 6,
-    align: (left, center, center, center, center, center),
-    [*Cella*],
-    [*Baseline (s)*],
-    [*Migliorata (s)*],
-    [*Migliorata, 6 $C$ (s)*],
-    [*Accelerazione*],
-    [*Accelerazione, 6 $C$*],
+    columns: (1.75fr, 1fr, 1.25fr, 1.25fr, 1fr, 1fr),
+    align: center + horizon,
+    [*Cella*], [*Baseline*], [*Migliorata*], [*Migliorata 6 $C$*], [*Accelerazione*], [*Accelerazione 6 $C$*],
 
-    [`churn`, normale], [7993], [979], [587], [$8.2 times$], [$13.6 times$],
-    [`churn`, sbilanciata], [3310], [1405], [697], [$2.4 times$], [$4.7 times$],
-    [`orange`, normale], [7664], [841], [400], [$9.1 times$], [$19.2 times$],
-    [`orange`, sbilanciata], [2731], [481], [179], [$5.7 times$], [$15.3 times$],
+    [`churn` normale], [7993 s], [979 s], [587 s], [$8.2 times$], [$13.6 times$],
+    [`churn` sbilanciata], [3310 s], [1405 s], [697 s], [$2.4 times$], [$4.7 times$],
+    [`orange` normale], [7664 s], [841 s], [400 s], [$9.1 times$], [$19.2 times$],
+    [`orange` sbilanciata], [2731 s], [481 s], [179 s], [$5.7 times$], [$15.3 times$],
   ),
   caption: [Tempo di esecuzione medio sui 5 fold esterni (ricerca su tutta la griglia di $C$ più fit finale). L'accelerazione è il rapporto tra il tempo della baseline e quello della versione migliorata.],
 )
