@@ -2,7 +2,7 @@
 
 #show: project.with(
   university: "Università degli Studi di Milano",
-  // unilogo: image("img/logo_unimi.png", height: 30mm),
+  unilogo: image("img/logo.svg", height: 50mm),
   faculty: [Facoltà di Scienze e Tecnologie],
   department: [Dipartimento di Informatica \ Giovanni degli Antoni],
   cdl: [Corso di Laurea Magistrale in \ Informatica],
@@ -29,20 +29,22 @@
 
 #show: frontmatter
 
-#dedication[#include "capitoli/dedica.typ"]
+#dedication[#include "capitoli/00_dedica.typ"]
 
 #show: acknowledgements
 
-#include "capitoli/ringraziamenti.typ"
+#include "capitoli/00_ringraziamenti.typ"
 
 #toc // table of contents
 
 #show: mainmatter
 
-#include "capitoli/abstract.typ"
-#include "capitoli/introduzione.typ"
-#include "capitoli/svm.typ"
-#include "capitoli/meta_kernel.typ"
+#include "capitoli/01_introduzione.typ"
+#include "capitoli/02_SVM_CG.typ"
+#include "capitoli/03_esperimenti.typ"
+#include "capitoli/04_kernel_fisso.typ"
+#include "capitoli/05_kernel_variabile.typ"
+#include "capitoli/06_PI.typ"
 
 #show: backmatter
 
