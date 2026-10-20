@@ -1,0 +1,73 @@
+fisso cancer: selezioni uguali 390, diverse 0, scadute o fallite 0; C e MCC finale uguali 30, diversi 0
+  DIFF variabile cancer (0, 'sbilanciata'): C 0.1 vs 0.03162, MCC finale 0.9073 vs 0.9073
+  DIFF variabile cancer (1, 'sbilanciata'): C 0.3162 vs 0.3162, MCC finale 0.9077 vs 0.9257
+  DIFF variabile cancer (3, 'normale'): C 0.03162 vs 0.03162, MCC finale 0.9624 vs 0.9621
+variabile cancer: selezioni uguali 83, diverse 47, scadute o fallite 0; C e MCC finale uguali 7, diversi 3
+fisso churn: selezioni uguali 352, diverse 0, scadute o fallite 38; C e MCC finale uguali 30, diversi 0
+  DIFF variabile churn (0, 'normale'): C 31.62 vs 10, MCC finale 0.7345 vs 0.7997
+  DIFF variabile churn (0, 'sbilanciata'): C 1 vs 0.3162, MCC finale 0.8259 vs 0.8748
+  DIFF variabile churn (1, 'normale'): C 1 vs 0.3162, MCC finale 0.7684 vs 0.7571
+  DIFF variabile churn (1, 'sbilanciata'): C 0.3162 vs 0.3162, MCC finale 0.8502 vs 0.8613
+  DIFF variabile churn (2, 'normale'): C 0.3162 vs 1, MCC finale 0.7753 vs 0.8016
+  DIFF variabile churn (2, 'sbilanciata'): C 0.3162 vs 0.003162, MCC finale 0.8573 vs 0.7713
+  DIFF variabile churn (3, 'normale'): C 0.3162 vs 3.162, MCC finale 0.7831 vs 0.8085
+  DIFF variabile churn (3, 'sbilanciata'): C 0.1 vs 0.3162, MCC finale 0.8212 vs 0.8393
+  DIFF variabile churn (4, 'normale'): C 1 vs 3.162, MCC finale 0.8442 vs 0.8451
+  DIFF variabile churn (4, 'sbilanciata'): C 1 vs 0.3162, MCC finale 0.8009 vs 0.8573
+variabile churn: selezioni uguali 14, diverse 69, scadute o fallite 47; C e MCC finale uguali 0, diversi 10
+  DIFF fisso german (4, 'normale', '4'): C 0.1 vs 0.03162, MCC finale 0.3633 vs 0.1344
+fisso german: selezioni uguali 353, diverse 0, scadute o fallite 37; C e MCC finale uguali 29, diversi 1
+  DIFF variabile german (0, 'normale'): C 0.1 vs 0.03162, MCC finale 0.2902 vs 0.3694
+  DIFF variabile german (0, 'sbilanciata'): C 0.1 vs 0.1, MCC finale 0.2609 vs 0.2307
+  DIFF variabile german (1, 'normale'): C 0.03162 vs 0.03162, MCC finale 0.4232 vs 0.2225
+  DIFF variabile german (1, 'sbilanciata'): C 0.01 vs 0.03162, MCC finale 0.2819 vs 0.2318
+  DIFF variabile german (2, 'normale'): C 0.03162 vs 0.003162, MCC finale 0.1264 vs 0.2645
+  DIFF variabile german (2, 'sbilanciata'): C 0.003162 vs 0.01, MCC finale 0.1520 vs 0.3431
+  DIFF variabile german (3, 'normale'): C 0.03162 vs 0.01, MCC finale 0.2081 vs 0.2728
+  DIFF variabile german (3, 'sbilanciata'): C 0.01 vs 0.01, MCC finale 0.2619 vs 0.1746
+  DIFF variabile german (4, 'normale'): C 0.1 vs 0.003162, MCC finale 0.2318 vs 0.2321
+  DIFF variabile german (4, 'sbilanciata'): C 0.01 vs 0.01, MCC finale 0.4575 vs 0.3182
+variabile german: selezioni uguali 4, diverse 119, scadute o fallite 7; C e MCC finale uguali 0, diversi 10
+fisso ionosphere: selezioni uguali 343, diverse 0, scadute o fallite 47; C e MCC finale uguali 30, diversi 0
+  DIFF variabile ionosphere (0, 'normale'): C 0.1 vs 0.1, MCC finale 0.6396 vs 0.5785
+  DIFF variabile ionosphere (1, 'normale'): C 0.003162 vs 0.01, MCC finale 0.7156 vs 0.6505
+  DIFF variabile ionosphere (1, 'sbilanciata'): C 0.03162 vs 0.1, MCC finale 0.6550 vs 0.5185
+  DIFF variabile ionosphere (2, 'normale'): C 0.01 vs 0.01, MCC finale 0.8116 vs 0.7798
+  DIFF variabile ionosphere (2, 'sbilanciata'): C 0.01 vs 0.03162, MCC finale 0.7807 vs 0.7165
+  DIFF variabile ionosphere (3, 'normale'): C 0.03162 vs 0.003162, MCC finale 0.8485 vs 0.7598
+  DIFF variabile ionosphere (3, 'sbilanciata'): C 0.03162 vs 0.03162, MCC finale 0.8189 vs 0.7303
+  DIFF variabile ionosphere (4, 'normale'): C 0.1 vs 0.01, MCC finale 0.7598 vs 0.7006
+  DIFF variabile ionosphere (4, 'sbilanciata'): C 0.03162 vs 0.1, MCC finale 0.7598 vs 0.7598
+variabile ionosphere: selezioni uguali 51, diverse 79, scadute o fallite 0; C e MCC finale uguali 1, diversi 9
+  DIFF fisso orange (1, 'normale', '4'): C 0.3162 vs 0.1, MCC finale 0.3577 vs 0.3614
+  DIFF fisso orange (2, 'sbilanciata', '4'): C 0.1 vs 316.2, MCC finale 0.3366 vs 0.3345
+  DIFF fisso orange (4, 'sbilanciata', '4'): C 0.01 vs 0.3162, MCC finale 0.3562 vs 0.3922
+fisso orange: selezioni uguali 306, diverse 0, scadute o fallite 84; C e MCC finale uguali 27, diversi 3
+  DIFF variabile orange (0, 'normale'): C 10 vs 3.162, MCC finale 0.4801 vs 0.5124
+  DIFF variabile orange (0, 'sbilanciata'): C 0.003162 vs 0.003162, MCC finale 0.5773 vs 0.5733
+  DIFF variabile orange (1, 'normale'): C 31.62 vs 31.62, MCC finale 0.5192 vs 0.5102
+  DIFF variabile orange (1, 'sbilanciata'): C 0.003162 vs 0.003162, MCC finale 0.5154 vs 0.5030
+  DIFF variabile orange (2, 'normale'): C 3.162 vs 10, MCC finale 0.3892 vs 0.4329
+  DIFF variabile orange (2, 'sbilanciata'): C 0.001 vs 0.003162, MCC finale 0.4792 vs 0.4599
+  DIFF variabile orange (3, 'normale'): C 3.162 vs 31.62, MCC finale 0.4783 vs 0.5726
+  DIFF variabile orange (3, 'sbilanciata'): C 0.003162 vs 0.003162, MCC finale 0.5097 vs 0.4991
+  DIFF variabile orange (4, 'normale'): C 1 vs 3.162, MCC finale 0.4277 vs 0.3981
+  DIFF variabile orange (4, 'sbilanciata'): C 0.003162 vs 0.003162, MCC finale 0.4978 vs 0.5002
+variabile orange: selezioni uguali 5, diverse 113, scadute o fallite 12; C e MCC finale uguali 0, diversi 10
+  DIFF fisso sonar (0, 'normale', '4'): C 10 vs 100, MCC finale 0.5810 vs 0.3903
+  DIFF fisso sonar (0, 'sbilanciata', '4'): C 10 vs 100, MCC finale 0.5810 vs 0.3903
+  DIFF fisso sonar (2, 'sbilanciata', '4'): C 0.3162 vs 1, MCC finale 0.2220 vs 0.5694
+  DIFF fisso sonar (3, 'normale', '4'): C 31.62 vs 100, MCC finale 0.5577 vs 0.5609
+  DIFF fisso sonar (3, 'sbilanciata', '4'): C 316.2 vs 31.62, MCC finale 0.7057 vs 0.6078
+fisso sonar: selezioni uguali 316, diverse 0, scadute o fallite 74; C e MCC finale uguali 25, diversi 5
+  DIFF variabile sonar (0, 'normale'): C 0.03162 vs 31.62, MCC finale 0.7664 vs 0.6326
+  DIFF variabile sonar (0, 'sbilanciata'): C 0.03162 vs 0.1, MCC finale 0.6764 vs 0.6871
+  DIFF variabile sonar (1, 'normale'): C 1 vs 0.3162, MCC finale 0.5230 vs 0.5230
+  DIFF variabile sonar (1, 'sbilanciata'): C 0.3162 vs 0.3162, MCC finale 0.4743 vs 0.6193
+  DIFF variabile sonar (2, 'normale'): C 0.1 vs 0.03162, MCC finale 0.5609 vs 0.5609
+  DIFF variabile sonar (2, 'sbilanciata'): C 0.03162 vs 0.1, MCC finale 0.6134 vs 0.5694
+  DIFF variabile sonar (3, 'normale'): C 3.162 vs 1, MCC finale 0.7548 vs 0.7566
+  DIFF variabile sonar (3, 'sbilanciata'): C 3.162 vs 1, MCC finale 0.7548 vs 0.7566
+  DIFF variabile sonar (4, 'normale'): C 0.1 vs 0.3162, MCC finale 0.5600 vs 0.5577
+  DIFF variabile sonar (4, 'sbilanciata'): C 0.1 vs 0.3162, MCC finale 0.4598 vs 0.4111
+variabile sonar: selezioni uguali 7, diverse 123, scadute o fallite 0; C e MCC finale uguali 0, diversi 10
