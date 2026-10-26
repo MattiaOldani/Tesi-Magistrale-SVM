@@ -1,0 +1,28 @@
+--- parametri che riguardano warm start e presolve
+131x 1200 {}                                 ms/solve=  135.7 pivot=   2.0 obj=0.057095
+131x 1200 {'Presolve': 0}                    ms/solve=  130.7 pivot=   2.0 obj=0.057095
+131x 1200 {'LPWarmStart': 2}                 ms/solve=  132.0 pivot=   2.0 obj=0.057095
+131x 1200 {'Method': 1}                      ms/solve=  130.7 pivot=   2.0 obj=0.057095
+131x 1200 {'Presolve': 0, 'Method': 1}       ms/solve=  131.9 pivot=   2.0 obj=0.057095
+640x  450 {}                                 ms/solve=  778.9 pivot=  24.9 obj=6.438466
+640x  450 {'Presolve': 0}                    ms/solve=  778.1 pivot=  24.9 obj=6.438466
+640x  450 {'LPWarmStart': 2}                 ms/solve=  774.5 pivot=  24.9 obj=6.438466
+640x  450 {'Method': 1}                      ms/solve=  773.3 pivot=  24.9 obj=6.438466
+640x  450 {'Presolve': 0, 'Method': 1}       ms/solve=  769.5 pivot=  24.9 obj=6.438466
+--- scala con le colonne (131 righe, come sonar), barrier senza crossover, pricing, scaling
+131x  300 {}                                 ms/solve=   23.8 pivot=   2.8 obj=0.390984
+131x  300 {'Method': 2, 'Crossover': 0}      ms/solve=   16.4 pivot=   0.0 obj=0.390984
+131x  300 {'SimplexPricing': 0}              ms/solve=   24.1 pivot=   2.8 obj=0.390984
+131x  300 {'ScaleFlag': 0}                   ms/solve=   23.7 pivot=   2.8 obj=0.390984
+131x  600 {}                                 ms/solve=   60.0 pivot=   2.0 obj=0.124243
+131x  600 {'Method': 2, 'Crossover': 0}      ms/solve=   39.6 pivot=   0.0 obj=0.124243
+131x  600 {'SimplexPricing': 0}              ms/solve=   58.2 pivot=   2.0 obj=0.124243
+131x  600 {'ScaleFlag': 0}                   ms/solve=   56.8 pivot=   2.0 obj=0.124243
+131x 1200 {}                                 ms/solve=  132.5 pivot=   2.0 obj=0.057490
+131x 1200 {'Method': 2, 'Crossover': 0}      ms/solve=   72.6 pivot=   0.0 obj=0.057490
+131x 1200 {'SimplexPricing': 0}              ms/solve=  130.2 pivot=   2.0 obj=0.057490
+131x 1200 {'ScaleFlag': 0}                   ms/solve=  133.6 pivot=   2.0 obj=0.057490
+131x 2400 {}                                 ms/solve=  287.4 pivot=   2.1 obj=0.028029
+131x 2400 {'Method': 2, 'Crossover': 0}      ms/solve=  140.1 pivot=   0.0 obj=0.028029
+131x 2400 {'SimplexPricing': 0}              ms/solve=  286.4 pivot=   2.1 obj=0.028029
+131x 2400 {'ScaleFlag': 0}                   ms/solve=  288.3 pivot=   2.1 obj=0.028029
