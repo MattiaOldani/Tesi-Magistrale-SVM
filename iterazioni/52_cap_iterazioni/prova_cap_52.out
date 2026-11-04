@@ -1,0 +1,24 @@
+A) warm completo: status 2, 113 pivot
+B) pezzi da 5: status 7 dopo 200 chiamate, 1000 pivot in tutto
+C) pezzo da 5 poi completo: 2447 pivot nel completo
+D) pezzo da 5, base rimessa a mano, poi completo: 129 pivot
+E) OptimalityTol=0.01: status 2, 113 pivot
+E) OptimalityTol=0.001: status 2, 113 pivot
+E) OptimalityTol=0.0001: status 2, 113 pivot
+F) duali dopo 3 pivot (status 7, SolCount 0): Pi in [-3.31, 4.05], 16 su 600 fuori da [0, C=1]
+G) barrier inesatto contro simplesso warm (ms per solve dopo una colonna, media su 6 colonne)
+   2000x40 {}                                                      ms=   60.6 status=2 dobj_rel=+0.0e+00 max|dPi|=0.0e+00
+   2000x40 {'Method': 2, 'Crossover': 0}                           ms=  121.7 status=2 dobj_rel=+1.2e-09 max|dPi|=6.6e-07
+   2000x40 {'Method': 2, 'Crossover': 0, 'BarConvTol': 0.0001}     ms=  112.3 status=2 dobj_rel=+2.9e-05 max|dPi|=2.8e-02
+   2000x40 {'Method': 2, 'Crossover': 0, 'BarConvTol': 0.01}       ms=  102.4 status=2 dobj_rel=+2.0e-03 max|dPi|=6.5e-01
+   2000x40 {'Method': 2, 'Crossover': 0, 'BarIterLimit': 5}        ms=   74.0 status=7 dobj_rel=+3.5e+00 max|dPi|=9.5e-01
+   2000x150 {}                                                      ms=  160.6 status=2 dobj_rel=+0.0e+00 max|dPi|=0.0e+00
+   2000x150 {'Method': 2, 'Crossover': 0}                           ms=  447.0 status=2 dobj_rel=+2.8e-09 max|dPi|=2.2e-04
+   2000x150 {'Method': 2, 'Crossover': 0, 'BarConvTol': 0.0001}     ms=  401.8 status=2 dobj_rel=+4.8e-05 max|dPi|=4.3e-02
+   2000x150 {'Method': 2, 'Crossover': 0, 'BarConvTol': 0.01}       ms=  367.7 status=2 dobj_rel=+1.3e-03 max|dPi|=1.7e-01
+   2000x150 {'Method': 2, 'Crossover': 0, 'BarIterLimit': 5}        ms=  258.8 status=7 dobj_rel=+4.4e+00 max|dPi|=9.1e-01
+   131x1200 {}                                                      ms=  192.9 status=2 dobj_rel=+0.0e+00 max|dPi|=0.0e+00
+   131x1200 {'Method': 2, 'Crossover': 0}                           ms=  110.4 status=2 dobj_rel=+2.4e-08 max|dPi|=2.1e-09
+   131x1200 {'Method': 2, 'Crossover': 0, 'BarConvTol': 0.0001}     ms=  106.1 status=2 dobj_rel=+2.4e-05 max|dPi|=2.1e-06
+   131x1200 {'Method': 2, 'Crossover': 0, 'BarConvTol': 0.01}       ms=   98.6 status=2 dobj_rel=+1.7e-01 max|dPi|=2.1e-04
+   131x1200 {'Method': 2, 'Crossover': 0, 'BarIterLimit': 5}        ms=   85.7 status=7 dobj_rel=+4.1e+02 max|dPi|=2.2e-02
