@@ -1,0 +1,69 @@
+=== cancer ===
+cancer: carico riferimento bare da 35/03...
+Traceback (most recent call last):
+  File "/home/oldani/tesi/51_solve_bug/36_power_iteration/11_power_iteration_grado2/cancer/../svm_11_power_iteration.py", line 448, in <module>
+    main()
+  File "/home/oldani/tesi/51_solve_bug/36_power_iteration/11_power_iteration_grado2/cancer/../svm_11_power_iteration.py", line 429, in main
+    bare_reference = load_reference_bare(name)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/oldani/tesi/51_solve_bug/36_power_iteration/11_power_iteration_grado2/cancer/../svm_11_power_iteration.py", line 402, in load_reference_bare
+    with open(path) as f:
+         ^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '../../03_scelta_regola_lambda/cancer/scelta_regola_lambda_cancer.json'
+!!! cancer FALLITO (vedi traceback sopra) - continuo con gli altri
+=== churn ===
+churn: carico riferimento bare da 35/03...
+Traceback (most recent call last):
+  File "/home/oldani/tesi/51_solve_bug/36_power_iteration/11_power_iteration_grado2/churn/../svm_11_power_iteration.py", line 448, in <module>
+    main()
+  File "/home/oldani/tesi/51_solve_bug/36_power_iteration/11_power_iteration_grado2/churn/../svm_11_power_iteration.py", line 429, in main
+    bare_reference = load_reference_bare(name)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/oldani/tesi/51_solve_bug/36_power_iteration/11_power_iteration_grado2/churn/../svm_11_power_iteration.py", line 402, in load_reference_bare
+    with open(path) as f:
+         ^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '../../03_scelta_regola_lambda/churn/scelta_regola_lambda_churn.json'
+!!! churn FALLITO (vedi traceback sopra) - continuo con gli altri
+=== german ===
+german: carico riferimento bare da 35/03...
+Traceback (most recent call last):
+  File "/home/oldani/tesi/51_solve_bug/36_power_iteration/11_power_iteration_grado2/german/../svm_11_power_iteration.py", line 448, in <module>
+    main()
+  File "/home/oldani/tesi/51_solve_bug/36_power_iteration/11_power_iteration_grado2/german/../svm_11_power_iteration.py", line 429, in main
+    bare_reference = load_reference_bare(name)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/oldani/tesi/51_solve_bug/36_power_iteration/11_power_iteration_grado2/german/../svm_11_power_iteration.py", line 402, in load_reference_bare
+    with open(path) as f:
+         ^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '../../03_scelta_regola_lambda/german/scelta_regola_lambda_german.json'
+!!! german FALLITO (vedi traceback sopra) - continuo con gli altri
+=== ionosphere ===
+ionosphere: carico riferimento bare da 35/03...
+Traceback (most recent call last):
+  File "/home/oldani/tesi/51_solve_bug/36_power_iteration/11_power_iteration_grado2/ionosphere/../svm_11_power_iteration.py", line 448, in <module>
+    main()
+  File "/home/oldani/tesi/51_solve_bug/36_power_iteration/11_power_iteration_grado2/ionosphere/../svm_11_power_iteration.py", line 429, in main
+    bare_reference = load_reference_bare(name)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/oldani/tesi/51_solve_bug/36_power_iteration/11_power_iteration_grado2/ionosphere/../svm_11_power_iteration.py", line 402, in load_reference_bare
+    with open(path) as f:
+         ^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '../../03_scelta_regola_lambda/ionosphere/scelta_regola_lambda_ionosphere.json'
+!!! ionosphere FALLITO (vedi traceback sopra) - continuo con gli altri
+=== sonar ===
+sonar: carico riferimento bare da 35/03...
+Traceback (most recent call last):
+  File "/home/oldani/tesi/51_solve_bug/36_power_iteration/11_power_iteration_grado2/sonar/../svm_11_power_iteration.py", line 448, in <module>
+    main()
+  File "/home/oldani/tesi/51_solve_bug/36_power_iteration/11_power_iteration_grado2/sonar/../svm_11_power_iteration.py", line 429, in main
+    bare_reference = load_reference_bare(name)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/oldani/tesi/51_solve_bug/36_power_iteration/11_power_iteration_grado2/sonar/../svm_11_power_iteration.py", line 402, in load_reference_bare
+    with open(path) as f:
+         ^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '../../03_scelta_regola_lambda/sonar/scelta_regola_lambda_sonar.json'
+!!! sonar FALLITO (vedi traceback sopra) - continuo con gli altri
+
+Riusciti: nessuno
+Falliti: cancer churn german ionosphere sonar
+FINITO

@@ -1,0 +1,13 @@
+#!/bin/bash
+
+for dir in */; do
+    name="${dir%/}"
+    json="$dir/confronto_regole_$name.json"
+
+    if [ -f "$json" ]; then
+        echo "=== $name ==="
+        (cd "$name" && python3 ../plot_confronto_regole.py "$name")
+    fi
+done
+
+echo 'FINITO'

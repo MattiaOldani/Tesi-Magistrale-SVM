@@ -1,0 +1,699 @@
+=== churn ===
+churn: 5 fold esterni, 5 fold interni, n_jobs=32, removal_modes=['fine_fase', 'dopo_colonna', 'fine_run'], removal_thresholds=[0.9, 0.8, 0.7, 0.6, 0.5, 0.4, 0.3, 0.2, 0.1], MAX_DEGREE=10, ~228 job paralleli per outer fold (~324 righe risultato), ~1140 job paralleli totali (~1620 righe totali), NESSUN limite di tempo, NESSUN beam/filtro/screening/PCA (ExhaustiveSearch + rimozione) - classic/meta_exhaustive riusati da final_churn_motore_migliore.json
+  outer fold 1/5...
+[Parallel(n_jobs=32)]: Using backend LokyBackend with 32 concurrent workers.
+Set parameter WLSAccessID
+Set parameter WLSSecret
+Set parameter LicenseID to value 2815102
+Academic license 2815102 - for non-commercial use only - registered to ma___@studenti.unimi.it
+Set parameter Threads to value 1
+Set parameter WLSAccessID
+Set parameter WLSSecret
+Set parameter LicenseID to value 2815102
+Academic license 2815102 - for non-commercial use only - registered to ma___@studenti.unimi.it
+Set parameter Threads to value 1
+Set parameter WLSAccessID
+Set parameter WLSSecret
+Set parameter LicenseID to value 2815102
+Academic license 2815102 - for non-commercial use only - registered to ma___@studenti.unimi.it
+Set parameter Threads to value 1
+Set parameter WLSAccessID
+Set parameter WLSSecret
+Set parameter LicenseID to value 2815102
+Academic license 2815102 - for non-commercial use only - registered to ma___@studenti.unimi.it
+Set parameter Threads to value 1
+Set parameter WLSAccessID
+Set parameter WLSSecret
+Set parameter LicenseID to value 2815102
+Academic license 2815102 - for non-commercial use only - registered to ma___@studenti.unimi.it
+Set parameter Threads to value 1
+Set parameter WLSAccessID
+Set parameter WLSSecret
+Set parameter LicenseID to value 2815102
+Academic license 2815102 - for non-commercial use only - registered to ma___@studenti.unimi.it
+Set parameter Threads to value 1
+Set parameter WLSAccessID
+Set parameter WLSSecret
+Set parameter LicenseID to value 2815102
+Academic license 2815102 - for non-commercial use only - registered to ma___@studenti.unimi.it
+Set parameter Threads to value 1
+Set parameter WLSAccessID
+Set parameter WLSSecret
+Set parameter LicenseID to value 2815102
+Academic license 2815102 - for non-commercial use only - registered to ma___@studenti.unimi.it
+Set parameter Threads to value 1
+Set parameter WLSAccessID
+Set parameter WLSSecret
+Set parameter LicenseID to value 2815102
+Academic license 2815102 - for non-commercial use only - registered to ma___@studenti.unimi.it
+Set parameter Threads to value 1
+Set parameter WLSAccessID
+Set parameter WLSSecret
+Set parameter LicenseID to value 2815102
+Academic license 2815102 - for non-commercial use only - registered to ma___@studenti.unimi.it
+Set parameter Threads to value 1
+Set parameter WLSAccessID
+Set parameter WLSSecret
+Set parameter LicenseID to value 2815102
+Academic license 2815102 - for non-commercial use only - registered to ma___@studenti.unimi.it
+Set parameter Threads to value 1
+Set parameter WLSAccessID
+Set parameter WLSSecret
+Set parameter LicenseID to value 2815102
+Academic license 2815102 - for non-commercial use only - registered to ma___@studenti.unimi.it
+Set parameter Threads to value 1
+Set parameter WLSAccessID
+Set parameter WLSSecret
+Set parameter LicenseID to value 2815102
+Academic license 2815102 - for non-commercial use only - registered to ma___@studenti.unimi.it
+Set parameter Threads to value 1
+Set parameter WLSAccessID
+Set parameter WLSSecret
+Set parameter LicenseID to value 2815102
+Academic license 2815102 - for non-commercial use only - registered to ma___@studenti.unimi.it
+Set parameter WLSAccessID
+Set parameter WLSSecret
+Set parameter LicenseID to value 2815102
+Set parameter Threads to value 1
+Academic license 2815102 - for non-commercial use only - registered to ma___@studenti.unimi.it
+Set parameter Threads to value 1
+Set parameter WLSAccessID
+Set parameter WLSSecret
+Set parameter LicenseID to value 2815102
+Academic license 2815102 - for non-commercial use only - registered to ma___@studenti.unimi.it
+Set parameter Threads to value 1
+Set parameter Threads to value 1
+Set parameter WLSAccessID
+Set parameter WLSSecret
+Set parameter LicenseID to value 2815102
+Set parameter WLSAccessID
+Set parameter WLSSecret
+Set parameter LicenseID to value 2815102
+Academic license 2815102 - for non-commercial use only - registered to ma___@studenti.unimi.it
+Set parameter Threads to value 1
+Academic license 2815102 - for non-commercial use only - registered to ma___@studenti.unimi.it
+Set parameter Threads to value 1
+Set parameter Threads to value 1
+Set parameter WLSAccessID
+Set parameter WLSSecret
+Set parameter LicenseID to value 2815102
+Academic license 2815102 - for non-commercial use only - registered to ma___@studenti.unimi.it
+Set parameter Threads to value 1
+Set parameter Threads to value 1
+Set parameter WLSAccessID
+Set parameter WLSSecret
+Set parameter LicenseID to value 2815102
+Academic license 2815102 - for non-commercial use only - registered to ma___@studenti.unimi.it
+Set parameter Threads to value 1
+Set parameter WLSAccessID
+Set parameter WLSSecret
+Set parameter LicenseID to value 2815102
+Set parameter Threads to value 1
+Academic license 2815102 - for non-commercial use only - registered to ma___@studenti.unimi.it
+Set parameter Threads to value 1
+Set parameter Threads to value 1
+Set parameter WLSAccessID
+Set parameter WLSSecret
+Set parameter LicenseID to value 2815102
+Academic license 2815102 - for non-commercial use only - registered to ma___@studenti.unimi.it
+Set parameter Threads to value 1
+Set parameter Threads to value 1
+Set parameter Threads to value 1
+Set parameter Threads to value 1
+Set parameter WLSAccessID
+Set parameter WLSSecret
+Set parameter LicenseID to value 2815102
+Academic license 2815102 - for non-commercial use only - registered to ma___@studenti.unimi.it
+Set parameter Threads to value 1
+Set parameter Threads to value 1
+Set parameter WLSAccessID
+Set parameter WLSSecret
+Set parameter LicenseID to value 2815102
+Academic license 2815102 - for non-commercial use only - registered to ma___@studenti.unimi.it
+Set parameter Threads to value 1
+Set parameter WLSAccessID
+Set parameter WLSSecret
+Set parameter LicenseID to value 2815102
+Academic license 2815102 - for non-commercial use only - registered to ma___@studenti.unimi.it
+Set parameter Threads to value 1
+Set parameter Threads to value 1
+Set parameter WLSAccessID
+Set parameter WLSSecret
+Set parameter LicenseID to value 2815102
+Academic license 2815102 - for non-commercial use only - registered to ma___@studenti.unimi.it
+Set parameter Threads to value 1
+Set parameter Threads to value 1
+Set parameter Threads to value 1
+Set parameter WLSAccessID
+Set parameter WLSSecret
+Set parameter LicenseID to value 2815102
+Academic license 2815102 - for non-commercial use only - registered to ma___@studenti.unimi.it
+Set parameter Threads to value 1
+Set parameter WLSAccessID
+Set parameter WLSSecret
+Set parameter LicenseID to value 2815102
+Set parameter Threads to value 1
+Academic license 2815102 - for non-commercial use only - registered to ma___@studenti.unimi.it
+Set parameter Threads to value 1
+Set parameter WLSAccessID
+Set parameter WLSSecret
+Set parameter LicenseID to value 2815102
+Academic license 2815102 - for non-commercial use only - registered to ma___@studenti.unimi.it
+Set parameter Threads to value 1
+Set parameter Threads to value 1
+Set parameter Threads to value 1
+Set parameter Threads to value 1
+Set parameter Threads to value 1
+Set parameter WLSAccessID
+Set parameter WLSSecret
+Set parameter LicenseID to value 2815102
+Academic license 2815102 - for non-commercial use only - registered to ma___@studenti.unimi.it
+Set parameter Threads to value 1
+Set parameter Threads to value 1
+Set parameter Threads to value 1
+Set parameter Threads to value 1
+Set parameter Threads to value 1
+Set parameter WLSAccessID
+Set parameter WLSSecret
+Set parameter LicenseID to value 2815102
+Academic license 2815102 - for non-commercial use only - registered to ma___@studenti.unimi.it
+Set parameter Threads to value 1
+Set parameter Threads to value 1
+Set parameter Threads to value 1
+Set parameter Threads to value 1
+Set parameter Threads to value 1
+Set parameter Threads to value 1
+Set parameter Threads to value 1
+Set parameter Threads to value 1
+Set parameter Threads to value 1
+Set parameter WLSAccessID
+Set parameter WLSSecret
+Set parameter LicenseID to value 2815102
+Set parameter Threads to value 1
+Academic license 2815102 - for non-commercial use only - registered to ma___@studenti.unimi.it
+Set parameter Threads to value 1
+Set parameter Threads to value 1
+Set parameter Threads to value 1
+Set parameter Threads to value 1
+Set parameter Threads to value 1
+Set parameter Threads to value 1
+Set parameter Threads to value 1
+Set parameter Threads to value 1
+Set parameter Threads to value 1
+Set parameter Threads to value 1
+Set parameter Threads to value 1
+Set parameter Threads to value 1
+Set parameter Threads to value 1
+Set parameter Threads to value 1
+Set parameter Threads to value 1
+Set parameter Threads to value 1
+Set parameter Threads to value 1
+Set parameter Threads to value 1
+Set parameter Threads to value 1
+Set parameter Threads to value 1
+Set parameter Threads to value 1
+Set parameter Threads to value 1
+Set parameter Threads to value 1
+Set parameter Threads to value 1
+Set parameter Threads to value 1
+Set parameter Threads to value 1
+Set parameter Threads to value 1
+Set parameter Threads to value 1
+Set parameter Threads to value 1
+Set parameter Threads to value 1
+Set parameter Threads to value 1
+Set parameter Threads to value 1
+Set parameter Threads to value 1
+Set parameter Threads to value 1
+Set parameter Threads to value 1
+Set parameter Threads to value 1
+Set parameter Threads to value 1
+Set parameter Threads to value 1
+Set parameter Threads to value 1
+Set parameter Threads to value 1
+Set parameter Threads to value 1
+Set parameter Threads to value 1
+Set parameter Threads to value 1
+Set parameter Threads to value 1
+Set parameter Threads to value 1
+Set parameter Threads to value 1
+Set parameter Threads to value 1
+Set parameter Threads to value 1
+Set parameter Threads to value 1
+Set parameter Threads to value 1
+Set parameter Threads to value 1
+Set parameter Threads to value 1
+Set parameter Threads to value 1
+Set parameter Threads to value 1
+Set parameter Threads to value 1
+Set parameter Threads to value 1
+Set parameter Threads to value 1
+Set parameter Threads to value 1
+Set parameter Threads to value 1
+Set parameter Threads to value 1
+Set parameter Threads to value 1
+Set parameter Threads to value 1
+Set parameter Threads to value 1
+Set parameter Threads to value 1
+Set parameter Threads to value 1
+Set parameter Threads to value 1
+Set parameter Threads to value 1
+Set parameter Threads to value 1
+Set parameter Threads to value 1
+Set parameter Threads to value 1
+Set parameter Threads to value 1
+Set parameter Threads to value 1
+Set parameter Threads to value 1
+Set parameter Threads to value 1
+Set parameter Threads to value 1
+Set parameter Threads to value 1
+Set parameter Threads to value 1
+Set parameter Threads to value 1
+Set parameter Threads to value 1
+Set parameter Threads to value 1
+Set parameter Threads to value 1
+Set parameter Threads to value 1
+Set parameter Threads to value 1
+Set parameter Threads to value 1
+Set parameter Threads to value 1
+Set parameter Threads to value 1
+Set parameter Threads to value 1
+Set parameter Threads to value 1
+Set parameter Threads to value 1
+Set parameter Threads to value 1
+Set parameter Threads to value 1
+Set parameter Threads to value 1
+Set parameter Threads to value 1
+Set parameter Threads to value 1
+Set parameter Threads to value 1
+Set parameter Threads to value 1
+Set parameter Threads to value 1
+Set parameter Threads to value 1
+Set parameter Threads to value 1
+[RIMOZIONE] fold=1 mode=fine_fase@0.80 variant=normale C=0.1 lambda=3 degree=2 n_candidates=91 n_selected_fase=4 n_survivors=1 n_vivi_tot=1 tempo_fase=12.8s tempo_tot=12.9s
+Set parameter Threads to value 1
+Set parameter Threads to value 1
+Set parameter Threads to value 1
+Set parameter Threads to value 1
+[RIMOZIONE] fold=1 mode=fine_fase@0.90 variant=normale C=0.1 lambda=3 degree=2 n_candidates=91 n_selected_fase=4 n_survivors=1 n_vivi_tot=1 tempo_fase=15.1s tempo_tot=15.2s
+Set parameter Threads to value 1
+Set parameter Threads to value 1
+[RIMOZIONE] fold=1 mode=fine_fase@0.80 variant=normale C=0.3162 lambda=3 degree=2 n_candidates=91 n_selected_fase=5 n_survivors=1 n_vivi_tot=1 tempo_fase=16.2s tempo_tot=16.2s
+[RIMOZIONE] fold=1 mode=fine_fase@0.90 variant=normale C=0.3162 lambda=3 degree=2 n_candidates=91 n_selected_fase=5 n_survivors=1 n_vivi_tot=1 tempo_fase=17.1s tempo_tot=17.1s
+Set parameter Threads to value 1
+joblib.externals.loky.process_executor._RemoteTraceback: 
+"""
+Traceback (most recent call last):
+  File "/home/oldani/tesi/venv/lib/python3.12/site-packages/joblib/externals/loky/process_executor.py", line 490, in _process_worker
+    r = call_item()
+        ^^^^^^^^^^^
+  File "/home/oldani/tesi/venv/lib/python3.12/site-packages/joblib/externals/loky/process_executor.py", line 291, in __call__
+    return self.fn(*self.args, **self.kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/oldani/tesi/venv/lib/python3.12/site-packages/joblib/parallel.py", line 607, in __call__
+    return [func(*args, **kwargs) for func, args, kwargs in self.items]
+            ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/oldani/tesi/51_solve_bug/24_rimozione_colonne/churn/../svm_rimozione_colonne.py", line 1318, in _tagged_single
+    return [(tag, fn(*args, **kwargs))]
+                  ^^^^^^^^^^^^^^^^^^^
+  File "/home/oldani/tesi/51_solve_bug/24_rimozione_colonne/churn/../svm_rimozione_colonne.py", line 676, in run_svm_selection_removal
+    warm_folds[fold_i].add_column(winning_name, new_column_scaled[train_idx])
+  File "/home/oldani/tesi/51_solve_bug/24_rimozione_colonne/churn/../svm_rimozione_colonne.py", line 290, in add_column
+    self.model.setObjective(
+  File "/home/oldani/tesi/51_solve_bug/_fix/sitecustomize.py", line 33, in _set_objective
+    return _orig_set(self, expr, sense)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "src/gurobipy/_model.pyx", line 1811, in gurobipy._model.Model.setObjective
+gurobipy._exception.GurobiError: Variable not in model
+"""
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/oldani/tesi/51_solve_bug/24_rimozione_colonne/churn/../svm_rimozione_colonne.py", line 1625, in <module>
+    main()
+  File "/home/oldani/tesi/51_solve_bug/24_rimozione_colonne/churn/../svm_rimozione_colonne.py", line 1555, in main
+    run_outer_fold_removal(
+  File "/home/oldani/tesi/51_solve_bug/24_rimozione_colonne/churn/../svm_rimozione_colonne.py", line 1402, in run_outer_fold_removal
+    buckets = run_mixed_parallel_checkpointed(n_jobs, tagged_calls, checkpoint)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/oldani/tesi/51_solve_bug/24_rimozione_colonne/churn/../svm_rimozione_colonne.py", line 1337, in run_mixed_parallel_checkpointed
+    for tag_row_list in Parallel(n_jobs=n_jobs, verbose=10, return_as="generator_unordered")(tagged_delayed_calls):
+  File "/home/oldani/tesi/venv/lib/python3.12/site-packages/joblib/parallel.py", line 1682, in _get_outputs
+    yield from self._retrieve()
+  File "/home/oldani/tesi/venv/lib/python3.12/site-packages/joblib/parallel.py", line 1784, in _retrieve
+    self._raise_error_fast()
+  File "/home/oldani/tesi/venv/lib/python3.12/site-packages/joblib/parallel.py", line 1859, in _raise_error_fast
+    error_job.get_result(self.timeout)
+  File "/home/oldani/tesi/venv/lib/python3.12/site-packages/joblib/parallel.py", line 758, in get_result
+    return self._return_or_raise()
+           ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/oldani/tesi/venv/lib/python3.12/site-packages/joblib/parallel.py", line 773, in _return_or_raise
+    raise self._result
+gurobipy._exception.GurobiError: Variable not in model
+=== orange ===
+orange: 5 fold esterni, 5 fold interni, n_jobs=32, removal_modes=['fine_fase', 'dopo_colonna', 'fine_run'], removal_thresholds=[0.9, 0.8, 0.7, 0.6, 0.5, 0.4, 0.3, 0.2, 0.1], MAX_DEGREE=10, ~228 job paralleli per outer fold (~324 righe risultato), ~1140 job paralleli totali (~1620 righe totali), NESSUN limite di tempo, NESSUN beam/filtro/screening/PCA (ExhaustiveSearch + rimozione) - classic/meta_exhaustive riusati da final_orange_motore_migliore.json
+  outer fold 1/5...
+[Parallel(n_jobs=32)]: Using backend LokyBackend with 32 concurrent workers.
+Set parameter WLSAccessID
+Set parameter WLSSecret
+Set parameter LicenseID to value 2815102
+Academic license 2815102 - for non-commercial use only - registered to ma___@studenti.unimi.it
+Set parameter WLSAccessID
+Set parameter WLSSecret
+Set parameter LicenseID to value 2815102
+Set parameter Threads to value 1
+Academic license 2815102 - for non-commercial use only - registered to ma___@studenti.unimi.it
+Set parameter Threads to value 1
+Set parameter WLSAccessID
+Set parameter WLSSecret
+Set parameter LicenseID to value 2815102
+Academic license 2815102 - for non-commercial use only - registered to ma___@studenti.unimi.it
+Set parameter Threads to value 1
+Set parameter WLSAccessID
+Set parameter WLSSecret
+Set parameter LicenseID to value 2815102
+Academic license 2815102 - for non-commercial use only - registered to ma___@studenti.unimi.it
+Set parameter Threads to value 1
+Set parameter WLSAccessID
+Set parameter WLSSecret
+Set parameter LicenseID to value 2815102
+Academic license 2815102 - for non-commercial use only - registered to ma___@studenti.unimi.it
+Set parameter Threads to value 1
+Set parameter WLSAccessID
+Set parameter WLSSecret
+Set parameter LicenseID to value 2815102
+Academic license 2815102 - for non-commercial use only - registered to ma___@studenti.unimi.it
+Set parameter Threads to value 1
+Set parameter WLSAccessID
+Set parameter WLSSecret
+Set parameter LicenseID to value 2815102
+Set parameter WLSAccessID
+Set parameter WLSSecret
+Set parameter LicenseID to value 2815102
+Academic license 2815102 - for non-commercial use only - registered to ma___@studenti.unimi.it
+Set parameter Threads to value 1
+Academic license 2815102 - for non-commercial use only - registered to ma___@studenti.unimi.it
+Set parameter Threads to value 1
+Set parameter WLSAccessID
+Set parameter WLSSecret
+Set parameter LicenseID to value 2815102
+Academic license 2815102 - for non-commercial use only - registered to ma___@studenti.unimi.it
+Set parameter WLSAccessID
+Set parameter WLSSecret
+Set parameter LicenseID to value 2815102
+Set parameter Threads to value 1
+Academic license 2815102 - for non-commercial use only - registered to ma___@studenti.unimi.it
+Set parameter Threads to value 1
+Set parameter WLSAccessID
+Set parameter WLSSecret
+Set parameter LicenseID to value 2815102
+Set parameter WLSAccessID
+Set parameter WLSSecret
+Set parameter LicenseID to value 2815102
+Academic license 2815102 - for non-commercial use only - registered to ma___@studenti.unimi.it
+Set parameter Threads to value 1
+Academic license 2815102 - for non-commercial use only - registered to ma___@studenti.unimi.it
+Set parameter Threads to value 1
+Set parameter WLSAccessID
+Set parameter WLSSecret
+Set parameter LicenseID to value 2815102
+Set parameter WLSAccessID
+Set parameter WLSSecret
+Set parameter LicenseID to value 2815102
+Academic license 2815102 - for non-commercial use only - registered to ma___@studenti.unimi.it
+Set parameter Threads to value 1
+Academic license 2815102 - for non-commercial use only - registered to ma___@studenti.unimi.it
+Set parameter Threads to value 1
+Set parameter WLSAccessID
+Set parameter WLSSecret
+Set parameter LicenseID to value 2815102
+Set parameter WLSAccessID
+Set parameter WLSSecret
+Set parameter LicenseID to value 2815102
+Academic license 2815102 - for non-commercial use only - registered to ma___@studenti.unimi.it
+Set parameter Threads to value 1
+Academic license 2815102 - for non-commercial use only - registered to ma___@studenti.unimi.it
+Set parameter Threads to value 1
+Set parameter WLSAccessID
+Set parameter WLSSecret
+Set parameter LicenseID to value 2815102
+Set parameter WLSAccessID
+Set parameter WLSSecret
+Set parameter LicenseID to value 2815102
+Academic license 2815102 - for non-commercial use only - registered to ma___@studenti.unimi.it
+Set parameter Threads to value 1
+Academic license 2815102 - for non-commercial use only - registered to ma___@studenti.unimi.it
+Set parameter Threads to value 1
+Set parameter WLSAccessID
+Set parameter WLSSecret
+Set parameter LicenseID to value 2815102
+Academic license 2815102 - for non-commercial use only - registered to ma___@studenti.unimi.it
+Set parameter Threads to value 1
+Set parameter WLSAccessID
+Set parameter WLSSecret
+Set parameter LicenseID to value 2815102
+Academic license 2815102 - for non-commercial use only - registered to ma___@studenti.unimi.it
+Set parameter Threads to value 1
+Set parameter Threads to value 1
+Set parameter WLSAccessID
+Set parameter WLSSecret
+Set parameter LicenseID to value 2815102
+Academic license 2815102 - for non-commercial use only - registered to ma___@studenti.unimi.it
+Set parameter Threads to value 1
+Set parameter Threads to value 1
+Set parameter WLSAccessID
+Set parameter WLSSecret
+Set parameter LicenseID to value 2815102
+Academic license 2815102 - for non-commercial use only - registered to ma___@studenti.unimi.it
+Set parameter Threads to value 1
+Set parameter WLSAccessID
+Set parameter WLSSecret
+Set parameter LicenseID to value 2815102
+Academic license 2815102 - for non-commercial use only - registered to ma___@studenti.unimi.it
+Set parameter Threads to value 1
+Set parameter Threads to value 1
+Set parameter WLSAccessID
+Set parameter WLSSecret
+Set parameter LicenseID to value 2815102
+Academic license 2815102 - for non-commercial use only - registered to ma___@studenti.unimi.it
+Set parameter Threads to value 1
+Set parameter Threads to value 1
+Set parameter WLSAccessID
+Set parameter WLSSecret
+Set parameter LicenseID to value 2815102
+Academic license 2815102 - for non-commercial use only - registered to ma___@studenti.unimi.it
+Set parameter Threads to value 1
+Set parameter Threads to value 1
+Set parameter Threads to value 1
+Set parameter WLSAccessID
+Set parameter WLSSecret
+Set parameter LicenseID to value 2815102
+Academic license 2815102 - for non-commercial use only - registered to ma___@studenti.unimi.it
+Set parameter Threads to value 1
+Set parameter Threads to value 1
+Set parameter Threads to value 1
+Set parameter Threads to value 1
+Set parameter Threads to value 1
+Set parameter Threads to value 1
+Set parameter Threads to value 1
+Set parameter WLSAccessID
+Set parameter WLSSecret
+Set parameter LicenseID to value 2815102
+Academic license 2815102 - for non-commercial use only - registered to ma___@studenti.unimi.it
+Set parameter Threads to value 1
+Set parameter WLSAccessID
+Set parameter WLSSecret
+Set parameter LicenseID to value 2815102
+Academic license 2815102 - for non-commercial use only - registered to ma___@studenti.unimi.it
+Set parameter Threads to value 1
+Set parameter WLSAccessID
+Set parameter WLSSecret
+Set parameter LicenseID to value 2815102
+Academic license 2815102 - for non-commercial use only - registered to ma___@studenti.unimi.it
+Set parameter Threads to value 1
+Set parameter WLSAccessID
+Set parameter WLSSecret
+Set parameter LicenseID to value 2815102
+Academic license 2815102 - for non-commercial use only - registered to ma___@studenti.unimi.it
+Set parameter Threads to value 1
+Set parameter Threads to value 1
+Set parameter Threads to value 1
+Set parameter Threads to value 1
+Set parameter Threads to value 1
+Set parameter Threads to value 1
+Set parameter Threads to value 1
+Set parameter Threads to value 1
+Set parameter WLSAccessID
+Set parameter WLSSecret
+Set parameter LicenseID to value 2815102
+Academic license 2815102 - for non-commercial use only - registered to ma___@studenti.unimi.it
+Set parameter Threads to value 1
+Set parameter Threads to value 1
+Set parameter Threads to value 1
+Set parameter Threads to value 1
+Set parameter Threads to value 1
+Set parameter Threads to value 1
+Set parameter Threads to value 1
+Set parameter Threads to value 1
+Set parameter Threads to value 1
+Set parameter Threads to value 1
+Set parameter Threads to value 1
+Set parameter Threads to value 1
+Set parameter Threads to value 1
+Set parameter Threads to value 1
+Set parameter WLSAccessID
+Set parameter WLSSecret
+Set parameter LicenseID to value 2815102
+Academic license 2815102 - for non-commercial use only - registered to ma___@studenti.unimi.it
+Set parameter Threads to value 1
+Set parameter Threads to value 1
+Set parameter Threads to value 1
+Set parameter Threads to value 1
+Set parameter Threads to value 1
+Set parameter Threads to value 1
+Set parameter Threads to value 1
+Set parameter Threads to value 1
+Set parameter Threads to value 1
+Set parameter Threads to value 1
+Set parameter Threads to value 1
+Set parameter Threads to value 1
+Set parameter Threads to value 1
+Set parameter Threads to value 1
+Set parameter Threads to value 1
+Set parameter Threads to value 1
+Set parameter Threads to value 1
+Set parameter Threads to value 1
+Set parameter Threads to value 1
+Set parameter Threads to value 1
+Set parameter Threads to value 1
+Set parameter Threads to value 1
+Set parameter Threads to value 1
+Set parameter Threads to value 1
+Set parameter Threads to value 1
+Set parameter Threads to value 1
+Set parameter Threads to value 1
+Set parameter Threads to value 1
+Set parameter Threads to value 1
+Set parameter Threads to value 1
+Set parameter Threads to value 1
+Set parameter Threads to value 1
+Set parameter Threads to value 1
+Set parameter Threads to value 1
+Set parameter Threads to value 1
+Set parameter Threads to value 1
+Set parameter Threads to value 1
+Set parameter Threads to value 1
+Set parameter Threads to value 1
+Set parameter Threads to value 1
+Set parameter Threads to value 1
+Set parameter Threads to value 1
+Set parameter Threads to value 1
+Set parameter Threads to value 1
+Set parameter Threads to value 1
+Set parameter Threads to value 1
+Set parameter Threads to value 1
+Set parameter Threads to value 1
+Set parameter Threads to value 1
+Set parameter Threads to value 1
+Set parameter Threads to value 1
+Set parameter Threads to value 1
+Set parameter Threads to value 1
+Set parameter Threads to value 1
+Set parameter Threads to value 1
+Set parameter Threads to value 1
+Set parameter Threads to value 1
+Set parameter Threads to value 1
+Set parameter Threads to value 1
+Set parameter Threads to value 1
+Set parameter Threads to value 1
+Set parameter Threads to value 1
+Set parameter Threads to value 1
+Set parameter Threads to value 1
+Set parameter Threads to value 1
+Set parameter Threads to value 1
+Set parameter Threads to value 1
+Set parameter Threads to value 1
+Set parameter Threads to value 1
+Set parameter Threads to value 1
+Set parameter Threads to value 1
+Set parameter Threads to value 1
+Set parameter Threads to value 1
+Set parameter Threads to value 1
+Set parameter Threads to value 1
+Set parameter Threads to value 1
+Set parameter Threads to value 1
+Set parameter Threads to value 1
+Set parameter Threads to value 1
+Set parameter Threads to value 1
+Set parameter Threads to value 1
+Set parameter Threads to value 1
+Set parameter Threads to value 1
+Set parameter Threads to value 1
+Set parameter Threads to value 1
+Set parameter Threads to value 1
+Set parameter Threads to value 1
+Set parameter Threads to value 1
+Set parameter Threads to value 1
+Set parameter Threads to value 1
+Set parameter Threads to value 1
+Set parameter Threads to value 1
+Set parameter Threads to value 1
+Set parameter Threads to value 1
+Set parameter Threads to value 1
+Set parameter Threads to value 1
+Set parameter Threads to value 1
+[RIMOZIONE] fold=1 mode=fine_fase@0.70 variant=normale C=31.62 lambda=3 degree=2 n_candidates=120 n_selected_fase=12 n_survivors=3 n_vivi_tot=3 tempo_fase=95.0s tempo_tot=95.1s
+Set parameter Threads to value 1
+Set parameter Threads to value 1
+joblib.externals.loky.process_executor._RemoteTraceback: 
+"""
+Traceback (most recent call last):
+  File "/home/oldani/tesi/venv/lib/python3.12/site-packages/joblib/externals/loky/process_executor.py", line 490, in _process_worker
+    r = call_item()
+        ^^^^^^^^^^^
+  File "/home/oldani/tesi/venv/lib/python3.12/site-packages/joblib/externals/loky/process_executor.py", line 291, in __call__
+    return self.fn(*self.args, **self.kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/oldani/tesi/venv/lib/python3.12/site-packages/joblib/parallel.py", line 607, in __call__
+    return [func(*args, **kwargs) for func, args, kwargs in self.items]
+            ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/oldani/tesi/51_solve_bug/24_rimozione_colonne/orange/../svm_rimozione_colonne.py", line 1318, in _tagged_single
+    return [(tag, fn(*args, **kwargs))]
+                  ^^^^^^^^^^^^^^^^^^^
+  File "/home/oldani/tesi/51_solve_bug/24_rimozione_colonne/orange/../svm_rimozione_colonne.py", line 676, in run_svm_selection_removal
+    warm_folds[fold_i].add_column(winning_name, new_column_scaled[train_idx])
+  File "/home/oldani/tesi/51_solve_bug/24_rimozione_colonne/orange/../svm_rimozione_colonne.py", line 290, in add_column
+    self.model.setObjective(
+  File "/home/oldani/tesi/51_solve_bug/_fix/sitecustomize.py", line 33, in _set_objective
+    return _orig_set(self, expr, sense)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "src/gurobipy/_model.pyx", line 1811, in gurobipy._model.Model.setObjective
+gurobipy._exception.GurobiError: Variable not in model
+"""
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/oldani/tesi/51_solve_bug/24_rimozione_colonne/orange/../svm_rimozione_colonne.py", line 1625, in <module>
+    main()
+  File "/home/oldani/tesi/51_solve_bug/24_rimozione_colonne/orange/../svm_rimozione_colonne.py", line 1555, in main
+    run_outer_fold_removal(
+  File "/home/oldani/tesi/51_solve_bug/24_rimozione_colonne/orange/../svm_rimozione_colonne.py", line 1402, in run_outer_fold_removal
+    buckets = run_mixed_parallel_checkpointed(n_jobs, tagged_calls, checkpoint)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/oldani/tesi/51_solve_bug/24_rimozione_colonne/orange/../svm_rimozione_colonne.py", line 1337, in run_mixed_parallel_checkpointed
+    for tag_row_list in Parallel(n_jobs=n_jobs, verbose=10, return_as="generator_unordered")(tagged_delayed_calls):
+  File "/home/oldani/tesi/venv/lib/python3.12/site-packages/joblib/parallel.py", line 1682, in _get_outputs
+    yield from self._retrieve()
+  File "/home/oldani/tesi/venv/lib/python3.12/site-packages/joblib/parallel.py", line 1784, in _retrieve
+    self._raise_error_fast()
+  File "/home/oldani/tesi/venv/lib/python3.12/site-packages/joblib/parallel.py", line 1859, in _raise_error_fast
+    error_job.get_result(self.timeout)
+  File "/home/oldani/tesi/venv/lib/python3.12/site-packages/joblib/parallel.py", line 758, in get_result
+    return self._return_or_raise()
+           ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/oldani/tesi/venv/lib/python3.12/site-packages/joblib/parallel.py", line 773, in _return_or_raise
+    raise self._result
+gurobipy._exception.GurobiError: Variable not in model
+FINITO

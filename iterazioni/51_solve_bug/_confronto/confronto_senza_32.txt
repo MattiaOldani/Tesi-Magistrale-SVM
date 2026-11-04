@@ -1,0 +1,48 @@
+iterazione                                    n    media  mediana  meglio  peggio  max|d|  tempo x
+01_confronto_SVM_SVC_iniziale                 0                                                  1.00
+02_confronto_SVM_K_SVC                        0                                                  1.00
+03_confronto_SVM_regole_SVC                   0                                                  1.00
+04_confronto_SVM_motore_SVC                   0                                                  2.02
+06_stima_del_C                             1040  +0.0000  +0.0000       0       0   0.000     1.71
+07_stima_del_lambda                         832  +0.0000  +0.0000       0       0   0.000     1.73
+08_nested                                   120  -0.0024  +0.0000      23      24   0.224     1.65
+09_meta_kernel                             4159  +0.0057  +0.0000     722     638   0.805     1.66
+10_meta_depth_breadth                      6738  -0.0090  +0.0000    1158    1607   0.819     1.46
+11_meta_kernel_scalato                     8175  +0.0053  +0.0000    1332    1327   0.805     1.26
+12_meta_kernel_ladder                      2617  +0.0004  +0.0000     240     424   0.546     1.15
+13_meta_kernel_exhaustive_search           2665  -0.0002  +0.0000      30      43   0.092     1.00
+14_scelta_motore_fit                       4065  -0.0001  +0.0000      46      64   0.092     1.00
+15_exhaustive_churn                        2906  -0.0000  +0.0000      52      79   0.134     1.73
+16_meta_beam                               2741  +0.0001  +0.0000     130     129   0.159     2.27
+17_meta_beam_dense                         3477  -0.0003  +0.0000     211     228   0.180     2.01
+18_confronto_filtro_beam_dense             3449  -0.0003  +0.0000     212     236   0.180     1.87
+19_beam_B2_aggressivo                      3110  -0.0003  +0.0000     117     142   0.167     1.24
+20_screening                               5517  -0.0005  +0.0000     561     660   0.180     1.67
+21_recupero_beam_Bmax                      5578  -0.0006  +0.0000     404     444   0.180     1.46
+22_screening_solitario                     4214  -0.0002  +0.0000     143     205   0.236     1.32
+23_PCA                                     5871  +0.0000  +0.0000     157     163   0.183     1.44
+24_rimozione_colonne                       2205  +0.0003  +0.0000      61      67   0.195     1.56
+25_criterio_stop                           5594  -0.0001  +0.0000     247     327   0.145     2.01
+26_baseline_kernel_fisso                  89062  +0.0007  +0.0000   15790   15790   0.940     1.28
+27_macchina1_screening_filtro              2463  -0.0017  +0.0000     101     198   0.134     1.53
+28_macchina2_pca                           4712  +0.0012  +0.0000     215     101   0.193     0.98
+29_macchina3_stopping                      2463  +0.0001  +0.0000     141     148   0.134     1.48
+30_macchina4_rimozione                     2131  -0.0001  +0.0000      35      53   0.134     1.53
+31_macchina5_beam                          2643  +0.0004  +0.0000     242     182   0.134     1.44
+33_macchina_perfetta                       2187  -0.0001  +0.0000      52      73   0.134     1.55
+35_sistemazione_tesi                      73298  -0.0005  +0.0000   13616   13810   0.901     1.69
+36_power_iteration                            0                                                  0.96
+37_kernel_variabile                          16  -0.0014  +0.0000       2       4   0.024     1.86
+38_block_power_iteration                     16  -0.0014  +0.0000       2       4   0.024     2.04
+39_BPI_multi_r                               16  -0.0014  +0.0000       2       4   0.024     2.41
+40_validazione_PI                         92057  +0.0005  +0.0000   17369   16107   1.173     1.80
+41_lanczos_krylov                            16  -0.0014  +0.0000       2       4   0.024     1.69
+42_patience_grado3                        98764  +0.0005  +0.0000   17468   16193   1.173     1.87
+43_lanczos_alte_feature                      18  -0.0072  +0.0000       2       7   0.054     1.09
+44_kernel_fisso_iniziale_finale           35177  -0.0029  +0.0000    6415    6978   0.705     1.23
+45_c_simmetrica_rifit                      2822  +0.0025  +0.0000     557     435   0.201     1.99
+46_pi_rifit_regola_simmetrica             37470  +0.0020  +0.0000    4450    3719   0.776     2.02
+47_confronto_kernel_trick                  2800  +0.0000  +0.0000       2       2   0.098     2.37
+48_profiling                                 60  +0.0003  +0.0000       8       6   0.098     2.22
+49_ottimizzazioni                            60  +0.0008  +0.0000       9       3   0.115     2.54
+50_tuning_gurobi                             60  +0.0001  +0.0000       9       4   0.115     1.17

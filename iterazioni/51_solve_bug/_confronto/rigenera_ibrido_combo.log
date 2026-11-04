@@ -1,0 +1,98 @@
+##### 45_c_simmetrica_rifit analisi_45.py churn
+[ibrido] file fusi 2, campi di tempo sostituiti 21634
+===== churn  (audit {'n_confronti': 130, 'max_abs_diff_mcc': 0.0, 'n_diff_oltre_1e-6': 0}, fit falliti 0)
+norm baseline        MCC 0.8281±0.0341 rec 0.848 prec 0.863 f1 0.854 | col 1185 gradoMax 10.0 [10, 10, 10, 10, 10] | t_sel_griglia 7951 t_fit 30.2 t_esec 7981 | C [0.1, 1, 10, 0.1, 31.62]
+norm migliorata_13C  MCC 0.8126±0.0348 rec 0.824 prec 0.859 f1 0.840 | col 133 gradoMax 8.6 [12, 8, 9, 6, 8] | t_sel_griglia 652 t_fit 3.2 t_esec 655 | C [0.316, 1.0, 31.623, 1.0, 31.623]
+norm migliorata_6C   MCC 0.8126±0.0348 rec 0.824 prec 0.859 f1 0.840 | col 133 gradoMax 8.6 [12, 8, 9, 6, 8] | t_sel_griglia 354 t_fit 3.2 t_esec 358 | C [0.316, 1.0, 31.623, 1.0, 31.623]
+   12 combinazioni (norm), MCC medio: [('s0.8 f0.1 p34', 0.845), ('s0.8 f0.1 p55', 0.841), ('s0.7 f0.1 p55', 0.826), ('s0.7 f0.1 p34', 0.819), ('s0.9 f0.1 p55', 0.816), ('s0.8 f0.2 p34', 0.813), ('s0.9 f0.1 p34', 0.812), ('s0.9 f0.2 p34', 0.812), ('s0.8 f0.2 p55', 0.807), ('s0.9 f0.2 p55', 0.805), ('s0.7 f0.2 p55', 0.764), ('s0.7 f0.2 p34', 0.763)]
+sbil baseline        MCC 0.8534±0.0271 rec 0.941 prec 0.819 f1 0.875 | col 1375 gradoMax 10.0 [10, 10, 10, 10, 10] | t_sel_griglia 3271 t_fit 38.9 t_esec 3310 | C [0.1, 0.316, 0.1, 0.1, 0.316]
+sbil migliorata_13C  MCC 0.8512±0.0143 rec 0.949 prec 0.808 f1 0.873 | col 239 gradoMax 9.6 [9, 8, 8, 11, 12] | t_sel_griglia 1035 t_fit 5.2 t_esec 1040 | C [0.316, 1.0, 1.0, 1.0, 0.1]
+sbil migliorata_6C   MCC 0.8512±0.0143 rec 0.949 prec 0.808 f1 0.873 | col 239 gradoMax 9.6 [9, 8, 8, 11, 12] | t_sel_griglia 664 t_fit 5.2 t_esec 669 | C [0.316, 1.0, 1.0, 1.0, 0.1]
+   12 combinazioni (sbil), MCC medio: [('s0.8 f0.2 p34', 0.851), ('s0.8 f0.2 p55', 0.851), ('s0.9 f0.2 p55', 0.847), ('s0.7 f0.1 p55', 0.847), ('s0.7 f0.1 p34', 0.847), ('s0.9 f0.1 p55', 0.842), ('s0.7 f0.2 p55', 0.842), ('s0.9 f0.2 p34', 0.835), ('s0.8 f0.1 p55', 0.829), ('s0.8 f0.1 p34', 0.826), ('s0.7 f0.2 p34', 0.823), ('s0.9 f0.1 p34', 0.821)]
+##### 45_c_simmetrica_rifit analisi_45.py orange
+[ibrido] file fusi 2, campi di tempo sostituiti 16524
+===== orange  (audit {'n_confronti': 130, 'max_abs_diff_mcc': 0.0, 'n_diff_oltre_1e-6': 0}, fit falliti 0)
+norm baseline        MCC 0.4404±0.0848 rec 0.457 prec 0.577 f1 0.508 | col 639 gradoMax 14.0 [13, 11, 18, 17, 11] | t_sel_griglia 7647 t_fit 17.5 t_esec 7664 | C [31.62, 1, 0.1, 0.1, 0.1]
+norm migliorata_13C  MCC 0.4782±0.0490 rec 0.375 prec 0.747 f1 0.498 | col 87 gradoMax 8.6 [10, 9, 8, 10, 6] | t_sel_griglia 538 t_fit 1.3 t_esec 540 | C [31.623, 3.162, 10.0, 1.0, 10.0]
+norm migliorata_6C   MCC 0.4782±0.0490 rec 0.375 prec 0.747 f1 0.498 | col 87 gradoMax 8.6 [10, 9, 8, 10, 6] | t_sel_griglia 269 t_fit 1.3 t_esec 271 | C [31.623, 3.162, 10.0, 1.0, 10.0]
+   12 combinazioni (norm), MCC medio: [('s0.9 f0.1 p34', 0.488), ('s0.8 f0.2 p55', 0.48), ('s0.7 f0.1 p34', 0.48), ('s0.7 f0.1 p55', 0.48), ('s0.8 f0.2 p34', 0.478), ('s0.8 f0.1 p55', 0.475), ('s0.9 f0.2 p34', 0.472), ('s0.9 f0.2 p55', 0.472), ('s0.8 f0.1 p34', 0.471), ('s0.9 f0.1 p55', 0.469), ('s0.7 f0.2 p34', 0.467), ('s0.7 f0.2 p55', 0.466)]
+sbil baseline        MCC 0.4200±0.0231 rec 0.640 prec 0.425 f1 0.510 | col 262 gradoMax 11.2 [10, 9, 10, 18, 9] | t_sel_griglia 2728 t_fit 3.9 t_esec 2732 | C [0.316, 10, 1, 0.1, 0.1]
+sbil migliorata_13C  MCC 0.5126±0.0332 rec 0.648 prec 0.539 f1 0.586 | col 110 gradoMax 9.0 [6, 5, 5, 7, 22] | t_sel_griglia 395 t_fit 1.3 t_esec 396 | C [10.0, 0.001, 0.001, 0.003, 0.003]
+sbil migliorata_6C   MCC 0.4730±0.0364 rec 0.677 prec 0.469 f1 0.554 | col 43 gradoMax 5.2 [6, 6, 5, 6, 3] | t_sel_griglia 139 t_fit 0.8 t_esec 140 | C [10.0, 10.0, 3.162, 1.0, 3.162]
+   12 combinazioni (sbil), MCC medio: [('s0.9 f0.2 p34', 0.525), ('s0.9 f0.2 p55', 0.519), ('s0.7 f0.2 p34', 0.517), ('s0.7 f0.2 p55', 0.517), ('s0.8 f0.2 p34', 0.513), ('s0.8 f0.2 p55', 0.513), ('s0.7 f0.1 p55', 0.512), ('s0.7 f0.1 p34', 0.508), ('s0.8 f0.1 p34', 0.498), ('s0.9 f0.1 p55', 0.492), ('s0.8 f0.1 p55', 0.483), ('s0.9 f0.1 p34', 0.472)]
+##### 45_c_simmetrica_rifit plot_45_capitolo5.py /home/mattia/magistrale/Tesi-Magistrale/img
+[ibrido] file fusi 14, campi di tempo sostituiti 60893
+scritto /home/mattia/magistrale/Tesi-Magistrale/img/05_screening_dmcc.svg
+scritto /home/mattia/magistrale/Tesi-Magistrale/img/05_screening_accel.svg
+scritto /home/mattia/magistrale/Tesi-Magistrale/img/05_filtro_dmcc.svg
+scritto /home/mattia/magistrale/Tesi-Magistrale/img/05_filtro_accel.svg
+scritto /home/mattia/magistrale/Tesi-Magistrale/img/05_stop_patience_dmcc.svg
+scritto /home/mattia/magistrale/Tesi-Magistrale/img/05_stop_patience_accel.svg
+scritto /home/mattia/magistrale/Tesi-Magistrale/img/05_stop_traiettoria_churn.svg
+scritto /home/mattia/magistrale/Tesi-Magistrale/img/05_stop_traiettoria_orange.svg
+scritto /home/mattia/magistrale/Tesi-Magistrale/img/05_baseline_fasi_tempo_churn.svg
+scritto /home/mattia/magistrale/Tesi-Magistrale/img/05_baseline_fasi_candidati_churn.svg
+scritto /home/mattia/magistrale/Tesi-Magistrale/img/05_baseline_fasi_tempo_orange.svg
+scritto /home/mattia/magistrale/Tesi-Magistrale/img/05_baseline_fasi_candidati_orange.svg
+scritto /home/mattia/magistrale/Tesi-Magistrale/img/05_baseline_C_churn_normale.svg
+scritto /home/mattia/magistrale/Tesi-Magistrale/img/05_baseline_C_churn_sbilanciata.svg
+scritto /home/mattia/magistrale/Tesi-Magistrale/img/05_baseline_C_orange_normale.svg
+scritto /home/mattia/magistrale/Tesi-Magistrale/img/05_baseline_C_orange_sbilanciata.svg
+scritto /home/mattia/magistrale/Tesi-Magistrale/img/05_confronto_C_churn_normale.svg
+scritto /home/mattia/magistrale/Tesi-Magistrale/img/05_confronto_C_churn_sbilanciata.svg
+scritto /home/mattia/magistrale/Tesi-Magistrale/img/05_confronto_C_orange_normale.svg
+scritto /home/mattia/magistrale/Tesi-Magistrale/img/05_confronto_C_orange_sbilanciata.svg
+scritto /home/mattia/magistrale/Tesi-Magistrale/img/05_confronto_churn_normale.svg
+scritto /home/mattia/magistrale/Tesi-Magistrale/img/05_confronto_churn_sbilanciata.svg
+scritto /home/mattia/magistrale/Tesi-Magistrale/img/05_confronto_orange_normale.svg
+scritto /home/mattia/magistrale/Tesi-Magistrale/img/05_confronto_orange_sbilanciata.svg
+scritto /home/mattia/magistrale/Tesi-Magistrale/img/05_colonne_grado_churn_normale.svg
+scritto /home/mattia/magistrale/Tesi-Magistrale/img/05_colonne_grado_churn_sbilanciata.svg
+scritto /home/mattia/magistrale/Tesi-Magistrale/img/05_colonne_grado_orange_normale.svg
+scritto /home/mattia/magistrale/Tesi-Magistrale/img/05_colonne_grado_orange_sbilanciata.svg
+scritto /home/mattia/magistrale/Tesi-Magistrale/img/05_grado_max_churn.svg
+scritto /home/mattia/magistrale/Tesi-Magistrale/img/05_grado_max_orange.svg
+##### 46_pi_rifit_regola_simmetrica analisi_46_variabile.py
+[ibrido] file fusi 8, campi di tempo sostituiti 10421
+
+##### churn  audit {'n_confronti': 10, 'max_abs_diff_mcc': 0.0, 'n_diff_oltre_1e-6': 0}  fit falliti 0
+norma baseline        MCC 0.8281±0.0341 n=5 | col 1185 gmax 10.0 | t_sel_griglia 7951 t_fit 30.2 t_esec 7981 | C [0.1, 1, 10, 0.1, 31.62]
+norma migliorata_13C  MCC 0.8126±0.0348 n=5 | col 133 gmax 8.6 | t_sel_griglia 652 t_fit 3.2 t_esec 655 | C [0.316, 1.0, 31.623, 1.0, 31.623]
+norma migliorata_6C   MCC 0.8126±0.0348 n=5 | col 133 gmax 8.6 | t_sel_griglia 354 t_fit 3.2 t_esec 358 | C [0.316, 1.0, 31.623, 1.0, 31.623]
+norma PI_13C          MCC 0.8436±0.0220 n=5 | col 151 gmax 10.6 | t_sel_griglia 14615 t_fit 1.5 t_esec 14617 | C [31.623, 1.0, 1000.0, 31.623, 316.228]
+norma PI_6C           MCC 0.8352±0.0290 n=5 | col 329 gmax 52.2 | t_sel_griglia 5683 t_fit 4.1 t_esec 5687 | C [31.623, 1.0, 3.162, 31.623, 3.162]
+      PI: C timeout per cella [5, 7, 7, 8, 7] usabili [8, 7, 6, 6, 4] fallback [False, False, False, False, False] | vinc PI/baseline [3, 2, 0] PI/migliorata [5, 0, 0]
+sbila baseline        MCC 0.8534±0.0271 n=5 | col 1375 gmax 10.0 | t_sel_griglia 3271 t_fit 38.9 t_esec 3310 | C [0.1, 0.316, 0.1, 0.1, 0.316]
+sbila migliorata_13C  MCC 0.8512±0.0143 n=5 | col 239 gmax 9.6 | t_sel_griglia 1035 t_fit 5.2 t_esec 1040 | C [0.316, 1.0, 1.0, 1.0, 0.1]
+sbila migliorata_6C   MCC 0.8512±0.0143 n=5 | col 239 gmax 9.6 | t_sel_griglia 664 t_fit 5.2 t_esec 669 | C [0.316, 1.0, 1.0, 1.0, 0.1]
+sbila PI_13C          MCC 0.8329±0.0510 n=5 | col 285 gmax 22.2 | t_sel_griglia 15665 t_fit 1.8 t_esec 15666 | C [3.162, 10.0, 1.0, 316.228, 31.623]
+sbila PI_6C           MCC 0.8259±0.0653 n=5 | col 281 gmax 22.4 | t_sel_griglia 6740 t_fit 1.9 t_esec 6742 | C [3.162, 10.0, 1.0, 31.623, 31.623]
+      PI: C timeout per cella [8, 8, 7, 6, 7] usabili [4, 6, 7, 4, 4] fallback [False, False, False, False, False] | vinc PI/baseline [1, 3, 1] PI/migliorata [3, 2, 0]
+
+##### orange  audit {'n_confronti': 10, 'max_abs_diff_mcc': 0.0, 'n_diff_oltre_1e-6': 0}  fit falliti 0
+norma baseline        MCC 0.4404±0.0848 n=5 | col 639 gmax 14.0 | t_sel_griglia 7647 t_fit 17.5 t_esec 7664 | C [31.62, 1, 0.1, 0.1, 0.1]
+norma migliorata_13C  MCC 0.4782±0.0490 n=5 | col 87 gmax 8.6 | t_sel_griglia 538 t_fit 1.3 t_esec 540 | C [31.623, 3.162, 10.0, 1.0, 10.0]
+norma migliorata_6C   MCC 0.4782±0.0490 n=5 | col 87 gmax 8.6 | t_sel_griglia 269 t_fit 1.3 t_esec 271 | C [31.623, 3.162, 10.0, 1.0, 10.0]
+norma PI_13C          MCC 0.4238±0.0626 n=5 | col 161 gmax 10.2 | t_sel_griglia 10232 t_fit 2.1 t_esec 10234 | C [10.0, 10.0, 10.0, 0.316, 31.623]
+norma PI_6C           MCC 0.4238±0.0626 n=5 | col 161 gmax 10.2 | t_sel_griglia 1850 t_fit 2.1 t_esec 1852 | C [10.0, 10.0, 10.0, 0.316, 31.623]
+      PI: C timeout per cella [4, 1, 4, 4, 1] usabili [10, 11, 8, 9, 12] fallback [False, False, False, False, False] | vinc PI/baseline [3, 2, 0] PI/migliorata [0, 5, 0]
+sbila baseline        MCC 0.4200±0.0231 n=5 | col 262 gmax 11.2 | t_sel_griglia 2728 t_fit 3.9 t_esec 2732 | C [0.316, 10, 1, 0.1, 0.1]
+sbila migliorata_13C  MCC 0.5126±0.0332 n=5 | col 110 gmax 9.0 | t_sel_griglia 395 t_fit 1.3 t_esec 396 | C [10.0, 0.001, 0.001, 0.003, 0.003]
+sbila migliorata_6C   MCC 0.4730±0.0364 n=5 | col 43 gmax 5.2 | t_sel_griglia 139 t_fit 0.8 t_esec 140 | C [10.0, 10.0, 3.162, 1.0, 3.162]
+sbila PI_13C          MCC 0.5013±0.0187 n=5 | col 297 gmax 12.6 | t_sel_griglia 3790 t_fit 1.9 t_esec 3792 | C [0.003, 0.032, 0.003, 0.003, 0.003]
+sbila PI_6C           MCC 0.4369±0.0451 n=5 | col 126 gmax 8.4 | t_sel_griglia 953 t_fit 1.8 t_esec 955 | C [10.0, 3.162, 0.316, 0.1, 0.316]
+      PI: C timeout per cella [1, 1, 0, 0, 0] usabili [13, 11, 10, 13, 13] fallback [False, False, False, False, False] | vinc PI/baseline [5, 0, 0] PI/migliorata [2, 3, 0]
+##### 46_pi_rifit_regola_simmetrica plot_46_variabile.py /home/mattia/magistrale/Tesi-Magistrale/img
+[ibrido] file fusi 10, campi di tempo sostituiti 45814
+scritto /home/mattia/magistrale/Tesi-Magistrale/img/06_var_confronto_churn_normale.svg
+scritto /home/mattia/magistrale/Tesi-Magistrale/img/06_var_confronto_churn_sbilanciata.svg
+scritto /home/mattia/magistrale/Tesi-Magistrale/img/06_var_confronto_orange_normale.svg
+scritto /home/mattia/magistrale/Tesi-Magistrale/img/06_var_confronto_orange_sbilanciata.svg
+scritto /home/mattia/magistrale/Tesi-Magistrale/img/06_var_colonne_grado_churn_normale.svg
+scritto /home/mattia/magistrale/Tesi-Magistrale/img/06_var_colonne_grado_churn_sbilanciata.svg
+scritto /home/mattia/magistrale/Tesi-Magistrale/img/06_var_colonne_grado_orange_normale.svg
+scritto /home/mattia/magistrale/Tesi-Magistrale/img/06_var_colonne_grado_orange_sbilanciata.svg
+scritto /home/mattia/magistrale/Tesi-Magistrale/img/06_var_confronto_C_churn_normale.svg
+scritto /home/mattia/magistrale/Tesi-Magistrale/img/06_var_confronto_C_churn_sbilanciata.svg
+scritto /home/mattia/magistrale/Tesi-Magistrale/img/06_var_confronto_C_orange_normale.svg
+scritto /home/mattia/magistrale/Tesi-Magistrale/img/06_var_confronto_C_orange_sbilanciata.svg

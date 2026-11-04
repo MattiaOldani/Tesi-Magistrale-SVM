@@ -1,0 +1,167 @@
+[2026-10-27 11:24:01] INIZIO | 1 RUN 15_exhaustive_churn execute.sh 
+[2026-10-27 21:46:47] coda 2 riavviata con coda_2.txt nuova (D indipendente spostata in coda_3); 15 prosegue come processo orfano
+[2026-10-27 21:46:47] INIZIO | 1 WAIT ! pgrep -f "svm_meta_exhaustive[.]py churn"
+[2026-10-28 11:32:11] OK | 1 WAIT ! pgrep -f "svm_meta_exhaustive[.]py churn"
+[2026-10-28 11:32:11] INIZIO | 2 CP 15_exhaustive_churn/churn/exhaustive_churn.json 15_exhaustive_churn/churn/final_churn_motore_migliore.json 
+[2026-10-28 11:32:12] OK | 2 CP 15_exhaustive_churn/churn/exhaustive_churn.json 15_exhaustive_churn/churn/final_churn_motore_migliore.json 
+[2026-10-28 11:32:12] INIZIO | 3 RUN 13_meta_kernel_exhaustive_search execute.sh 
+[2026-10-28 23:54:33] OK | 3 RUN 13_meta_kernel_exhaustive_search execute.sh 
+[2026-10-28 23:54:33] INIZIO | 4 PY 13_meta_kernel_exhaustive_search/orange ../finalize_and_merge.py orange
+[2026-10-28 23:54:39] OK | 4 PY 13_meta_kernel_exhaustive_search/orange ../finalize_and_merge.py orange
+[2026-10-28 23:54:39] INIZIO | 5 CP 13_meta_kernel_exhaustive_search/orange/exhaustive_orange.json 14_scelta_motore_fit/orange/exhaustive_orange.json 
+[2026-10-28 23:54:39] OK | 5 CP 13_meta_kernel_exhaustive_search/orange/exhaustive_orange.json 14_scelta_motore_fit/orange/exhaustive_orange.json 
+[2026-10-28 23:54:39] INIZIO | 6 CP 13_meta_kernel_exhaustive_search/orange/final_orange.json 14_scelta_motore_fit/orange/final_orange.json 
+[2026-10-28 23:54:39] OK | 6 CP 13_meta_kernel_exhaustive_search/orange/final_orange.json 14_scelta_motore_fit/orange/final_orange.json 
+[2026-10-28 23:54:39] INIZIO | 7 CP 13_meta_kernel_exhaustive_search/orange/svc_poly_scan_orange.json 14_scelta_motore_fit/orange/svc_poly_scan_orange.json 
+[2026-10-28 23:54:39] OK | 7 CP 13_meta_kernel_exhaustive_search/orange/svc_poly_scan_orange.json 14_scelta_motore_fit/orange/svc_poly_scan_orange.json 
+[2026-10-28 23:54:39] INIZIO | 8 PY 14_scelta_motore_fit/orange ../redo_final_fit.py 
+[2026-10-29 00:00:18] ERRORE rc=99 | 8 PY 14_scelta_motore_fit/orange ../redo_final_fit.py 
+[2026-10-29 00:00:18] INIZIO | 9 RUN 14_scelta_motore_fit execute.sh 
+[2026-10-29 00:05:07] OK | 9 RUN 14_scelta_motore_fit execute.sh 
+[2026-10-29 00:05:07] INIZIO | 10 CP 14_scelta_motore_fit/orange/final_orange_motore_migliore.json 15_exhaustive_churn/final_orange_motore_migliore.json 
+[2026-10-29 00:05:07] OK | 10 CP 14_scelta_motore_fit/orange/final_orange_motore_migliore.json 15_exhaustive_churn/final_orange_motore_migliore.json 
+[2026-10-29 00:05:07] INIZIO | 11 CP 15_exhaustive_churn/churn/final_churn_motore_migliore.json 16_meta_beam/churn/final_churn_motore_migliore.json 
+[2026-10-29 00:05:07] OK | 11 CP 15_exhaustive_churn/churn/final_churn_motore_migliore.json 16_meta_beam/churn/final_churn_motore_migliore.json 
+[2026-10-29 00:05:07] INIZIO | 12 CP 14_scelta_motore_fit/orange/final_orange_motore_migliore.json 16_meta_beam/orange/final_orange_motore_migliore.json 
+[2026-10-29 00:05:07] OK | 12 CP 14_scelta_motore_fit/orange/final_orange_motore_migliore.json 16_meta_beam/orange/final_orange_motore_migliore.json 
+[2026-10-29 00:05:07] INIZIO | 13 CP 15_exhaustive_churn/churn/final_churn_motore_migliore.json 17_meta_beam_dense/churn/final_churn_motore_migliore.json 
+[2026-10-29 00:05:07] OK | 13 CP 15_exhaustive_churn/churn/final_churn_motore_migliore.json 17_meta_beam_dense/churn/final_churn_motore_migliore.json 
+[2026-10-29 00:05:07] INIZIO | 14 CP 14_scelta_motore_fit/orange/final_orange_motore_migliore.json 17_meta_beam_dense/orange/final_orange_motore_migliore.json 
+[2026-10-29 00:05:07] OK | 14 CP 14_scelta_motore_fit/orange/final_orange_motore_migliore.json 17_meta_beam_dense/orange/final_orange_motore_migliore.json 
+[2026-10-29 00:05:07] INIZIO | 15 CP 15_exhaustive_churn/churn/final_churn_motore_migliore.json 18_confronto_filtro_beam_dense/churn/final_churn_motore_migliore.json 
+[2026-10-29 00:05:07] OK | 15 CP 15_exhaustive_churn/churn/final_churn_motore_migliore.json 18_confronto_filtro_beam_dense/churn/final_churn_motore_migliore.json 
+[2026-10-29 00:05:07] INIZIO | 16 CP 14_scelta_motore_fit/orange/final_orange_motore_migliore.json 18_confronto_filtro_beam_dense/orange/final_orange_motore_migliore.json 
+[2026-10-29 00:05:07] OK | 16 CP 14_scelta_motore_fit/orange/final_orange_motore_migliore.json 18_confronto_filtro_beam_dense/orange/final_orange_motore_migliore.json 
+[2026-10-29 00:05:07] INIZIO | 17 CP 15_exhaustive_churn/churn/final_churn_motore_migliore.json 19_beam_B2_aggressivo/churn/final_churn_motore_migliore.json 
+[2026-10-29 00:05:07] OK | 17 CP 15_exhaustive_churn/churn/final_churn_motore_migliore.json 19_beam_B2_aggressivo/churn/final_churn_motore_migliore.json 
+[2026-10-29 00:05:07] INIZIO | 18 CP 14_scelta_motore_fit/orange/final_orange_motore_migliore.json 19_beam_B2_aggressivo/orange/final_orange_motore_migliore.json 
+[2026-10-29 00:05:07] OK | 18 CP 14_scelta_motore_fit/orange/final_orange_motore_migliore.json 19_beam_B2_aggressivo/orange/final_orange_motore_migliore.json 
+[2026-10-29 00:05:07] INIZIO | 19 CP 15_exhaustive_churn/churn/final_churn_motore_migliore.json 20_screening/churn/final_churn_motore_migliore.json 
+[2026-10-29 00:05:07] OK | 19 CP 15_exhaustive_churn/churn/final_churn_motore_migliore.json 20_screening/churn/final_churn_motore_migliore.json 
+[2026-10-29 00:05:07] INIZIO | 20 CP 14_scelta_motore_fit/orange/final_orange_motore_migliore.json 20_screening/orange/final_orange_motore_migliore.json 
+[2026-10-29 00:05:07] OK | 20 CP 14_scelta_motore_fit/orange/final_orange_motore_migliore.json 20_screening/orange/final_orange_motore_migliore.json 
+[2026-10-29 00:05:07] INIZIO | 21 CP 15_exhaustive_churn/churn/final_churn_motore_migliore.json 21_recupero_beam_Bmax/churn/final_churn_motore_migliore.json 
+[2026-10-29 00:05:08] OK | 21 CP 15_exhaustive_churn/churn/final_churn_motore_migliore.json 21_recupero_beam_Bmax/churn/final_churn_motore_migliore.json 
+[2026-10-29 00:05:08] INIZIO | 22 CP 14_scelta_motore_fit/orange/final_orange_motore_migliore.json 21_recupero_beam_Bmax/orange/final_orange_motore_migliore.json 
+[2026-10-29 00:05:08] OK | 22 CP 14_scelta_motore_fit/orange/final_orange_motore_migliore.json 21_recupero_beam_Bmax/orange/final_orange_motore_migliore.json 
+[2026-10-29 00:05:08] INIZIO | 23 CP 15_exhaustive_churn/churn/final_churn_motore_migliore.json 22_screening_solitario/churn/final_churn_motore_migliore.json 
+[2026-10-29 00:05:08] OK | 23 CP 15_exhaustive_churn/churn/final_churn_motore_migliore.json 22_screening_solitario/churn/final_churn_motore_migliore.json 
+[2026-10-29 00:05:08] INIZIO | 24 CP 14_scelta_motore_fit/orange/final_orange_motore_migliore.json 22_screening_solitario/orange/final_orange_motore_migliore.json 
+[2026-10-29 00:05:08] OK | 24 CP 14_scelta_motore_fit/orange/final_orange_motore_migliore.json 22_screening_solitario/orange/final_orange_motore_migliore.json 
+[2026-10-29 00:05:08] INIZIO | 25 CP 15_exhaustive_churn/churn/final_churn_motore_migliore.json 23_PCA/churn/final_churn_motore_migliore.json 
+[2026-10-29 00:05:08] OK | 25 CP 15_exhaustive_churn/churn/final_churn_motore_migliore.json 23_PCA/churn/final_churn_motore_migliore.json 
+[2026-10-29 00:05:08] INIZIO | 26 CP 14_scelta_motore_fit/orange/final_orange_motore_migliore.json 23_PCA/orange/final_orange_motore_migliore.json 
+[2026-10-29 00:05:08] OK | 26 CP 14_scelta_motore_fit/orange/final_orange_motore_migliore.json 23_PCA/orange/final_orange_motore_migliore.json 
+[2026-10-29 00:05:08] INIZIO | 27 CP 15_exhaustive_churn/churn/final_churn_motore_migliore.json 24_rimozione_colonne/churn/final_churn_motore_migliore.json 
+[2026-10-29 00:05:08] OK | 27 CP 15_exhaustive_churn/churn/final_churn_motore_migliore.json 24_rimozione_colonne/churn/final_churn_motore_migliore.json 
+[2026-10-29 00:05:08] INIZIO | 28 CP 14_scelta_motore_fit/orange/final_orange_motore_migliore.json 24_rimozione_colonne/orange/final_orange_motore_migliore.json 
+[2026-10-29 00:05:08] OK | 28 CP 14_scelta_motore_fit/orange/final_orange_motore_migliore.json 24_rimozione_colonne/orange/final_orange_motore_migliore.json 
+[2026-10-29 00:05:08] INIZIO | 29 CP 15_exhaustive_churn/churn/final_churn_motore_migliore.json 25_criterio_stop/churn/final_churn_motore_migliore.json 
+[2026-10-29 00:05:08] OK | 29 CP 15_exhaustive_churn/churn/final_churn_motore_migliore.json 25_criterio_stop/churn/final_churn_motore_migliore.json 
+[2026-10-29 00:05:08] INIZIO | 30 CP 14_scelta_motore_fit/orange/final_orange_motore_migliore.json 25_criterio_stop/orange/final_orange_motore_migliore.json 
+[2026-10-29 00:05:08] OK | 30 CP 14_scelta_motore_fit/orange/final_orange_motore_migliore.json 25_criterio_stop/orange/final_orange_motore_migliore.json 
+[2026-10-29 00:05:08] INIZIO | 31 CP 15_exhaustive_churn/churn/final_churn_motore_migliore.json 27_macchina1_screening_filtro/churn/final_churn_motore_migliore.json 
+[2026-10-29 00:05:08] OK | 31 CP 15_exhaustive_churn/churn/final_churn_motore_migliore.json 27_macchina1_screening_filtro/churn/final_churn_motore_migliore.json 
+[2026-10-29 00:05:08] INIZIO | 32 CP 14_scelta_motore_fit/orange/final_orange_motore_migliore.json 27_macchina1_screening_filtro/orange/final_orange_motore_migliore.json 
+[2026-10-29 00:05:08] OK | 32 CP 14_scelta_motore_fit/orange/final_orange_motore_migliore.json 27_macchina1_screening_filtro/orange/final_orange_motore_migliore.json 
+[2026-10-29 00:05:08] INIZIO | 33 CP 15_exhaustive_churn/churn/final_churn_motore_migliore.json 28_macchina2_pca/churn/final_churn_motore_migliore.json 
+[2026-10-29 00:05:08] OK | 33 CP 15_exhaustive_churn/churn/final_churn_motore_migliore.json 28_macchina2_pca/churn/final_churn_motore_migliore.json 
+[2026-10-29 00:05:08] INIZIO | 34 CP 14_scelta_motore_fit/orange/final_orange_motore_migliore.json 28_macchina2_pca/orange/final_orange_motore_migliore.json 
+[2026-10-29 00:05:08] OK | 34 CP 14_scelta_motore_fit/orange/final_orange_motore_migliore.json 28_macchina2_pca/orange/final_orange_motore_migliore.json 
+[2026-10-29 00:05:08] INIZIO | 35 CP 15_exhaustive_churn/churn/final_churn_motore_migliore.json 29_macchina3_stopping/churn/final_churn_motore_migliore.json 
+[2026-10-29 00:05:08] OK | 35 CP 15_exhaustive_churn/churn/final_churn_motore_migliore.json 29_macchina3_stopping/churn/final_churn_motore_migliore.json 
+[2026-10-29 00:05:08] INIZIO | 36 CP 14_scelta_motore_fit/orange/final_orange_motore_migliore.json 29_macchina3_stopping/orange/final_orange_motore_migliore.json 
+[2026-10-29 00:05:08] OK | 36 CP 14_scelta_motore_fit/orange/final_orange_motore_migliore.json 29_macchina3_stopping/orange/final_orange_motore_migliore.json 
+[2026-10-29 00:05:08] INIZIO | 37 CP 15_exhaustive_churn/churn/final_churn_motore_migliore.json 30_macchina4_rimozione/churn/final_churn_motore_migliore.json 
+[2026-10-29 00:05:08] OK | 37 CP 15_exhaustive_churn/churn/final_churn_motore_migliore.json 30_macchina4_rimozione/churn/final_churn_motore_migliore.json 
+[2026-10-29 00:05:08] INIZIO | 38 CP 14_scelta_motore_fit/orange/final_orange_motore_migliore.json 30_macchina4_rimozione/orange/final_orange_motore_migliore.json 
+[2026-10-29 00:05:08] OK | 38 CP 14_scelta_motore_fit/orange/final_orange_motore_migliore.json 30_macchina4_rimozione/orange/final_orange_motore_migliore.json 
+[2026-10-29 00:05:08] INIZIO | 39 CP 15_exhaustive_churn/churn/final_churn_motore_migliore.json 31_macchina5_beam/churn/final_churn_motore_migliore.json 
+[2026-10-29 00:05:08] OK | 39 CP 15_exhaustive_churn/churn/final_churn_motore_migliore.json 31_macchina5_beam/churn/final_churn_motore_migliore.json 
+[2026-10-29 00:05:08] INIZIO | 40 CP 14_scelta_motore_fit/orange/final_orange_motore_migliore.json 31_macchina5_beam/orange/final_orange_motore_migliore.json 
+[2026-10-29 00:05:08] OK | 40 CP 14_scelta_motore_fit/orange/final_orange_motore_migliore.json 31_macchina5_beam/orange/final_orange_motore_migliore.json 
+[2026-10-29 00:05:08] INIZIO | 41 CP 15_exhaustive_churn/churn/final_churn_motore_migliore.json 32_agglomeration/churn/final_churn_motore_migliore.json 
+[2026-10-29 00:05:08] OK | 41 CP 15_exhaustive_churn/churn/final_churn_motore_migliore.json 32_agglomeration/churn/final_churn_motore_migliore.json 
+[2026-10-29 00:05:08] INIZIO | 42 CP 14_scelta_motore_fit/orange/final_orange_motore_migliore.json 32_agglomeration/orange/final_orange_motore_migliore.json 
+[2026-10-29 00:05:09] OK | 42 CP 14_scelta_motore_fit/orange/final_orange_motore_migliore.json 32_agglomeration/orange/final_orange_motore_migliore.json 
+[2026-10-29 00:05:09] INIZIO | 43 CP 15_exhaustive_churn/churn/final_churn_motore_migliore.json 33_macchina_perfetta/churn/final_churn_motore_migliore.json 
+[2026-10-29 00:05:09] OK | 43 CP 15_exhaustive_churn/churn/final_churn_motore_migliore.json 33_macchina_perfetta/churn/final_churn_motore_migliore.json 
+[2026-10-29 00:05:09] INIZIO | 44 CP 14_scelta_motore_fit/orange/final_orange_motore_migliore.json 33_macchina_perfetta/orange/final_orange_motore_migliore.json 
+[2026-10-29 00:05:09] OK | 44 CP 14_scelta_motore_fit/orange/final_orange_motore_migliore.json 33_macchina_perfetta/orange/final_orange_motore_migliore.json 
+[2026-10-29 00:05:09] INIZIO | 45 CP 15_exhaustive_churn/churn/final_churn_motore_migliore.json 40_validazione_PI/kernel_variabile/churn/final_churn_motore_migliore.json 
+[2026-10-29 00:05:09] OK | 45 CP 15_exhaustive_churn/churn/final_churn_motore_migliore.json 40_validazione_PI/kernel_variabile/churn/final_churn_motore_migliore.json 
+[2026-10-29 00:05:09] INIZIO | 46 CP 14_scelta_motore_fit/orange/final_orange_motore_migliore.json 40_validazione_PI/kernel_variabile/orange/final_orange_motore_migliore.json 
+[2026-10-29 00:05:09] OK | 46 CP 14_scelta_motore_fit/orange/final_orange_motore_migliore.json 40_validazione_PI/kernel_variabile/orange/final_orange_motore_migliore.json 
+[2026-10-29 00:05:09] INIZIO | 47 RUN 16_meta_beam execute.sh 
+[2026-10-29 00:48:36] OK | 47 RUN 16_meta_beam execute.sh 
+[2026-10-29 00:48:36] INIZIO | 48 CP 16_meta_beam/orange/meta_beam_orange.json 17_meta_beam_dense/orange/meta_beam_orange_reuse_16.json 
+[2026-10-29 00:48:36] OK | 48 CP 16_meta_beam/orange/meta_beam_orange.json 17_meta_beam_dense/orange/meta_beam_orange_reuse_16.json 
+[2026-10-29 00:48:36] INIZIO | 49 RUN 17_meta_beam_dense execute.sh 
+[2026-10-29 02:41:15] OK | 49 RUN 17_meta_beam_dense execute.sh 
+[2026-10-29 02:41:15] INIZIO | 50 CP 17_meta_beam_dense/churn/meta_beam_dense_churn.json 18_confronto_filtro_beam_dense/churn/meta_beam_dense_churn.json 
+[2026-10-29 02:41:15] OK | 50 CP 17_meta_beam_dense/churn/meta_beam_dense_churn.json 18_confronto_filtro_beam_dense/churn/meta_beam_dense_churn.json 
+[2026-10-29 02:41:15] INIZIO | 51 CP 17_meta_beam_dense/churn/meta_beam_dense_churn.json 20_screening/churn/meta_beam_dense_churn.json 
+[2026-10-29 02:41:15] OK | 51 CP 17_meta_beam_dense/churn/meta_beam_dense_churn.json 20_screening/churn/meta_beam_dense_churn.json 
+[2026-10-29 02:41:15] INIZIO | 52 CP 17_meta_beam_dense/churn/meta_beam_dense_churn.json 21_recupero_beam_Bmax/churn/meta_beam_dense_churn_old17.json 
+[2026-10-29 02:41:16] OK | 52 CP 17_meta_beam_dense/churn/meta_beam_dense_churn.json 21_recupero_beam_Bmax/churn/meta_beam_dense_churn_old17.json 
+[2026-10-29 02:41:16] INIZIO | 53 CP 17_meta_beam_dense/orange/meta_beam_dense_orange.json 18_confronto_filtro_beam_dense/orange/meta_beam_dense_orange.json 
+[2026-10-29 02:41:16] OK | 53 CP 17_meta_beam_dense/orange/meta_beam_dense_orange.json 18_confronto_filtro_beam_dense/orange/meta_beam_dense_orange.json 
+[2026-10-29 02:41:16] INIZIO | 54 CP 17_meta_beam_dense/orange/meta_beam_dense_orange.json 20_screening/orange/meta_beam_dense_orange.json 
+[2026-10-29 02:41:16] OK | 54 CP 17_meta_beam_dense/orange/meta_beam_dense_orange.json 20_screening/orange/meta_beam_dense_orange.json 
+[2026-10-29 02:41:16] INIZIO | 55 CP 17_meta_beam_dense/orange/meta_beam_dense_orange.json 21_recupero_beam_Bmax/orange/meta_beam_dense_orange_old17.json 
+[2026-10-29 02:41:16] OK | 55 CP 17_meta_beam_dense/orange/meta_beam_dense_orange.json 21_recupero_beam_Bmax/orange/meta_beam_dense_orange_old17.json 
+[2026-10-29 02:41:16] INIZIO | 56 RUN 18_confronto_filtro_beam_dense execute.sh 
+[2026-10-29 04:55:57] OK | 56 RUN 18_confronto_filtro_beam_dense execute.sh 
+[2026-10-29 04:55:57] INIZIO | 57 CP 18_confronto_filtro_beam_dense/churn/filtro_peso_churn.json 20_screening/churn/filtro_peso_churn.json 
+[2026-10-29 04:55:57] OK | 57 CP 18_confronto_filtro_beam_dense/churn/filtro_peso_churn.json 20_screening/churn/filtro_peso_churn.json 
+[2026-10-29 04:55:57] INIZIO | 58 CP 18_confronto_filtro_beam_dense/orange/filtro_peso_orange.json 20_screening/orange/filtro_peso_orange.json 
+[2026-10-29 04:55:57] OK | 58 CP 18_confronto_filtro_beam_dense/orange/filtro_peso_orange.json 20_screening/orange/filtro_peso_orange.json 
+[2026-10-29 04:55:57] INIZIO | 59 RUN 19_beam_B2_aggressivo execute.sh 
+[2026-10-29 06:06:38] OK | 59 RUN 19_beam_B2_aggressivo execute.sh 
+[2026-10-29 06:06:38] INIZIO | 60 CP 19_beam_B2_aggressivo/churn/meta_beam_b2_churn.json 21_recupero_beam_Bmax/churn/meta_beam_b2_churn_old19.json 
+[2026-10-29 06:06:38] OK | 60 CP 19_beam_B2_aggressivo/churn/meta_beam_b2_churn.json 21_recupero_beam_Bmax/churn/meta_beam_b2_churn_old19.json 
+[2026-10-29 06:06:38] INIZIO | 61 CP 19_beam_B2_aggressivo/orange/meta_beam_b2_orange.json 21_recupero_beam_Bmax/orange/meta_beam_b2_orange_old19.json 
+[2026-10-29 06:06:39] OK | 61 CP 19_beam_B2_aggressivo/orange/meta_beam_b2_orange.json 21_recupero_beam_Bmax/orange/meta_beam_b2_orange_old19.json 
+[2026-10-29 06:06:39] INIZIO | 62 RUN 20_screening execute.sh 
+[2026-10-30 03:16:23] OK | 62 RUN 20_screening execute.sh 
+[2026-10-30 03:16:23] INIZIO | 63 RUN 21_recupero_beam_Bmax execute.sh 
+[2026-10-30 05:26:59] OK | 63 RUN 21_recupero_beam_Bmax execute.sh 
+[2026-10-30 05:26:59] INIZIO | 64 RUN 22_screening_solitario execute.sh 
+[2026-10-30 06:17:17] OK | 74 RUN 35_sistemazione_tesi/13_beam execute.sh (spostato in coda_5)
+[2026-10-30 06:17:17] OK | 74 RUN 35_sistemazione_tesi/13_beam execute.sh 
+[2026-10-30 06:17:17] OK | 75 RUN 35_sistemazione_tesi/14_pca_agglomeration execute.sh (spostato in coda_5)
+[2026-10-30 06:17:17] OK | 75 RUN 35_sistemazione_tesi/14_pca_agglomeration execute.sh 
+[2026-10-30 06:17:17] OK | 76 RUN 39_BPI_multi_r execute.sh (spostato in coda_5)
+[2026-10-30 06:17:17] OK | 76 RUN 39_BPI_multi_r execute.sh 
+[2026-10-30 06:17:17] OK | 77 RUN 41_lanczos_krylov/pipeline_grado2 execute.sh (spostato in coda_5)
+[2026-10-30 06:17:17] OK | 77 RUN 41_lanczos_krylov/pipeline_grado2 execute.sh 
+[2026-10-30 06:17:17] OK | 78 RUN 41_lanczos_krylov/pipeline_bipartito execute.sh (spostato in coda_5)
+[2026-10-30 06:17:17] OK | 78 RUN 41_lanczos_krylov/pipeline_bipartito execute.sh 
+[2026-10-30 06:17:17] OK | 79 RUN 43_lanczos_alte_feature execute.sh (spostato in coda_5)
+[2026-10-30 06:17:17] OK | 79 RUN 43_lanczos_alte_feature execute.sh 
+[2026-10-30 06:53:54] OK | 64 RUN 22_screening_solitario execute.sh 
+[2026-10-30 06:53:54] INIZIO | 65 RUN 23_PCA execute.sh 
+[2026-10-30 08:03:25] OK | 65 RUN 23_PCA execute.sh 
+[2026-10-30 08:03:25] INIZIO | 66 RUN 24_rimozione_colonne execute.sh 
+[2026-10-30 08:05:43] ERRORE rc=99 | 66 RUN 24_rimozione_colonne execute.sh 
+[2026-10-30 08:05:43] INIZIO | 67 RUN 25_criterio_stop execute.sh 
+[2026-10-30 11:17:52] OK | 67 RUN 25_criterio_stop execute.sh 
+[2026-10-30 11:17:52] INIZIO | 68 RUN 27_macchina1_screening_filtro execute.sh 
+[2026-11-02 22:45:31] INIZIO | 8 PY 14_scelta_motore_fit/orange ../redo_final_fit.py 
+[2026-11-02 22:50:00] OK | 8 PY 14_scelta_motore_fit/orange ../redo_final_fit.py 
+[2026-11-02 22:50:00] OK | 66 RUN 24_rimozione_colonne execute.sh 
+[2026-11-02 22:46:59] ERRORE rc=143 | 8 PY 14_scelta_motore_fit/orange ../redo_final_fit.py 
+[2026-11-02 22:46:59] INIZIO | 68 RUN 27_macchina1_screening_filtro execute.sh 
+[2026-11-03 08:15:47] OK | 68 RUN 27_macchina1_screening_filtro execute.sh 
+[2026-11-03 08:15:47] INIZIO | 69 RUN 28_macchina2_pca execute.sh 
+[2026-11-03 10:34:10] OK | 69 RUN 28_macchina2_pca execute.sh 
+[2026-11-03 10:34:10] INIZIO | 70 RUN 29_macchina3_stopping execute.sh 
+[2026-11-03 16:09:42] OK | 70 RUN 29_macchina3_stopping execute.sh 
+[2026-11-03 16:09:42] INIZIO | 71 RUN 30_macchina4_rimozione execute.sh 
+[2026-11-04 04:49:28] ERRORE rc=99 | 71 RUN 30_macchina4_rimozione execute.sh 
+[2026-11-04 04:49:28] INIZIO | 72 RUN 31_macchina5_beam execute.sh 
+[2026-11-04 05:00:00] OK | 71 RUN 30_macchina4_rimozione execute.sh 
+[2026-11-04 11:26:23] OK | 72 RUN 31_macchina5_beam execute.sh 
+[2026-11-04 11:26:23] INIZIO | 73 RUN 32_agglomeration execute.sh 
+[2026-11-04 14:01:50] OK | 73 RUN 32_agglomeration execute.sh 
+[2026-11-04 14:01:50] CODA FINITA

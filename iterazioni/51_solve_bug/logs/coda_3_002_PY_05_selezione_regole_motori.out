@@ -1,0 +1,102 @@
+=== MOTORI (solo top-3 regole ['mean_and_std_1', 'mean_and_std_2', 'min_across_folds']) - 'recall' (8 motori, Wilcoxon + Holm-Bonferroni) ===
+item                            vittorie  sconfitte  pareggi  n punti
+cold_barrier                           0          0        7       40
+cold_barrier_crossover                 0          0        7       40
+cold_dual                              0          0        7       40
+cold_primal                            0          0        7       40
+cold_primal_numeric                    0          0        7       40
+svc_linear                             0          0        7       40
+warm_primal                            0          0        7       40
+SVC_KT                                 0          0        7       40
+Pareggi: 28/28 confronti
+
+=== MOTORI (solo top-3 regole ['mean_and_std_1', 'mean_and_std_2', 'min_across_folds']) - 'precision' (8 motori, Wilcoxon + Holm-Bonferroni) ===
+item                            vittorie  sconfitte  pareggi  n punti
+cold_barrier                           1          0        6       40
+cold_barrier_crossover                 1          0        6       40
+cold_dual                              1          0        6       40
+cold_primal                            1          0        6       40
+cold_primal_numeric                    1          0        6       40
+svc_linear                             1          0        6       40
+warm_primal                            1          0        6       40
+SVC_KT                                 0          7        0       40
+Pareggi: 21/28 confronti
+
+=== MOTORI (solo top-3 regole ['mean_and_std_1', 'mean_and_std_2', 'min_across_folds']) - 'accuracy' (8 motori, Wilcoxon + Holm-Bonferroni) ===
+item                            vittorie  sconfitte  pareggi  n punti
+cold_barrier                           1          0        6       40
+cold_barrier_crossover                 1          0        6       40
+cold_dual                              1          0        6       40
+cold_primal                            1          0        6       40
+cold_primal_numeric                    1          0        6       40
+svc_linear                             1          0        6       40
+warm_primal                            1          0        6       40
+SVC_KT                                 0          7        0       40
+Pareggi: 21/28 confronti
+
+=== MOTORI (solo top-3 regole ['mean_and_std_1', 'mean_and_std_2', 'min_across_folds']) - 'FPR' (8 motori, Wilcoxon + Holm-Bonferroni) ===
+item                            vittorie  sconfitte  pareggi  n punti
+cold_barrier                           1          0        6       40
+cold_barrier_crossover                 1          0        6       40
+cold_dual                              1          0        6       40
+cold_primal                            1          0        6       40
+cold_primal_numeric                    1          0        6       40
+svc_linear                             1          0        6       40
+warm_primal                            1          0        6       40
+SVC_KT                                 0          7        0       40
+Pareggi: 21/28 confronti
+
+=== MOTORI (solo top-3 regole ['mean_and_std_1', 'mean_and_std_2', 'min_across_folds']) - 'f1' (8 motori, Wilcoxon + Holm-Bonferroni) ===
+item                            vittorie  sconfitte  pareggi  n punti
+cold_barrier                           0          0        7       40
+cold_barrier_crossover                 0          0        7       40
+cold_dual                              0          0        7       40
+cold_primal                            0          0        7       40
+cold_primal_numeric                    0          0        7       40
+svc_linear                             0          0        7       40
+warm_primal                            0          0        7       40
+SVC_KT                                 0          0        7       40
+Pareggi: 28/28 confronti
+
+=== MOTORI (solo top-3 regole ['mean_and_std_1', 'mean_and_std_2', 'min_across_folds']) - 'total_wall_time' (8 motori, Wilcoxon + Holm-Bonferroni) ===
+item                            vittorie  sconfitte  pareggi  n punti
+SVC_KT                                 7          0        0       40
+svc_linear                             5          1        1       40
+warm_primal                            5          1        1       40
+cold_barrier                           2          3        2       40
+cold_barrier_crossover                 2          3        2       40
+cold_dual                              2          3        2       40
+cold_primal                            1          6        0       40
+cold_primal_numeric                    0          7        0       40
+Pareggi: 4/28 confronti
+
+=== MOTORI (solo top-3 regole ['mean_and_std_1', 'mean_and_std_2', 'min_across_folds']) - 'objectives' (7 motori, Wilcoxon + Holm-Bonferroni) ===
+item                            vittorie  sconfitte  pareggi  n punti
+warm_primal                            5          0        1       40
+cold_dual                              4          0        2       40
+cold_primal                            2          1        3       40
+cold_barrier                           1          2        3       40
+cold_barrier_crossover                 1          2        3       40
+cold_primal_numeric                    0          3        3       40
+svc_linear                             0          5        1       40
+Pareggi: 8/21 confronti
+
+=== Riepilogo: top 3 motori per metrica ===
+recall           ['cold_barrier', 'cold_barrier_crossover', 'cold_dual']
+precision        ['cold_barrier', 'cold_barrier_crossover', 'cold_dual']
+accuracy         ['cold_barrier', 'cold_barrier_crossover', 'cold_dual']
+FPR              ['cold_barrier', 'cold_barrier_crossover', 'cold_dual']
+f1               ['cold_barrier', 'cold_barrier_crossover', 'cold_dual']
+total_wall_time  ['SVC_KT', 'svc_linear', 'warm_primal']
+objectives       ['warm_primal', 'cold_dual', 'cold_primal']
+
+=== MOTORI SVM (solo top-3 regole, senza SVC_KT) - 'total_wall_time' ===
+item                            vittorie  sconfitte  pareggi  n punti
+svc_linear                             5          0        1       40
+warm_primal                            5          0        1       40
+cold_barrier                           2          2        2       40
+cold_barrier_crossover                 2          2        2       40
+cold_dual                              2          2        2       40
+cold_primal                            1          5        0       40
+cold_primal_numeric                    0          6        0       40
+Pareggi: 4/21 confronti

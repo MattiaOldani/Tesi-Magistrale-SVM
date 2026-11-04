@@ -1,0 +1,9 @@
+# 30/10: passi di coda_2 indipendenti da 22-32 (leggono solo le baseline in 24), spostati qui quando coda 1 ha finito
+RUN 35_sistemazione_tesi/13_beam execute.sh
+RUN 35_sistemazione_tesi/14_pca_agglomeration execute.sh
+RUN 39_BPI_multi_r execute.sh
+RUN 41_lanczos_krylov/pipeline_grado2 execute.sh
+RUN 41_lanczos_krylov/pipeline_bipartito execute.sh
+RUN 43_lanczos_alte_feature execute.sh
+# 30/10: 24 fallita in coda 2 ("Variable not in model": la cache di sitecustomize non seguiva model.remove), rifatta qui dopo la patch
+RUN 24_rimozione_colonne execute.sh

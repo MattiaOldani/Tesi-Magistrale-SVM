@@ -1,0 +1,76 @@
+Top 3 regole (Wilcoxon su 'f1', iterazione 03): ['mean_and_std_2', 'min_across_folds', 'mean_and_std_1']
+
+Copertura totale: 218/280 (77.9%)
+
+motore                               copertura
+cold_barrier                     32/40   ( 80.0%)
+cold_barrier_crossover           32/40   ( 80.0%)
+cold_dual                        32/40   ( 80.0%)
+cold_primal                      31/40   ( 77.5%)
+cold_primal_numeric              32/40   ( 80.0%)
+svc_linear                       27/40   ( 67.5%)
+warm_primal                      32/40   ( 80.0%)
+
+Punti dove la regola vincente NON e' in top-3:
+  cancer       K=5   cold_barrier             regola vincente=median
+  cancer       K=5   cold_barrier_crossover   regola vincente=median
+  cancer       K=5   cold_dual                regola vincente=median
+  cancer       K=5   cold_primal              regola vincente=median
+  cancer       K=5   cold_primal_numeric      regola vincente=median
+  cancer       K=5   svc_linear               regola vincente=maximize_f1
+  cancer       K=5   warm_primal              regola vincente=median
+  churn        K=4   cold_barrier             regola vincente=max_across_folds
+  churn        K=4   cold_barrier_crossover   regola vincente=max_across_folds
+  churn        K=4   cold_dual                regola vincente=max_across_folds
+  churn        K=4   cold_primal              regola vincente=max_across_folds
+  churn        K=4   cold_primal_numeric      regola vincente=mean_and_std_0
+  churn        K=4   svc_linear               regola vincente=minimize_negatives_better
+  churn        K=4   warm_primal              regola vincente=max_across_folds
+  churn        K=5   cold_barrier             regola vincente=mean_and_std_0
+  churn        K=5   cold_barrier_crossover   regola vincente=mean_and_std_0
+  churn        K=5   cold_dual                regola vincente=mean_and_std_0
+  churn        K=5   cold_primal              regola vincente=mean_and_std_0
+  churn        K=5   svc_linear               regola vincente=mean_and_std_0
+  churn        K=5   warm_primal              regola vincente=mean_and_std_0
+  churn        K=6   cold_barrier             regola vincente=minimize_negatives_better
+  churn        K=6   cold_barrier_crossover   regola vincente=minimize_negatives_better
+  churn        K=6   cold_dual                regola vincente=minimize_negatives_better
+  churn        K=6   cold_primal              regola vincente=minimize_negatives_better
+  churn        K=6   svc_linear               regola vincente=minimize_negatives_better
+  churn        K=6   warm_primal              regola vincente=minimize_negatives_better
+  churn        K=7   cold_barrier             regola vincente=minimize_negatives
+  churn        K=7   cold_barrier_crossover   regola vincente=minimize_negatives
+  churn        K=7   cold_dual                regola vincente=minimize_negatives
+  churn        K=7   cold_primal              regola vincente=minimize_negatives
+  churn        K=7   cold_primal_numeric      regola vincente=minimize_objective
+  churn        K=7   svc_linear               regola vincente=minimize_negatives_better
+  churn        K=7   warm_primal              regola vincente=minimize_negatives
+  churn        K=8   cold_barrier             regola vincente=maximize_recall
+  churn        K=8   cold_barrier_crossover   regola vincente=maximize_recall
+  churn        K=8   cold_dual                regola vincente=maximize_recall
+  churn        K=8   cold_primal              regola vincente=maximize_recall
+  churn        K=8   cold_primal_numeric      regola vincente=median
+  churn        K=8   svc_linear               regola vincente=median
+  churn        K=8   warm_primal              regola vincente=maximize_recall
+  churn        K=9   cold_barrier             regola vincente=median
+  churn        K=9   cold_barrier_crossover   regola vincente=median
+  churn        K=9   cold_dual                regola vincente=median
+  churn        K=9   cold_primal              regola vincente=median
+  churn        K=9   cold_primal_numeric      regola vincente=maximize_f1
+  churn        K=9   svc_linear               regola vincente=max_across_folds
+  churn        K=9   warm_primal              regola vincente=median
+  churn        K=10  cold_barrier             regola vincente=max_across_folds
+  churn        K=10  cold_barrier_crossover   regola vincente=max_across_folds
+  churn        K=10  cold_dual                regola vincente=max_across_folds
+  churn        K=10  cold_primal              regola vincente=minimize_objective
+  churn        K=10  cold_primal_numeric      regola vincente=maximize_f1
+  churn        K=10  svc_linear               regola vincente=minimize_objective
+  churn        K=10  warm_primal              regola vincente=max_across_folds
+  german       K=5   svc_linear               regola vincente=mean_and_std_0.5
+  german       K=6   svc_linear               regola vincente=median
+  german       K=7   svc_linear               regola vincente=mean_and_std_0.5
+  german       K=9   svc_linear               regola vincente=median
+  german       K=10  cold_primal              regola vincente=mean_and_std_0.5
+  german       K=10  svc_linear               regola vincente=maximize_precision
+  sonar        K=8   cold_primal_numeric      regola vincente=mean_and_std_0
+  sonar        K=9   cold_primal_numeric      regola vincente=minimize_FPR
