@@ -44,7 +44,8 @@
 #include "capitoli/03_esperimenti.typ"
 #include "capitoli/04_kernel_fisso.typ"
 #include "capitoli/05_kernel_variabile.typ"
-#include "capitoli/06_PI.typ"
+#include "capitoli/06_confronto_classificatori.typ"
+#include "capitoli/07_conclusioni.typ"
 
 #show: backmatter
 

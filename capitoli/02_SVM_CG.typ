@@ -88,6 +88,6 @@ Le condizioni di Karush-Kuhn-Tucker richiedono che la derivata del Lagrangiano r
 
 Il numero di iterazioni è finito, perché a ogni passo una colonna esce dal pool dei candidati e il pool è finito. Si considerano candidate le sole colonne con $g_j < 0$, cioè quelle per cui aumentare $w_j$ a partire da zero riduce l'obiettivo; quando nessun candidato ha gradiente negativo la procedura si arresta.
 
-Il costo per iterazione è dominato da due termini: la soluzione del problema ridotto e il calcolo dei $g_j$, che richiede $O(m dot |"pool"|)$ operazioni. Con un pool di grado $d$ il secondo cresce come $O(m n^d)$, e diventa il collo di bottiglia al crescere di $n$ e $d$: è il motivo per cui il Capitolo 6 introduce un metodo per evitare di scandire l'intero pool a ogni iterazione.
+Il costo per iterazione è dominato da due termini: la soluzione del problema ridotto e il calcolo dei $g_j$, che richiede $O(m dot |"pool"|)$ operazioni. Con un pool di grado $d$ il secondo cresce come $O(m n^d)$, e diventa il collo di bottiglia al crescere di $n$ e $d$: è il motivo per cui i Capitoli 4 e 5 introducono un metodo, la power iteration, per evitare di scandire l'intero pool a ogni iterazione.
 
 Lo schema descritto usa un solo problema ridotto e quindi un solo vettore di moltiplicatori. Quando la column generation è eseguita su più partizioni dei dati contemporaneamente, il gradiente diventa un vettore con una componente per partizione e serve una regola per aggregarlo in un punteggio unico: le regole di selezione sono discusse nel Capitolo 4.

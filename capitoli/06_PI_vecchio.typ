@@ -44,7 +44,7 @@ con normalizzazione a ogni passo, di costo $O(m (n + B))$. La shortlist prende l
 
 === Ordine
 
-La power iteration seguita fino a convergenza dà una sola direzione, quella con l'autovalore maggiore in valore assoluto. Se la colonna con il gradiente più negativo carica su una direzione secondaria, non compare tra le coordinate grandi di $z$ e la shortlist non la contiene, per grande che sia $K$. L'hit-rate misurato sui cinque dataset del kernel fisso con il protocollo diretto e non nested dei Capitoli 4 e 5 ($K$ da 2 a 10, $C = 1$, due modalità) conferma il limite: con $r = 1$ è del $24.8%$ a grado 2, del $4.8%$ a grado 3 e del $2.3%$ a grado 4.
+La power iteration seguita fino a convergenza dà una sola direzione, quella con l'autovalore maggiore in valore assoluto. Se la colonna con il gradiente più negativo carica su una direzione secondaria, non compare tra le coordinate grandi di $z$ e la shortlist non la contiene, per grande che sia $K$. L'hit-rate misurato sui cinque dataset del kernel fisso con il protocollo diretto e non nested dei Capitoli 4 e 5 ($K$ da 2 a 10, $C = 1$, due modalità) conferma il limite: con $r = 1$ è del $24.8%$ a grado 2, del $4.8%$ a grado 3 e del $2.5%$ a grado 4.
 
 L'estensione all'*ordine* $r$ mantiene un sottospazio di dimensione $r$ invece di un vettore. A grado 2 si itera il *metodo delle potenze a blocco* @golub2013matrix,
 
@@ -62,14 +62,14 @@ Il costo per passo passa da $O(m n)$ a $O(r m n + n r^2)$, dove il secondo termi
 
 === Scelta dell'ordine r
 
-L'ordine $r$ è scelto con il protocollo diretto e non nested dei Capitoli 4 e 5: K-fold con $K$ da 2 a 10, $C = 1$, i cinque dataset del kernel fisso (Capitolo 3) e due modalità, cioè 18 task per dataset e per grado. La power iteration con $r$ da 1 a 5 e $s = 20$ passi è confrontata con la scansione esaustiva, che usa la stessa regola (`mean_and_std` con $lambda = 3$) e lo stesso motore (`warm_primal`) della versione migliorata del Capitolo 4. Si misurano l'hit-rate e la coppia MCC e accelerazione. MCC e accelerazione sono calcolati sui soli task in cui la scansione e le cinque varianti della power iteration riescono e non scadono, così le medie sono accoppiate: sono 90 task su 90 a grado 2, 77 a grado 3 e 51 a grado 4. L'MCC è la media dei dataset, e l'accelerazione è il rapporto tra il tempo totale della scansione e quello della power iteration sugli stessi task.
+L'ordine $r$ è scelto con il protocollo diretto e non nested dei Capitoli 4 e 5: K-fold con $K$ da 2 a 10, $C = 1$, i cinque dataset del kernel fisso (Capitolo 3) e due modalità, cioè 18 task per dataset e per grado. La power iteration con $r$ da 1 a 5 e $s = 20$ passi è confrontata con la scansione esaustiva, che usa la stessa regola (`mean_and_std` con $lambda = 3$) e lo stesso motore (`warm_primal`) della versione migliorata del Capitolo 4. Si misurano l'hit-rate e la coppia MCC e accelerazione. MCC e accelerazione sono calcolati sui soli task in cui la scansione e le cinque varianti della power iteration riescono e non scadono, così le medie sono accoppiate: sono 90 task su 90 a grado 2, 77 a grado 3 e 38 a grado 4: su `sonar` a grado 4 la scansione scade in 17 task su 18 e nessun task è accoppiato, per cui la media di grado 4 è sui soli altri quattro dataset. L'MCC è la media dei dataset, e l'accelerazione è il rapporto tra il tempo totale della scansione e quello della power iteration sugli stessi task.
 
 #figure(
   image("../img/06_hitrate_fisso.svg", width: 60%),
   caption: [Hit-rate medio della shortlist contro l'ordine $r$, ai gradi 2, 3 e 4, sui cinque dataset del kernel fisso.],
 )
 
-L'hit-rate cresce con $r$ a ogni grado: da $24.8%$ a $80.2%$ a grado 2, da $4.8%$ a $53.5%$ a grado 3 e da $2.3%$ a $40.3%$ a grado 4, tra $r = 1$ e $r = 5$. A parità di $r$ è tanto più basso quanto più alto è il grado, perché il numero di candidati cresce come $n^d$ mentre la shortlist ne copre una frazione sempre più piccola.
+L'hit-rate cresce con $r$ a ogni grado: da $24.8%$ a $80.2%$ a grado 2, da $4.8%$ a $53.9%$ a grado 3 e da $2.5%$ a $40.6%$ a grado 4, tra $r = 1$ e $r = 5$. A parità di $r$ è tanto più basso quanto più alto è il grado, perché il numero di candidati cresce come $n^d$ mentre la shortlist ne copre una frazione sempre più piccola.
 
 #figure(
   [
@@ -85,7 +85,7 @@ L'hit-rate cresce con $r$ a ogni grado: da $24.8%$ a $80.2%$ a grado 2, da $4.8%
   caption: [MCC medio della power iteration contro l'ordine $r$, con la scansione esaustiva tratteggiata, sui task accoppiati. Sopra ogni punto l'accelerazione rispetto alla scansione. L'anello indica l'ordine scelto.],
 )
 
-Con $r = 1$ la power iteration è la più veloce, con accelerazione di $4.0$, $7.3$ e $29$ volte ai gradi 2, 3 e 4, ma perde $0.010$, $0.054$ e $0.063$ di MCC rispetto alla scansione. Già con $r = 2$ ai gradi 2 e 3 e con $r = 3$ a grado 4 l'MCC è entro $0.006$ da quello della scansione; oltre, le differenze restano entro $0.011$, mentre l'accelerazione cala: a grado 2 scende sotto 1, cioè la power iteration diventa più lenta della scansione, a $r = 4$ ($0.97$ volte), e a grado 3 a $r = 5$ ($0.95$ volte). A questi gradi il pool è piccolo, la shortlist unita su $r$ direzioni satura in fretta l'insieme delle feature e il metodo degenera verso la scansione. *Gli ordini scelti sono $r = 3$ a grado 2 e $r = 4$ ai gradi 3 e 4*: uno o due passi sopra il più piccolo ordine che raggiunge l'MCC della scansione ($r = 2$, $2$ e $3$), per avere un hit-rate più alto ($67.9%$, $44.4%$ e $30.9%$) mantenendo un'accelerazione maggiore di 1 ($1.05$, $1.06$ e $1.48$ volte). La scelta non discende da una regola netta: le differenze di MCC tra gli ordini da 2 in su sono nel rumore, e la si intende come un punto ragionevole della curva più che come un ottimo. A grado 4 l'ordine 4 ha $0.010$ di MCC in meno della scansione, contro $0.005$ dell'ordine 3, che avrebbe un'accelerazione maggiore ($2.0$ volte).
+Con $r = 1$ la power iteration è la più veloce, con accelerazione di $4.0$, $7.3$ e $25$ volte ai gradi 2, 3 e 4, ma perde $0.010$, $0.054$ e $0.037$ di MCC rispetto alla scansione. Già con $r = 2$ ai gradi 2 e 3 l'MCC è entro $0.006$ da quello della scansione, e a grado 4 lo è entro $0.009$ da $r = 3$ in su; oltre, le differenze restano entro $0.009$, mentre l'accelerazione cala: a grado 2 scende sotto 1, cioè la power iteration diventa più lenta della scansione, a $r = 4$ ($0.97$ volte), e a grado 3 a $r = 5$ ($0.95$ volte). A questi gradi il pool è piccolo, la shortlist unita su $r$ direzioni satura in fretta l'insieme delle feature e il metodo degenera verso la scansione. *Gli ordini scelti sono $r = 3$ a grado 2 e $r = 4$ ai gradi 3 e 4*: uno o due passi sopra il più piccolo ordine che si avvicina all'MCC della scansione ($r = 2$, $2$ e $3$), per avere un hit-rate più alto ($67.9%$, $44.7%$ e $31.4%$) mantenendo un'accelerazione maggiore di 1 ($1.05$, $1.06$ e $1.47$ volte). La scelta non discende da una regola netta: le differenze di MCC tra gli ordini da 2 in su sono nel rumore, e la si intende come un punto ragionevole della curva più che come un ottimo. A grado 4 l'ordine 4 ha $0.007$ di MCC in meno della scansione, contro $0.009$ dell'ordine 3, che avrebbe un'accelerazione maggiore ($2.3$ volte).
 
 === Risultati
 
@@ -99,27 +99,27 @@ La power iteration è valutata con il protocollo nested del Capitolo 3, sui due 
 
     [`churn` g2],
     [$0.608 plus.minus 0.029$],
-    [$0.605 plus.minus 0.028$],
+    [$0.608 plus.minus 0.026$],
     [*$0.741 plus.minus 0.022$*],
-    [$0.602 plus.minus 0.023$],
-    [$0.731 plus.minus 0.017$],
-    [9.0 / 10.4],
+    [$0.606 plus.minus 0.026$],
+    [$0.729 plus.minus 0.019$],
+    [9.4 / 10.0],
 
     [`churn` g3],
-    [$0.722 plus.minus 0.045$],
-    [$0.740 plus.minus 0.047$],
-    [$0.827 plus.minus 0.045$],
-    [$0.716 plus.minus 0.035$],
-    [*$0.829 plus.minus 0.023$*],
-    [27.4 / 35.6],
+    [$0.734 plus.minus 0.033$],
+    [$0.781 plus.minus 0.026$],
+    [*$0.827 plus.minus 0.045$*],
+    [$0.734 plus.minus 0.037$],
+    [$0.825 plus.minus 0.033$],
+    [29.4 / 40.8],
 
     [`churn` g4],
-    [$0.721 plus.minus 0.037$],
-    [$0.756 plus.minus 0.019$],
+    [$0.747 plus.minus 0.035$],
+    [$0.767 plus.minus 0.034$],
     [*$0.826 plus.minus 0.029$*],
-    [$0.725 plus.minus 0.029$],
-    [$0.815 plus.minus 0.026$],
-    [38.0 / 60.2],
+    [$0.720 plus.minus 0.024$],
+    [$0.810 plus.minus 0.030$],
+    [41.2 / 61.2],
 
     [`cancer` g2],
     [$0.925 plus.minus 0.051$],
@@ -169,13 +169,13 @@ La power iteration è valutata con il protocollo nested del Capitolo 3, sui due 
   caption: [Tempo di esecuzione (ricerca di $C$ più fit finale): SVM con power iteration, SVM a scansione esaustiva, `SVC_KT` e `SVC_A`. Disposizione come nella figura precedente.],
 )
 
-*Qualità.* Rispetto alla scansione esaustiva la power iteration ha differenze di MCC comprese tra $-0.035$ e $+0.015$: $+0.003$, $-0.018$ e $-0.035$ su `churn` ai gradi 2, 3 e 4, $-0.023$, $-0.015$ e $+0.015$ su `cancer`. Sono differenze dell'ordine delle deviazioni standard, che con cinque fold sono di $0.02$-$0.05$, e nei confronti fold per fold la power iteration vince tra 0 e 3 fold su 5, con un massimo di 4 fold persi su `churn` ai gradi 3 e 4. Il quadro rispetto alle altre baseline è quello del Capitolo 4. Su `churn` `SVC_KT` e `SVC_A` restano sopra la SVM di circa $0.1$ ($0.741$ e $0.731$ contro $0.608$ a grado 2), e `SVC_L`, con le stesse colonne, è alla pari. Su `cancer` la power iteration supera `SVC_KT` e `SVC_A` ai gradi 2 e 4 ($0.925$ contro $0.725$ e $0.677$ a grado 2, $0.898$ contro $0.603$ e $0.558$ a grado 4), ed è sotto `SVC_L` di $0.019$, $0.008$ e $0.012$.
+*Qualità.* Rispetto alla scansione esaustiva la power iteration ha differenze di MCC comprese tra $-0.047$ e $+0.015$: $0.000$, $-0.047$ e $-0.020$ su `churn` ai gradi 2, 3 e 4, $-0.023$, $-0.015$ e $+0.015$ su `cancer`. Sono differenze dell'ordine delle deviazioni standard, che con cinque fold sono di $0.03$-$0.05$, tranne su `churn` a grado 3, dove la power iteration perde in tutti e 5 i fold; negli altri confronti fold per fold vince tra 0 e 2 fold su 5. Il quadro rispetto alle altre baseline è quello del Capitolo 4. Su `churn` `SVC_KT` e `SVC_A` restano sopra la SVM di circa $0.1$ ($0.741$ e $0.729$ contro $0.608$ a grado 2), e `SVC_L`, con le stesse colonne, è alla pari. Su `cancer` la power iteration supera `SVC_KT` e `SVC_A` ai gradi 2 e 4 ($0.925$ contro $0.725$ e $0.677$ a grado 2, $0.898$ contro $0.603$ e $0.558$ a grado 4), ed è sotto `SVC_L` di $0.019$, $0.008$ e $0.012$.
 
-*Modelli.* La power iteration sceglie meno colonne della scansione a ogni grado, e la differenza cresce con il grado: su `churn` da $10.4$ a $9.0$, da $35.6$ a $27.4$ e da $60.2$ a $38.0$, su `cancer` da $12.8$ a $3.6$, da $14.8$ a $9.6$ e da $26.0$ a $8.4$. Con la shortlist, i candidati sono in numero minore e la ricerca si ferma prima.
+*Modelli.* La power iteration sceglie meno colonne della scansione a ogni grado, e la differenza cresce con il grado: su `churn` da $10.0$ a $9.4$, da $40.8$ a $29.4$ e da $61.2$ a $41.2$, su `cancer` da $12.8$ a $3.6$, da $14.8$ a $9.6$ e da $26.0$ a $8.4$. Con la shortlist, i candidati sono in numero minore e la ricerca si ferma prima.
 
 *Tempi.* Sul tempo di esecuzione la power iteration non accelera ai gradi bassi: su `churn` $27$ contro $27$ secondi a grado 2 e $96$ contro $110$ a grado 3, su `cancer` $1.6$ contro $1.9$ e $7.5$ contro $5.8$. Il guadagno compare a grado 4, con $151$ contro $266$ secondi su `churn` (1.8 volte) e $19$ contro $72$ su `cancer` (3.7 volte). Rispetto a `SVC_KT` resta più lenta, tranne su `churn` a grado 2 ($27$ contro $41$ secondi), e `SVC_A` è la più costosa ($168$-$1530$ secondi). Sul tempo di fit, che riguarda solo il solver, `SVC_L` è da 15 a 30 volte più veloce su `cancer` ($0.004$-$0.009$ secondi contro $0.11$-$0.14$), mentre su `churn` la SVM è da 3.2 a 17 volte più veloce ($0.17$-$0.30$ secondi contro $0.95$-$2.9$), come nel Capitolo 4. A questi pool, da 91 a 40920 candidati, il costo di una selezione è probabilmente dominato dai fit di Gurobi a ogni round più che dal calcolo dei gradienti: il vantaggio della power iteration, che evita di scandire il pool, si vede solo a grado 4, dove il pool è più grande. La quota di tempo dei fit non è stata misurata.
 
-*Sintesi.* A kernel fisso la power iteration dà modelli più piccoli e un MCC equivalente a quello della scansione esaustiva, con differenze da $-0.035$ a $+0.015$ per lo più dentro la deviazione standard, e un'accelerazione apprezzabile soltanto a grado 4. A gradi bassi e su pool piccoli non conviene rispetto alla scansione. La sua ragione d'essere è nei problemi in cui la scansione non è praticabile, per numero di feature o per grado.
+*Sintesi.* A kernel fisso la power iteration dà modelli più piccoli e un MCC equivalente a quello della scansione esaustiva, con differenze da $-0.047$ a $+0.015$ per lo più dentro la deviazione standard, e un'accelerazione apprezzabile soltanto a grado 4. A gradi bassi e su pool piccoli non conviene rispetto alla scansione. La sua ragione d'essere è nei problemi in cui la scansione non è praticabile, per numero di feature o per grado.
 
 == Kernel variabile
 
@@ -188,7 +188,7 @@ La scelta dell'ordine nel kernel variabile usa lo stesso protocollo diretto, su 
   caption: [Hit-rate medio contro l'ordine $r$ nel kernel variabile, per la fase di grado 2 (matrice quadrata) e per le fasi di grado almeno 3 (matrice rettangolare), su `churn` (9 task validi) e `orange` (18 task validi).],
 )
 
-Nella fase di grado 2 l'hit-rate sale da $26%$ e $49%$ (`churn` e `orange`) a $91%$ e $98%$ tra $r = 1$ e $r = 5$, e satura a $r = 3$ su `churn` e a $r = 4$ su `orange`. Nelle fasi di grado $gt.eq 3$ sale da $15%$ e $29%$ a $68%$ e $90%$ senza saturare. Con $r = 4$ vale $58%$ e $83%$.
+Nella fase di grado 2 l'hit-rate sale da $26%$ e $49%$ (`churn` e `orange`) a $91%$ e $98%$ tra $r = 1$ e $r = 5$, e satura a $r = 3$ su `churn` e a $r = 4$ su `orange`. Nelle fasi di grado $gt.eq 3$ sale da $15%$ e $29%$ a $71%$ e $91%$ senza saturare. Con $r = 4$ vale $60%$ e $85%$.
 
 #figure(
   grid(
@@ -198,7 +198,7 @@ Nella fase di grado 2 l'hit-rate sale da $26%$ e $49%$ (`churn` e `orange`) a $9
   caption: [MCC medio della power iteration contro l'ordine $r$ nel kernel variabile, con la scansione esaustiva tratteggiata, sui task accoppiati (3 su 18 per `churn`, 5 su 18 per `orange`). Sopra ogni punto l'accelerazione rispetto alla scansione. L'anello indica l'ordine scelto.],
 )
 
-Con $r = 1$ l'accelerazione è enorme ($791$ e $31$ volte) ma l'MCC è nettamente inferiore alla scansione ($0.542$ contro $0.808$ su `churn`, $0.483$ contro $0.529$ su `orange`). Da $r = 2$ su `churn` e da $r = 3$ su `orange` l'MCC si avvicina a quello della scansione, e l'accelerazione cala da $12$ a $2.4$ volte su `churn` e da $11$ a $1.7$ su `orange`. *L'ordine scelto è $r = 4$*, lo stesso in tutte le fasi: hit-rate alto anche a gradi $gt.eq 3$ ($58%$ e $83%$) con un'accelerazione ancora apprezzabile ($5.6$ e $1.5$ volte). L'ordine $r = 5$ ha un hit-rate più alto ma un'accelerazione più bassa. Una variante con $r = 3$ nella fase di grado 2 e $r = 4$ oltre, provata con lo stesso protocollo, non ha dato vantaggi misurabili rispetto a $r = 4$ costante.
+Con $r = 1$ l'accelerazione è enorme ($791$ e $31$ volte) ma l'MCC è nettamente inferiore alla scansione ($0.542$ contro $0.808$ su `churn`, $0.483$ contro $0.529$ su `orange`). Da $r = 2$ su `churn` e da $r = 3$ su `orange` l'MCC si avvicina a quello della scansione, e l'accelerazione cala da $12$ a $2.4$ volte su `churn` e da $11$ a $1.7$ su `orange`. *L'ordine scelto è $r = 4$*, lo stesso in tutte le fasi: hit-rate alto anche a gradi $gt.eq 3$ ($60%$ e $85%$) con un'accelerazione ancora apprezzabile ($5.6$ e $1.5$ volte). L'ordine $r = 5$ ha un hit-rate più alto ma un'accelerazione più bassa. Una variante con $r = 3$ nella fase di grado 2 e $r = 4$ oltre, provata con lo stesso protocollo, non ha dato vantaggi misurabili rispetto a $r = 4$ costante.
 
 === Risultati
 
@@ -210,13 +210,13 @@ La power iteration è valutata con lo stesso protocollo nested del Capitolo 5: s
     align: center + horizon,
     [*Cella*], [*MCC baseline*], [*MCC migliorata*], [*MCC power iteration*],
 
-    [`churn` normale], [$0.823 plus.minus 0.025$], [$0.802 plus.minus 0.031$], [*$0.832 plus.minus 0.029$*],
+    [`churn` normale], [$0.828 plus.minus 0.034$], [$0.813 plus.minus 0.035$], [*$0.844 plus.minus 0.022$*],
 
-    [`churn` sbilanciata], [*$0.853 plus.minus 0.027$*], [$0.841 plus.minus 0.041$], [$0.842 plus.minus 0.018$],
+    [`churn` sbilanciata], [*$0.853 plus.minus 0.027$*], [$0.851 plus.minus 0.014$], [$0.833 plus.minus 0.051$],
 
-    [`orange` normale], [$0.439 plus.minus 0.074$], [*$0.485 plus.minus 0.070$*], [$0.477 plus.minus 0.042$],
+    [`orange` normale], [$0.440 plus.minus 0.085$], [*$0.478 plus.minus 0.049$*], [$0.424 plus.minus 0.063$],
 
-    [`orange` sbilanciata], [$0.410 plus.minus 0.021$], [*$0.507 plus.minus 0.041$*], [$0.487 plus.minus 0.038$],
+    [`orange` sbilanciata], [$0.420 plus.minus 0.023$], [*$0.513 plus.minus 0.033$*], [$0.501 plus.minus 0.019$],
   ),
   caption: [MCC medio $plus.minus$ deviazione standard sui 5 fold esterni; in grassetto il valore più alto di ogni riga.],
 )
@@ -227,10 +227,10 @@ La power iteration è valutata con lo stesso protocollo nested del Capitolo 5: s
     align: center + horizon,
     [*Cella*], [*Baseline (s)*], [*Migliorata (s)*], [*Power iteration (s)*],
 
-    [`churn` normale], [7993], [979], [14617],
-    [`churn` sbilanciata], [3310], [1405], [15670],
-    [`orange` normale], [7664], [841], [10234],
-    [`orange` sbilanciata], [2731], [481], [3794],
+    [`churn` normale], [7981], [655], [14617],
+    [`churn` sbilanciata], [3310], [1040], [15666],
+    [`orange` normale], [7664], [540], [10234],
+    [`orange` sbilanciata], [2732], [396], [3792],
   ),
   caption: [Tempo di esecuzione medio sui 5 fold esterni (ricerca su tutta la griglia di $C$ più fit finale). L'ultima colonna è la quota del tempo di ricerca della power iteration sulla griglia di 13 $C$ speso in selezioni interrotte al limite di 30 minuti.],
 )
@@ -253,10 +253,10 @@ La power iteration è valutata con lo stesso protocollo nested del Capitolo 5: s
   caption: [Tempo di selezione medio per valore di $C$ (scala logaritmica): baseline su 6 valori, versione migliorata e power iteration su 13. I numeri in rosso indicano in quanti fold su 5 la selezione non riesce (baseline e versione migliorata) o è interrotta al limite di 30 minuti (power iteration).],
 )
 
-*Qualità.* Rispetto alla baseline la power iteration ha un MCC più alto in tre celle su quattro: $+0.010$ su `churn` in modalità normale (3 fold su 5 a favore), $+0.038$ e $+0.077$ su `orange` (4 e 5 fold su 5), e più basso di $0.011$ su `churn` sbilanciata (1 fold su 5). Rispetto alla versione migliorata è più alta di $0.030$ su `churn` normale e di $0.002$ su `churn` sbilanciata, più bassa di $0.008$ e di $0.020$ su `orange`. Le differenze sono dentro le deviazioni standard, tranne il guadagno sulla baseline in `orange` sbilanciata; le deviazioni standard della power iteration sono di $0.018$-$0.042$. Ristretta ai 6 valori di $C$ della baseline la qualità è più bassa in tre celle su quattro ($0.813$ contro $0.832$ su `churn` normale, $0.453$ contro $0.477$ e $0.462$ contro $0.487$ su `orange`): i $C$ bassi contribuiscono al risultato, come per la versione migliorata.
+*Qualità.* Rispetto alla baseline la power iteration ha un MCC più alto in due celle su quattro, $+0.016$ su `churn` in modalità normale (3 fold su 5 a favore) e $+0.081$ su `orange` in modalità sbilanciata (5 fold su 5), e più basso nelle altre due, di $0.020$ su `churn` sbilanciata (1 fold su 5) e di $0.017$ su `orange` normale (3 fold su 5). Rispetto alla versione migliorata è più alta di $0.031$ su `churn` normale (5 fold su 5) e più bassa nelle altre tre celle, di $0.018$, $0.054$ e $0.012$. Le differenze sono dentro le deviazioni standard, tranne il guadagno sulla baseline in `orange` sbilanciata e la perdita sulla versione migliorata in `orange` normale; le deviazioni standard della power iteration sono di $0.019$-$0.063$. Ristretta ai 6 valori di $C$ della baseline la qualità è più bassa in tre celle su quattro ($0.835$ contro $0.844$ su `churn` normale, $0.826$ contro $0.833$ su `churn` sbilanciata, $0.437$ contro $0.501$ su `orange` sbilanciata): i $C$ bassi contribuiscono al risultato, come per la versione migliorata.
 
-*Modelli.* La power iteration sceglie molte meno colonne della baseline su `churn` ($195$ e $433$ contro $1416$ e $1375$) e su `orange` normale ($166$ contro $590$), e più su `orange` sbilanciata ($303$ contro $185$). Rispetto alla versione migliorata sceglie meno colonne su `churn` normale ($195$ contro $276$) e più nelle altre tre celle ($433$ contro $365$, $166$ contro $119$, $303$ contro $124$). Raggiunge gradi molto più alti su `churn`, dove non ha tetto: in media $18.2$ e $25.6$, con fold fino a 37 e 51, contro il tetto di 10 della baseline. Su `orange` il grado massimo è vicino a quello delle altre due macchine ($9.0$ e $10.8$).
+*Modelli.* La power iteration sceglie molte meno colonne della baseline su `churn` ($151$ e $285$ contro $1185$ e $1375$) e su `orange` normale ($161$ contro $639$), e qualcuna in più su `orange` sbilanciata ($297$ contro $262$). Rispetto alla versione migliorata sceglie più colonne in tutte e quattro le celle ($151$ contro $133$, $285$ contro $239$, $161$ contro $87$, $297$ contro $110$). Senza tetto sul grado, su `churn` raggiunge in media il grado $10.6$ e $22.2$, con fold fino a 15 e 35, contro il tetto di 10 della baseline. Su `orange` il grado massimo è vicino a quello delle altre due macchine ($10.2$ e $12.6$).
 
-*Tempi.* Sul tempo di esecuzione la power iteration è più lenta della baseline in tutte le celle, di $1.8$ e $4.7$ volte su `churn` e di $1.3$ e $1.4$ volte su `orange`, e da $7.9$ a $15$ volte più lenta della versione migliorata. La ragione sta nelle selezioni interrotte al limite di 30 minuti: su `churn` sono 5-8 valori di $C$ su 13 per ogni fold, in gran parte tra i $C$ piccoli, e assorbono l'$84%$ e l'$83%$ del tempo di ricerca; su `orange` sono meno e assorbono il $50%$ e il $19%$. Con un $C$ piccolo la ricerca continua ad aggiungere colonne, e senza un criterio di arresto né un tetto sul grado non si ferma prima del limite di tempo; la causa non è stata verificata. Ristretta ai 6 valori di $C$ della baseline, su `orange` non ci sono interruzioni e la power iteration è più rapida della baseline di $4.1$ e $2.9$ volte. Su `churn` le interruzioni restano (13 e 15 selezioni su 30, l'$82%$ e l'$80%$ del tempo di ricerca): la power iteration è $1.4$ volte più rapida della baseline in modalità normale e $2.0$ volte più lenta in sbilanciata.
+*Tempi.* Sul tempo di esecuzione la power iteration è più lenta della baseline in tutte le celle, di $1.8$ e $4.7$ volte su `churn` e di $1.3$ e $1.4$ volte su `orange`, e da $9.6$ a $22$ volte più lenta della versione migliorata. La ragione sta nelle selezioni interrotte al limite di 30 minuti: su `churn` sono 5-8 valori di $C$ su 13 per ogni fold, in gran parte tra i $C$ piccoli, e assorbono l'$84%$ e l'$83%$ del tempo di ricerca; su `orange` sono meno e assorbono il $50%$ e il $19%$. Con un $C$ piccolo la ricerca continua ad aggiungere colonne, e senza un criterio di arresto né un tetto sul grado non si ferma prima del limite di tempo; la causa non è stata verificata. Ristretta ai 6 valori di $C$ della baseline, su `orange` non ci sono interruzioni e la power iteration è più rapida della baseline di $4.1$ e $2.9$ volte. Su `churn` le interruzioni restano (13 e 15 selezioni su 30, l'$82%$ e l'$80%$ del tempo di ricerca): la power iteration è $1.4$ volte più rapida della baseline in modalità normale e $2.0$ volte più lenta in sbilanciata.
 
-*Sintesi.* A kernel variabile la power iteration raggiunge un MCC alla pari della versione migliorata del Capitolo 5 e migliore della baseline in tre celle su quattro, con modelli più piccoli della baseline, ma non riduce il tempo di esecuzione: la ricerca senza criterio di arresto né tetto sul grado passa gran parte del tempo in selezioni che non terminano. La power iteration sostituisce soltanto il calcolo dei gradienti dei candidati; screening, filtro e `patience` del Capitolo 5 agiscono su altri aspetti della ricerca, e la loro combinazione con la power iteration non è stata provata. È lo sviluppo naturale, discusso nelle conclusioni.
+*Sintesi.* A kernel variabile la power iteration non porta un vantaggio: l'MCC è alla pari della baseline (migliore in due celle su quattro, peggiore nelle altre due) e sotto la versione migliorata del Capitolo 5 in tre celle su quattro, i modelli sono più piccoli della baseline ma più grandi della versione migliorata, e il tempo di esecuzione è più alto di entrambe: la ricerca senza criterio di arresto né tetto sul grado passa gran parte del tempo in selezioni che non terminano. La power iteration sostituisce soltanto il calcolo dei gradienti dei candidati; screening, filtro e `patience` del Capitolo 5 agiscono su altri aspetti della ricerca, e la loro combinazione con la power iteration non è stata provata. È lo sviluppo naturale, discusso nelle conclusioni.

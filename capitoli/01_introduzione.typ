@@ -69,8 +69,10 @@ Il *Capitolo 2* introduce i concetti su cui si regge il lavoro: la formulazione 
 
 Il *Capitolo 3* descrive l'impianto sperimentale comune a tutto il resto: le tecnologie utilizzate, le baseline della libreria standard, i dataset analizzati, l'ambiente di esecuzione, i protocolli di K-fold e nested K-fold, le due modalità normale e sbilanciata e la valutazione dell'iperparametro $C$.
 
-Il *Capitolo 4* tratta la SVM a kernel fisso. Presenta la formulazione, i risultati della versione iniziale, i miglioramenti (regole di selezione e motore di ottimizzazione) e i risultati della versione migliorata contro le baseline.
+Il *Capitolo 4* tratta la SVM a kernel fisso. Presenta la formulazione, i risultati della versione iniziale, i miglioramenti (regole di selezione e motore di ottimizzazione) e i risultati della versione migliorata contro le baseline, e infine la power iteration come accelerazione della ricerca dei candidati: il funzionamento, la scelta dell'ordine e i risultati.
 
-Il *Capitolo 5* tratta la SVM a kernel variabile. Confronta due formulazioni possibili, ne sceglie una come nuova baseline, riporta i risultati della versione iniziale e le tecniche introdotte per migliorarla, che agiscono prima, durante e dopo la ricerca, e infine i risultati della versione migliorata.
+Il *Capitolo 5* tratta la SVM a kernel variabile. Confronta due formulazioni possibili, ne sceglie una come nuova baseline, riporta i risultati della versione iniziale e le tecniche introdotte per migliorarla, che agiscono prima, durante e dopo la ricerca, e infine i risultati della versione migliorata. Chiude con l'estensione della power iteration al kernel variabile.
 
-Il *Capitolo 6* presenta la power iteration come accelerazione della ricerca dei candidati: il funzionamento a grado 2 e a grado superiore, l'algoritmo e i risultati sul kernel fisso e su quello variabile.
+Il *Capitolo 6* riassume il confronto della SVM con le `SVC` e con altri classificatori.
+
+Il *Capitolo 7* raccoglie le conclusioni.
