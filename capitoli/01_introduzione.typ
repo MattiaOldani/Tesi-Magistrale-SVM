@@ -46,12 +46,14 @@ Lo stesso schema è declinato in due paradigmi distinti, trattati separatamente 
 - nel *kernel fisso* il grado $d$ del polinomio è stabilito a priori e i candidati sono i monomi di quel grado;
 - nel *kernel variabile* il grado non è fissato: il pool di ogni fase è costruito a partire dalle colonne selezionate nella fase precedente, e il grado cresce finché la selezione trova colonne utili.
 
-Per il secondo paradigma la ricerca senza limiti costituisce la nuova baseline, rispetto alla quale sono misurate le tecniche introdotte per contenerne il costo. Su entrambi i paradigmi la scansione dell'intero pool a ogni iterazione è il collo di bottiglia. Per questo viene sviluppata e validata la *power iteration*, che individua le direzioni dominanti del gradiente senza costruire il pool completo e restringe la valutazione a una lista ridotta di candidati.
+Per il secondo paradigma la ricerca senza limiti costituisce la nuova baseline, rispetto alla quale sono misurate le tecniche introdotte per contenerne il costo. Su entrambi i paradigmi la scansione dell'intero pool a ogni iterazione è il collo di bottiglia. Per questo viene sviluppata e validata la *power iteration*, che individua le direzioni dominanti del gradiente senza costruire il pool completo e restringe la valutazione a una lista ridotta di candidati, insieme a una serie di interventi sul solver; nessuno di questi tentativi è entrato nelle macchine definitive, e il motivo è parte dei risultati.
 
-Il confronto avviene con tre baseline della libreria scikit-learn:
+Il confronto principale avviene con tre baseline della libreria scikit-learn:
 + `SVC_KT`, la SVC con kernel trick;
 + `SVC_L`, la SVC lineare sulle stesse colonne esplicite scelte dalla nostra SVM, che isola l'effetto del solo solver duale rispetto a quello primale;
 + `SVC_A`, la SVC con approssimazione del kernel tramite Tensor Sketch.
+
+Nel confronto finale si aggiungono tre classificatori di riferimento che lavorano in spazi di feature diversi: la SVC con kernel gaussiano, la Random Forest e XGBoost.
 
 La metrica di riferimento è il coefficiente di correlazione di Matthews (MCC), scelto perché resta informativo anche sui dataset sbilanciati. Ogni metodo è valutato con il proprio valore di $C$ migliore, e ogni dataset è affrontato in due varianti, una *normale* e una *sbilanciata* con pesi per classe. Le modifiche interne alla macchina sono provate con una K-fold, i confronti finali contro le baseline con una nested K-fold, così che la stima riportata non sia contaminata dalla scelta degli iperparametri.
 
@@ -61,7 +63,7 @@ Le domande a cui la tesi risponde con dati quantitativi sono quattro:
 + nel kernel variabile, la ricerca del grado migliore è praticabile, e quali tecniche ne riducono il costo senza perdere qualità?
 + la power iteration accelera la ricerca dei candidati, e quale qualità cede in cambio?
 
-// TODO: quando esisterà il capitolo di conclusioni, aggiungere qui il rimando alla verifica di queste domande.
+Le risposte sono raccolte nel Capitolo 8.
 
 == Struttura della tesi
 
@@ -69,10 +71,12 @@ Il *Capitolo 2* introduce i concetti su cui si regge il lavoro: la formulazione 
 
 Il *Capitolo 3* descrive l'impianto sperimentale comune a tutto il resto: le tecnologie utilizzate, le baseline della libreria standard, i dataset analizzati, l'ambiente di esecuzione, i protocolli di K-fold e nested K-fold, le due modalità normale e sbilanciata e la valutazione dell'iperparametro $C$.
 
-Il *Capitolo 4* tratta la SVM a kernel fisso. Presenta la formulazione, i risultati della versione iniziale, i miglioramenti (regole di selezione e motore di ottimizzazione) e i risultati della versione migliorata contro le baseline, e infine la power iteration come accelerazione della ricerca dei candidati: il funzionamento, la scelta dell'ordine e i risultati.
+Il *Capitolo 4* tratta la SVM a kernel fisso. Presenta la formulazione, i risultati della versione iniziale, i miglioramenti (regole di selezione e motore di ottimizzazione) e i risultati della versione migliorata contro le baseline.
 
-Il *Capitolo 5* tratta la SVM a kernel variabile. Confronta due formulazioni possibili, ne sceglie una come nuova baseline, riporta i risultati della versione iniziale e le tecniche introdotte per migliorarla, che agiscono prima, durante e dopo la ricerca, e infine i risultati della versione migliorata. Chiude con l'estensione della power iteration al kernel variabile.
+Il *Capitolo 5* tratta la SVM a kernel variabile. Confronta due formulazioni possibili, ne sceglie una come nuova baseline, riporta i risultati della versione iniziale e le tecniche introdotte per migliorarla, che agiscono prima, durante e dopo la ricerca, e infine i risultati della versione migliorata.
 
-Il *Capitolo 6* riassume il confronto della SVM con le `SVC` e con altri classificatori.
+Le macchine dei Capitoli 4 e 5 sono quelle definitive. Il *Capitolo 6* raccoglie i tentativi di accelerarle che non sono entrati nella versione finale: la power iteration, un approccio euristico alla ricerca dei candidati, a kernel fisso e variabile; il profiling del tempo di esecuzione; gli interventi sul motore Gurobi (parametri, limite sulle iterazioni, shrinking delle righe) e il successive halving nella ricerca di $C$.
 
-Il *Capitolo 7* raccoglie le conclusioni.
+Il *Capitolo 7* confronta le due macchine definitive con la SVC con kernel trick su tutti i dataset e con tre classificatori di riferimento: SVC con kernel gaussiano, Random Forest e XGBoost.
+
+Il *Capitolo 8* raccoglie le conclusioni, i limiti e gli sviluppi futuri.

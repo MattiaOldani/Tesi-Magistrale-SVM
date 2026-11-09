@@ -54,6 +54,8 @@ I dataset sono sei problemi di classificazione binaria, scelti per coprire dimen
 - `cancer`, `churn`, `german`, `ionosphere` e `sonar` sono usati nella linea a kernel fisso;
 - `churn` e `orange` sono usati invece nella linea a kernel variabile.
 
+Nel confronto finale del Capitolo 7 tutti e sei i dataset sono usati con entrambe le macchine.
+
 #align(center)[
   #table(
     columns: 6,
@@ -114,7 +116,7 @@ Per i confronti finali contro le baseline si usa quindi la *nested cross-validat
 + con le colonne e il $C$ scelti si esegue un unico fit del problema quadratico sull'intero insieme di addestramento esterno;
 + il modello è valutato una sola volta sul fold esterno di test.
 
-Di ogni metrica si riporta la media sui 5 fold esterni e la deviazione standard campionaria, con $n - 1 = 4$ al denominatore, perché i 5 fold sono un campione e non l'intera popolazione. La stessa definizione, con $n - 1$ al denominatore, vale per le deviazioni standard riportate sulle prove dirette, calcolate sui valori di $K$.
+Di ogni metrica si riporta la media sui 5 fold esterni e la deviazione standard campionaria, con $n - 1 = 4$ al denominatore, perché i 5 fold sono un campione e non l'intera popolazione. La stessa definizione, con $n - 1$ al denominatore, vale per le deviazioni standard riportate sulle prove dirette, calcolate sui valori di $K$, e per quella usata dentro l'algoritmo dalla regola di selezione `mean_and_std` (Capitolo 4), calcolata sui $K$ fold interni.
 
 === Modalità normale e sbilanciata
 

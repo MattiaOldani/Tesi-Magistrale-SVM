@@ -1,0 +1,103 @@
+
+== Profiling (53 base, modalita' normale, quota % del tempo di esecuzione)
+  fisso     cancer     2  tot/fold        9s  gurobi  70.4  modello  22.6  kernel   2.1  gradiente   2.7  altro   2.2
+  fisso     cancer     3  tot/fold       13s  gurobi  39.8  modello  19.5  kernel  24.5  gradiente  12.8  altro   3.4
+  fisso     cancer     4  tot/fold       87s  gurobi   8.7  modello   4.2  kernel  62.5  gradiente  22.8  altro   1.9
+  fisso     churn      2  tot/fold       41s  gurobi  76.5  modello  20.2  kernel   0.4  gradiente   2.1  altro   0.9
+  fisso     churn      3  tot/fold      134s  gurobi  78.5  modello  14.3  kernel   0.9  gradiente   4.6  altro   1.7
+  fisso     churn      4  tot/fold      368s  gurobi  83.1  modello   8.1  kernel   1.8  gradiente   5.7  altro   1.4
+  fisso     german     2  tot/fold       35s  gurobi  71.5  modello  19.2  kernel   0.6  gradiente   5.2  altro   3.5
+  fisso     german     3  tot/fold      549s  gurobi  87.2  modello   5.7  kernel   0.7  gradiente   4.5  altro   2.0
+  fisso     german     4  tot/fold     4349s  gurobi  92.2  modello   1.6  kernel   0.8  gradiente   4.7  altro   0.7
+  fisso     ionosphere 2  tot/fold        5s  gurobi  52.8  modello  32.9  kernel   2.4  gradiente   5.7  altro   6.1
+  fisso     ionosphere 3  tot/fold      150s  gurobi  66.4  modello  14.3  kernel   1.8  gradiente  11.8  altro   5.8
+  fisso     ionosphere 4  tot/fold     1440s  gurobi  58.4  modello   6.8  kernel   4.0  gradiente  26.9  altro   3.9
+  fisso     orange     2  tot/fold       83s  gurobi  80.8  modello  15.3  kernel   0.3  gradiente   2.5  altro   1.1
+  fisso     orange     3  tot/fold      422s  gurobi  89.0  modello   6.7  kernel   0.4  gradiente   2.7  altro   1.1
+  fisso     orange     4  tot/fold     1050s  gurobi  88.3  modello   4.3  kernel   1.4  gradiente   4.9  altro   1.0
+  fisso     sonar      2  tot/fold       37s  gurobi  68.4  modello  19.4  kernel   0.5  gradiente   4.9  altro   6.8
+  fisso     sonar      3  tot/fold     4298s  gurobi  86.6  modello   5.7  kernel   0.2  gradiente   5.4  altro   2.1
+  fisso     sonar      4  tot/fold     6250s  gurobi  32.6  modello   2.7  kernel   5.8  gradiente  51.4  altro   7.5
+  scritto img/06_profiling_fisso.svg
+  variabile cancer     -  tot/fold       13s  gurobi  52.2  modello  25.0  scaling_colonna  10.4  gradiente   5.5  altro   6.8
+  variabile churn      -  tot/fold      303s  gurobi  79.5  modello  11.7  scaling_colonna   2.8  gradiente   3.7  altro   2.3
+  variabile german     -  tot/fold      249s  gurobi  80.3  modello   8.9  scaling_colonna   4.1  gradiente   3.5  altro   3.1
+  variabile ionosphere -  tot/fold       26s  gurobi  52.2  modello  19.5  scaling_colonna  13.1  gradiente   6.4  altro   8.8
+  variabile orange     -  tot/fold      337s  gurobi  83.6  modello   9.9  scaling_colonna   2.0  gradiente   2.9  altro   1.7
+  variabile sonar      -  tot/fold       38s  gurobi  55.1  modello  16.3  scaling_colonna  12.3  gradiente   6.6  altro   9.8
+  scritto img/06_profiling_variabile.svg
+
+== Shrinking (53): base contro shrink, sommato su tutti i task di selezione
+  fisso     cancer     selezioni uguali 390/390  gurobi x0.94  totale x0.98  righe attive 43%  dMCC finale +0.0000
+  fisso     churn      selezioni uguali 307/390  gurobi x1.25  totale x1.16  righe attive 45%  dMCC finale +0.0018
+  fisso     german     selezioni uguali 339/390  gurobi x0.78  totale x0.80  righe attive 52%  dMCC finale -0.0004
+  fisso     ionosphere selezioni uguali 343/390  gurobi x1.16  totale x1.01  righe attive 43%  dMCC finale +0.0066
+  fisso     orange     selezioni uguali 306/390  gurobi x1.06  totale x1.00  righe attive 72%  dMCC finale +0.0014
+  fisso     sonar      selezioni uguali 334/390  gurobi x1.01  totale x0.99  righe attive 68%  dMCC finale +0.0000
+  variabile cancer     selezioni uguali 130/130  gurobi x1.22  totale x1.05  righe attive 49%  dMCC finale +0.0000
+  variabile churn      selezioni uguali 87/130  gurobi x1.56  totale x1.34  righe attive 42%  dMCC finale +0.0026
+  variabile german     selezioni uguali 129/130  gurobi x0.73  totale x0.73  righe attive 67%  dMCC finale +0.0000
+  variabile ionosphere selezioni uguali 130/130  gurobi x0.94  totale x0.87  righe attive 71%  dMCC finale +0.0000
+  variabile orange     selezioni uguali 122/130  gurobi x1.03  totale x0.94  righe attive 73%  dMCC finale +0.0000
+  variabile sonar      selezioni uguali 130/130  gurobi x0.87  totale x0.85  righe attive 68%  dMCC finale +0.0000
+  scritto img/06_shrinking_righe_attive.svg
+
+== Successive halving simulato (eta = 2) su 53 base
+  fisso     b0= 1  stesso C 36/180 (20%)  accelerazione ricerca x13.47  MCC interno perso medio 0.0335 max 0.199  celle con perdita > 0.01: 109/180
+  fisso     b0= 2  stesso C 48/180 (27%)  accelerazione ricerca x12.93  MCC interno perso medio 0.0289 max 0.198  celle con perdita > 0.01: 97/180
+  fisso     b0= 5  stesso C 73/180 (41%)  accelerazione ricerca x10.80  MCC interno perso medio 0.0248 max 0.198  celle con perdita > 0.01: 79/180
+  fisso     b0=10  stesso C 97/180 (54%)  accelerazione ricerca x8.74  MCC interno perso medio 0.0193 max 0.188  celle con perdita > 0.01: 56/180
+  variabile b0= 1  stesso C 12/60 (20%)  accelerazione ricerca x8.00  MCC interno perso medio 0.0532 max 0.217  celle con perdita > 0.01: 40/60
+  variabile b0= 2  stesso C 16/60 (27%)  accelerazione ricerca x6.57  MCC interno perso medio 0.0411 max 0.194  celle con perdita > 0.01: 38/60
+  variabile b0= 5  stesso C 18/60 (30%)  accelerazione ricerca x4.92  MCC interno perso medio 0.0338 max 0.154  celle con perdita > 0.01: 36/60
+  variabile b0=10  stesso C 32/60 (53%)  accelerazione ricerca x3.40  MCC interno perso medio 0.0205 max 0.139  celle con perdita > 0.01: 25/60
+  scritto img/06_successive_halving.svg
+
+== Confronto finale (MCC media/std sui 5 fold esterni, tempo medio per fold in s)
+  cancer     normale     fisso2 0.948±0.031 (9s)  kt2 0.725±0.082 (1s)  fisso3 0.925±0.054 (13s)  kt3 0.899±0.038 (1s)  fisso4 0.883±0.049 (87s)  kt4 0.603±0.084 (1s)  var 0.932±0.055 (13s)  SVC_RBF 0.936±0.047 (3s)  RF 0.914±0.050 (92s)  XGB 0.921±0.054 (8s)
+  cancer     sbilanciata fisso2 0.940±0.049 (11s)  kt2 0.685±0.043 (1s)  fisso3 0.925±0.044 (13s)  kt3 0.925±0.012 (1s)  fisso4 0.888±0.035 (88s)  kt4 0.609±0.080 (1s)  var 0.933±0.045 (14s)  SVC_RBF 0.940±0.051 (3s)  RF 0.896±0.025 (96s)  XGB 0.933±0.045 (8s)
+  churn      normale     fisso2 0.625±0.007 (41s)  kt2 0.790±0.026 (35s)  fisso3 0.791±0.026 (134s)  kt3 0.844±0.017 (53s)  fisso4 0.802±0.025 (368s)  kt4 0.829±0.037 (74s)  var 0.796±0.040 (303s)  SVC_RBF 0.843±0.029 (30s)  RF 0.830±0.013 (114s)  XGB 0.850±0.022 (6s)
+  churn      sbilanciata fisso2 0.608±0.026 (48s)  kt2 0.741±0.022 (41s)  fisso3 0.781±0.026 (155s)  kt3 0.827±0.045 (57s)  fisso4 0.767±0.034 (402s)  kt4 0.826±0.029 (78s)  var 0.842±0.034 (661s)  SVC_RBF 0.835±0.025 (50s)  RF 0.863±0.033 (117s)  XGB 0.870±0.032 (7s)
+  german     normale     fisso2 0.386±0.096 (35s)  kt2 0.230±0.076 (50s)  fisso3 0.259±0.066 (549s)  kt3 0.318±0.062 (3s)  fisso4 0.184±0.048 (4349s)  kt4 0.224±0.038 (3s)  var 0.299±0.055 (249s)  SVC_RBF 0.438±0.075 (8s)  RF 0.391±0.074 (80s)  XGB 0.401±0.045 (4s)
+  german     sbilanciata fisso2 0.380±0.048 (29s)  kt2 0.261±0.078 (50s)  fisso3 0.285±0.108 (544s)  kt3 0.320±0.081 (3s)  fisso4 0.174±0.075 (4242s)  kt4 0.225±0.038 (3s)  var 0.305±0.050 (288s)  SVC_RBF 0.425±0.060 (10s)  RF 0.408±0.053 (86s)  XGB 0.398±0.059 (4s)
+  ionosphere normale     fisso2 0.636±0.145 (5s)  kt2 0.788±0.096 (0s)  fisso3 0.642±0.113 (150s)  kt3 0.700±0.064 (0s)  fisso4 0.577±0.071 (1440s)  kt4 0.746±0.039 (0s)  var 0.687±0.083 (26s)  SVC_RBF 0.890±0.055 (2s)  RF 0.864±0.092 (81s)  XGB 0.864±0.071 (7s)
+  ionosphere sbilanciata fisso2 0.697±0.114 (6s)  kt2 0.793±0.060 (0s)  fisso3 0.701±0.080 (152s)  kt3 0.692±0.075 (0s)  fisso4 0.483±0.093 (1630s)  kt4 0.732±0.051 (0s)  var 0.700±0.131 (17s)  SVC_RBF 0.890±0.064 (2s)  RF 0.853±0.075 (84s)  XGB 0.846±0.079 (7s)
+  orange     normale     fisso2 0.362±0.054 (83s)  kt2 0.377±0.051 (488s)  fisso3 0.370±0.070 (422s)  kt3 0.573±0.062 (624s)  fisso4 0.327±0.042 (1050s)  kt4 0.331±0.031 (47s)  var 0.463±0.068 (337s)  SVC_RBF 0.587±0.057 (54s)  RF 0.661±0.038 (215s)  XGB 0.676±0.030 (12s)
+  orange     sbilanciata fisso2 0.441±0.017 (115s)  kt2 0.432±0.033 (489s)  fisso3 0.413±0.024 (440s)  kt3 0.455±0.031 (639s)  fisso4 0.332±0.035 (1897s)  kt4 0.277±0.022 (47s)  var 0.525±0.024 (235s)  SVC_RBF 0.519±0.030 (77s)  RF 0.659±0.015 (190s)  XGB 0.646±0.027 (13s)
+  sonar      normale     fisso2 0.615±0.077 (37s)  kt2 0.526±0.124 (0s)  fisso3 0.545±0.117 (4298s)  kt3 0.736±0.123 (0s)  fisso4 0.399±0.124 (6250s)  kt4 0.450±0.121 (0s)  var 0.642±0.095 (38s)  SVC_RBF 0.696±0.095 (2s)  RF 0.699±0.117 (77s)  XGB 0.721±0.150 (8s)
+  sonar      sbilanciata fisso2 0.643±0.173 (36s)  kt2 0.523±0.111 (0s)  fisso3 0.496±0.132 (4517s)  kt3 0.736±0.123 (0s)  fisso4 0.460±0.166 (6096s)  kt4 0.450±0.121 (0s)  var 0.596±0.100 (41s)  SVC_RBF 0.686±0.083 (2s)  RF 0.693±0.182 (82s)  XGB 0.721±0.129 (8s)
+
+-- Riassunto
+  36 righe: vittorie SVC_KT 12, SVM fisso 6, SVM variabile 18
+  testa a testa con SVC_KT stesso grado: fisso 14/36, variabile 24/36
+  tempo SVM/SVC_KT mediano: fisso x29, variabile x15
+  MCC medio su 36 righe: SVC_KT 0.589, fisso 0.575, variabile 0.643
+  per cella (12): migliore SVM (fisso qualsiasi grado o variabile) contro gli altri
+    cancer     normale     SVM 0.948 (fisso g2)  SVC_KT 0.899 (g3)  SVC_RBF 0.936  RF 0.914  XGB 0.921  migliore altro: SVC_RBF (-0.011)
+    cancer     sbilanciata SVM 0.940 (fisso g2)  SVC_KT 0.925 (g3)  SVC_RBF 0.940  RF 0.896  XGB 0.933  migliore altro: SVC_RBF (+0.000)
+    churn      normale     SVM 0.802 (fisso g4)  SVC_KT 0.844 (g3)  SVC_RBF 0.843  RF 0.830  XGB 0.850  migliore altro: XGB (+0.047)
+    churn      sbilanciata SVM 0.842 (variabile)  SVC_KT 0.827 (g3)  SVC_RBF 0.835  RF 0.863  XGB 0.870  migliore altro: XGB (+0.028)
+    german     normale     SVM 0.386 (fisso g2)  SVC_KT 0.318 (g3)  SVC_RBF 0.438  RF 0.391  XGB 0.401  migliore altro: SVC_RBF (+0.053)
+    german     sbilanciata SVM 0.380 (fisso g2)  SVC_KT 0.320 (g3)  SVC_RBF 0.425  RF 0.408  XGB 0.398  migliore altro: SVC_RBF (+0.045)
+    ionosphere normale     SVM 0.687 (variabile)  SVC_KT 0.788 (g2)  SVC_RBF 0.890  RF 0.864  XGB 0.864  migliore altro: SVC_RBF (+0.203)
+    ionosphere sbilanciata SVM 0.701 (fisso g3)  SVC_KT 0.793 (g2)  SVC_RBF 0.890  RF 0.853  XGB 0.846  migliore altro: SVC_RBF (+0.189)
+    orange     normale     SVM 0.463 (variabile)  SVC_KT 0.573 (g3)  SVC_RBF 0.587  RF 0.661  XGB 0.676  migliore altro: XGB (+0.213)
+    orange     sbilanciata SVM 0.525 (variabile)  SVC_KT 0.455 (g3)  SVC_RBF 0.519  RF 0.659  XGB 0.646  migliore altro: RF (+0.134)
+    sonar      normale     SVM 0.642 (variabile)  SVC_KT 0.736 (g3)  SVC_RBF 0.696  RF 0.699  XGB 0.721  migliore altro: XGB (+0.079)
+    sonar      sbilanciata SVM 0.643 (fisso g2)  SVC_KT 0.736 (g3)  SVC_RBF 0.686  RF 0.693  XGB 0.721  migliore altro: XGB (+0.078)
+  SVM migliore batte SVC_RBF in 3/12 celle, scarto medio SVC_RBF-SVM +0.061
+  SVM migliore batte RF in 2/12 celle, scarto medio RF-SVM +0.064
+  SVM migliore batte XGB in 2/12 celle, scarto medio XGB-SVM +0.074
+  scarto medio del migliore dei tre altri sulla migliore SVM: +0.088
+  scritto img/07_confronto_cancer_normale.svg
+  scritto img/07_confronto_cancer_sbilanciata.svg
+  scritto img/07_confronto_churn_normale.svg
+  scritto img/07_confronto_churn_sbilanciata.svg
+  scritto img/07_confronto_german_normale.svg
+  scritto img/07_confronto_german_sbilanciata.svg
+  scritto img/07_confronto_ionosphere_normale.svg
+  scritto img/07_confronto_ionosphere_sbilanciata.svg
+  scritto img/07_confronto_orange_normale.svg
+  scritto img/07_confronto_orange_sbilanciata.svg
+  scritto img/07_confronto_sonar_normale.svg
+  scritto img/07_confronto_sonar_sbilanciata.svg
