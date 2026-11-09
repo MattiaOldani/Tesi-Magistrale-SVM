@@ -1,0 +1,66 @@
+Set parameter WLSAccessID
+Set parameter WLSSecret
+Set parameter LicenseID to value 2815102
+Academic license 2815102 - for non-commercial use only - registered to ma___@studenti.unimi.it
+Set parameter Threads to value 1
+fold=1 variant=normale algo=classic: prima=OK ora=OK mcc=0.4014
+Set parameter Threads to value 1
+fold=1 variant=normale algo=meta_exhaustive: prima=FALLITO ora=OK mcc=0.4734 <-- RECUPERATO
+Set parameter Threads to value 1
+fold=1 variant=sbilanciata algo=classic: prima=OK ora=OK mcc=0.4555
+Set parameter Threads to value 1
+fold=1 variant=sbilanciata algo=meta_exhaustive: prima=FALLITO ora=OK mcc=0.4347 <-- RECUPERATO
+Set parameter Threads to value 1
+fold=2 variant=normale algo=classic: prima=OK ora=OK mcc=0.4458
+Set parameter Threads to value 1
+fold=2 variant=normale algo=meta_exhaustive: prima=OK ora=OK mcc=0.5357
+Set parameter Threads to value 1
+fold=2 variant=sbilanciata algo=classic: prima=OK ora=OK mcc=0.4459
+Set parameter Threads to value 1
+fold=2 variant=sbilanciata algo=meta_exhaustive: prima=OK ora=OK mcc=0.4766
+Set parameter Threads to value 1
+fold=3 variant=normale algo=classic: prima=OK ora=OK mcc=0.3414
+Set parameter Threads to value 1
+fold=3 variant=normale algo=meta_exhaustive: prima=OK ora=OK mcc=0.3987
+Set parameter Threads to value 1
+fold=3 variant=sbilanciata algo=classic: prima=OK ora=OK mcc=0.4459
+Set parameter Threads to value 1
+fold=3 variant=sbilanciata algo=meta_exhaustive: prima=OK ora=OK mcc=0.4424
+Set parameter Threads to value 1
+fold=4 variant=normale algo=classic: prima=OK ora=OK mcc=0.3314
+Set parameter Threads to value 1
+fold=4 variant=normale algo=meta_exhaustive: prima=FALLITO ora=OK mcc=0.4535 <-- RECUPERATO
+Set parameter Threads to value 1
+fold=4 variant=sbilanciata algo=classic: prima=FALLITO ora=OK mcc=0.4446 <-- RECUPERATO
+Set parameter Threads to value 1
+fold=4 variant=sbilanciata algo=meta_exhaustive: prima=OK ora=OK mcc=0.5134
+Set parameter Threads to value 1
+fold=5 variant=normale algo=classic: prima=OK ora=OK mcc=0.3238
+Set parameter Threads to value 1
+fold=5 variant=normale algo=meta_exhaustive: prima=OK ora=OK mcc=0.4918
+Set parameter Threads to value 1
+fold=5 variant=sbilanciata algo=classic: prima=OK ora=OK mcc=0.4143
+Set parameter Threads to value 1
+fold=5 variant=sbilanciata algo=meta_exhaustive: prima=OK ora=OK mcc=0.4542
+fold=1 variant=normale algo=classic: prima=OK ora=OK mcc=0.4014
+fold=1 variant=normale algo=meta_exhaustive: prima=FALLITO ora=OK mcc=0.4734 <-- RECUPERATO
+fold=1 variant=sbilanciata algo=classic: prima=OK ora=OK mcc=0.4555
+fold=1 variant=sbilanciata algo=meta_exhaustive: prima=FALLITO ora=OK mcc=0.4347 <-- RECUPERATO
+fold=2 variant=normale algo=classic: prima=OK ora=OK mcc=0.4458
+fold=2 variant=normale algo=meta_exhaustive: prima=OK ora=OK mcc=0.5357
+fold=2 variant=sbilanciata algo=classic: prima=OK ora=OK mcc=0.4459
+fold=2 variant=sbilanciata algo=meta_exhaustive: prima=OK ora=OK mcc=0.4766
+fold=3 variant=normale algo=classic: prima=OK ora=OK mcc=0.3414
+fold=3 variant=normale algo=meta_exhaustive: prima=OK ora=OK mcc=0.3987
+fold=3 variant=sbilanciata algo=classic: prima=OK ora=OK mcc=0.4459
+fold=3 variant=sbilanciata algo=meta_exhaustive: prima=OK ora=OK mcc=0.4424
+fold=4 variant=normale algo=classic: prima=OK ora=OK mcc=0.3314
+fold=4 variant=normale algo=meta_exhaustive: prima=FALLITO ora=OK mcc=0.4535 <-- RECUPERATO
+fold=4 variant=sbilanciata algo=classic: prima=FALLITO ora=OK mcc=0.4446 <-- RECUPERATO
+fold=4 variant=sbilanciata algo=meta_exhaustive: prima=OK ora=OK mcc=0.5134
+fold=5 variant=normale algo=classic: prima=OK ora=OK mcc=0.3238
+fold=5 variant=normale algo=meta_exhaustive: prima=OK ora=OK mcc=0.4918
+fold=5 variant=sbilanciata algo=classic: prima=OK ora=OK mcc=0.4143
+fold=5 variant=sbilanciata algo=meta_exhaustive: prima=OK ora=OK mcc=0.4542
+
+scritto final_orange_motore_migliore.json

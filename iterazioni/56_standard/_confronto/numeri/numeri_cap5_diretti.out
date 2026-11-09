@@ -1,0 +1,139 @@
+screening ('correlation', 0.1)                     dMCC -0.184 acc  45.17 n 13/36
+screening ('correlation', 0.2)                     dMCC -0.145 acc  32.06 n 13/36
+screening ('correlation', 0.3)                     dMCC -0.141 acc  25.08 n 13/36
+screening ('correlation', 0.4)                     dMCC -0.110 acc  17.56 n 13/36
+screening ('correlation', 0.5)                     dMCC -0.096 acc  13.21 n 12/36
+screening ('correlation', 0.6)                     dMCC -0.045 acc   6.28 n 12/36
+screening ('correlation', 0.7)                     dMCC -0.038 acc   4.18 n 12/36
+screening ('correlation', 0.8)                     dMCC -0.012 acc   2.15 n 13/36
+screening ('correlation', 0.9)                     dMCC -0.005 acc   1.29 n 11/36
+screening ('redundancy', 0.1)                      dMCC -0.306 acc  94.68 n 13/36
+screening ('redundancy', 0.2)                      dMCC -0.300 acc  86.71 n 13/36
+screening ('redundancy', 0.3)                      dMCC -0.276 acc  74.13 n 13/36
+screening ('redundancy', 0.4)                      dMCC -0.214 acc  62.52 n 13/36
+screening ('redundancy', 0.5)                      dMCC -0.191 acc  42.96 n 13/36
+screening ('redundancy', 0.6)                      dMCC -0.175 acc  34.81 n 13/36
+screening ('redundancy', 0.7)                      dMCC -0.130 acc  18.74 n 13/36
+screening ('redundancy', 0.8)                      dMCC -0.098 acc  11.45 n 13/36
+screening ('redundancy', 0.9)                      dMCC -0.088 acc   8.76 n 13/36
+screening ('variance', 0.1)                        dMCC -0.210 acc  48.34 n 13/36
+screening ('variance', 0.2)                        dMCC -0.211 acc  44.53 n 13/36
+screening ('variance', 0.3)                        dMCC -0.199 acc  38.82 n 13/36
+screening ('variance', 0.4)                        dMCC -0.191 acc  30.86 n 13/36
+screening ('variance', 0.5)                        dMCC -0.178 acc  23.82 n 13/36
+screening ('variance', 0.6)                        dMCC -0.136 acc  15.57 n 13/36
+screening ('variance', 0.7)                        dMCC -0.129 acc  12.32 n 13/36
+screening ('variance', 0.8)                        dMCC -0.064 acc   5.19 n 12/36
+screening ('variance', 0.9)                        dMCC -0.016 acc   1.42 n 12/36
+filtro    (0.1,)                                   dMCC -0.012 acc   2.10 n 12/36
+filtro    (0.2,)                                   dMCC -0.060 acc   9.93 n 13/36
+filtro    (0.3,)                                   dMCC -0.089 acc  14.30 n 13/36
+filtro    (0.4,)                                   dMCC -0.147 acc  24.94 n 13/36
+filtro    (0.5,)                                   dMCC -0.153 acc  27.13 n 13/36
+filtro    (0.6,)                                   dMCC -0.158 acc  28.85 n 13/36
+filtro    (0.7,)                                   dMCC -0.169 acc  30.66 n 13/36
+filtro    (0.8,)                                   dMCC -0.170 acc  30.84 n 13/36
+filtro    (0.9,)                                   dMCC -0.170 acc  34.16 n 13/36
+stopping  ('gradiente_quasi_zero', 0.05)           dMCC -0.175 acc  45.85 n 13/36
+stopping  ('gradiente_quasi_zero', 0.1)            dMCC -0.176 acc  41.19 n 13/36
+stopping  ('gradiente_quasi_zero', 0.2)            dMCC -0.181 acc  52.56 n 13/36
+stopping  ('gradiente_quasi_zero', 0.3)            dMCC -0.184 acc  49.06 n 13/36
+stopping  ('gradiente_quasi_zero', 0.4)            dMCC -0.189 acc  55.62 n 13/36
+stopping  ('gradiente_quasi_zero', 0.5)            dMCC -0.192 acc  54.12 n 13/36
+stopping  ('miglioramento_minimo', 0.001)          dMCC -0.226 acc  47.57 n 13/36
+stopping  ('miglioramento_minimo', 0.002)          dMCC -0.235 acc  49.48 n 13/36
+stopping  ('miglioramento_minimo', 0.003)          dMCC -0.235 acc  46.92 n 13/36
+stopping  ('miglioramento_minimo', 0.004)          dMCC -0.235 acc  45.65 n 13/36
+stopping  ('miglioramento_minimo', 0.005)          dMCC -0.235 acc  49.84 n 13/36
+stopping  ('miglioramento_minimo', 0.01)           dMCC -0.237 acc  50.07 n 13/36
+stopping  ('miglioramento_minimo', 0.02)           dMCC -0.238 acc  47.64 n 13/36
+stopping  ('miglioramento_minimo', 0.03)           dMCC -0.239 acc  48.61 n 13/36
+stopping  ('miglioramento_minimo', 0.04)           dMCC -0.247 acc  50.70 n 13/36
+stopping  ('miglioramento_minimo', 0.05)           dMCC -0.293 acc  57.30 n 13/36
+stopping  ('patience', 1)                          dMCC -0.226 acc  46.80 n 13/36
+stopping  ('patience', 13)                         dMCC -0.063 acc  10.39 n 13/36
+stopping  ('patience', 2)                          dMCC -0.152 acc  37.95 n 13/36
+stopping  ('patience', 21)                         dMCC -0.045 acc   6.45 n 13/36
+stopping  ('patience', 3)                          dMCC -0.144 acc  34.83 n 13/36
+stopping  ('patience', 34)                         dMCC -0.024 acc   2.85 n 13/36
+stopping  ('patience', 5)                          dMCC -0.129 acc  28.25 n 13/36
+stopping  ('patience', 55)                         dMCC -0.003 acc   1.10 n 13/36
+stopping  ('patience', 8)                          dMCC -0.107 acc  19.19 n 13/36
+13_beam chiavi ['beam_width']
+13_beam   (1, 'churn', False)                                dMCC -0.241 acc  55.79 n 4 | MCC medio 0.587
+13_beam   (1, 'churn', True)                                 dMCC -0.199 acc  41.51 n 2 | MCC medio 0.606
+13_beam   (1, 'orange', False)                               dMCC -0.265 acc  18.95 n 3 | MCC medio 0.259
+13_beam   (1, 'orange', True)                                dMCC -0.157 acc  57.97 n 4 | MCC medio 0.374
+13_beam   (1,)                                               dMCC -0.214 acc  42.04 n 13 | MCC medio 0.456
+13_beam   (10, 'churn', False)                               dMCC -0.054 acc   7.30 n 4 | MCC medio 0.778
+13_beam   (10, 'churn', True)                                dMCC -0.098 acc   6.91 n 2 | MCC medio 0.753
+13_beam   (10, 'orange', False)                              dMCC -0.028 acc   3.12 n 3 | MCC medio 0.535
+13_beam   (10, 'orange', True)                               dMCC -0.014 acc   7.77 n 4 | MCC medio 0.508
+13_beam   (10,)                                              dMCC -0.042 acc   6.07 n 13 | MCC medio 0.637
+13_beam   (11, 'churn', False)                               dMCC -0.046 acc   6.58 n 4 | MCC medio 0.782
+13_beam   (11, 'churn', True)                                dMCC -0.080 acc   3.82 n 1 | MCC medio 0.753
+13_beam   (11, 'orange', False)                              dMCC -0.017 acc   1.98 n 3 | MCC medio 0.544
+13_beam   (11, 'orange', True)                               dMCC -0.015 acc   7.92 n 4 | MCC medio 0.510
+13_beam   (11,)                                              dMCC -0.031 acc   4.95 n 12 | MCC medio 0.631
+13_beam   (12, 'churn', False)                               dMCC -0.042 acc   6.23 n 4 | MCC medio 0.787
+13_beam   (12, 'churn', True)                                dMCC -0.063 acc   3.94 n 2 | MCC medio 0.758
+13_beam   (12, 'orange', False)                              dMCC -0.022 acc   2.45 n 3 | MCC medio 0.547
+13_beam   (12, 'orange', True)                               dMCC -0.012 acc   8.67 n 4 | MCC medio 0.518
+13_beam   (12,)                                              dMCC -0.031 acc   5.18 n 13 | MCC medio 0.650
+13_beam   (13, 'churn', False)                               dMCC -0.030 acc   5.29 n 4 | MCC medio 0.794
+13_beam   (13, 'churn', True)                                dMCC -0.060 acc   3.01 n 2 | MCC medio 0.756
+13_beam   (13, 'orange', False)                              dMCC -0.018 acc   1.45 n 3 | MCC medio 0.547
+13_beam   (13, 'orange', True)                               dMCC -0.008 acc   5.53 n 4 | MCC medio 0.519
+13_beam   (13,)                                              dMCC -0.025 acc   3.65 n 13 | MCC medio 0.627
+13_beam   (14, 'orange', False)                              dMCC -0.019 acc   1.56 n 3 | MCC medio 0.547
+13_beam   (14, 'orange', True)                               dMCC -0.001 acc   4.43 n 4 | MCC medio 0.521
+13_beam   (14,)                                              dMCC -0.009 acc   2.83 n 7 | MCC medio 0.534
+13_beam   (15, 'orange', False)                              dMCC -0.035 acc   1.61 n 3 | MCC medio 0.549
+13_beam   (15, 'orange', True)                               dMCC -0.001 acc   5.67 n 4 | MCC medio 0.523
+13_beam   (15,)                                              dMCC -0.016 acc   3.31 n 7 | MCC medio 0.536
+13_beam   (2, 'churn', False)                                dMCC -0.176 acc  41.06 n 4 | MCC medio 0.644
+13_beam   (2, 'churn', True)                                 dMCC -0.170 acc  37.61 n 2 | MCC medio 0.641
+13_beam   (2, 'orange', False)                               dMCC -0.190 acc  15.67 n 3 | MCC medio 0.354
+13_beam   (2, 'orange', True)                                dMCC -0.058 acc  42.58 n 4 | MCC medio 0.472
+13_beam   (2,)                                               dMCC -0.142 acc  32.80 n 13 | MCC medio 0.528
+13_beam   (3, 'churn', False)                                dMCC -0.145 acc  25.91 n 4 | MCC medio 0.648
+13_beam   (3, 'churn', True)                                 dMCC -0.151 acc  28.79 n 2 | MCC medio 0.690
+13_beam   (3, 'orange', False)                               dMCC -0.129 acc  13.80 n 3 | MCC medio 0.417
+13_beam   (3, 'orange', True)                                dMCC -0.016 acc  28.78 n 4 | MCC medio 0.506
+13_beam   (3,)                                               dMCC -0.103 acc  23.52 n 13 | MCC medio 0.565
+13_beam   (4, 'churn', False)                                dMCC -0.102 acc  23.54 n 4 | MCC medio 0.742
+13_beam   (4, 'churn', True)                                 dMCC -0.142 acc  20.33 n 2 | MCC medio 0.705
+13_beam   (4, 'orange', False)                               dMCC -0.109 acc  10.87 n 3 | MCC medio 0.442
+13_beam   (4, 'orange', True)                                dMCC -0.022 acc  24.58 n 4 | MCC medio 0.503
+13_beam   (4,)                                               dMCC -0.085 acc  19.51 n 13 | MCC medio 0.598
+13_beam   (5, 'churn', False)                                dMCC -0.070 acc  14.47 n 4 | MCC medio 0.758
+13_beam   (5, 'churn', True)                                 dMCC -0.140 acc  13.64 n 2 | MCC medio 0.710
+13_beam   (5, 'orange', False)                               dMCC -0.075 acc   6.55 n 3 | MCC medio 0.477
+13_beam   (5, 'orange', True)                                dMCC -0.027 acc  22.81 n 4 | MCC medio 0.502
+13_beam   (5,)                                               dMCC -0.069 acc  13.74 n 13 | MCC medio 0.612
+13_beam   (6, 'churn', False)                                dMCC -0.079 acc  15.93 n 4 | MCC medio 0.761
+13_beam   (6, 'churn', True)                                 dMCC -0.112 acc  10.84 n 2 | MCC medio 0.715
+13_beam   (6, 'orange', False)                               dMCC -0.089 acc   6.95 n 3 | MCC medio 0.486
+13_beam   (6, 'orange', True)                                dMCC -0.017 acc  20.29 n 4 | MCC medio 0.508
+13_beam   (6,)                                               dMCC -0.068 acc  13.36 n 13 | MCC medio 0.618
+13_beam   (7, 'churn', False)                                dMCC -0.076 acc  11.07 n 4 | MCC medio 0.764
+13_beam   (7, 'churn', True)                                 dMCC -0.123 acc   9.46 n 2 | MCC medio 0.721
+13_beam   (7, 'orange', False)                               dMCC -0.056 acc   4.61 n 3 | MCC medio 0.507
+13_beam   (7, 'orange', True)                                dMCC -0.016 acc  15.64 n 4 | MCC medio 0.509
+13_beam   (7,)                                               dMCC -0.060 acc   9.81 n 13 | MCC medio 0.625
+13_beam   (8, 'churn', False)                                dMCC -0.062 acc  10.58 n 3 | MCC medio 0.770
+13_beam   (8, 'churn', True)                                 dMCC -0.102 acc   5.77 n 2 | MCC medio 0.732
+13_beam   (8, 'orange', False)                               dMCC -0.024 acc   3.10 n 3 | MCC medio 0.526
+13_beam   (8, 'orange', True)                                dMCC -0.019 acc  11.42 n 4 | MCC medio 0.506
+13_beam   (8,)                                               dMCC -0.045 acc   7.22 n 12 | MCC medio 0.622
+13_beam   (9, 'churn', False)                                dMCC -0.046 acc   7.19 n 4 | MCC medio 0.781
+13_beam   (9, 'churn', True)                                 dMCC -0.069 acc   5.55 n 2 | MCC medio 0.748
+13_beam   (9, 'orange', False)                               dMCC -0.019 acc   2.68 n 3 | MCC medio 0.530
+13_beam   (9, 'orange', True)                                dMCC -0.007 acc   9.35 n 4 | MCC medio 0.514
+13_beam   (9,)                                               dMCC -0.031 acc   5.96 n 13 | MCC medio 0.630
+14_pca_agglomeration chiavi []
+14_pca_agglomeration ('churn', False)                                   dMCC -0.306 acc  52.21 n 192 | MCC medio 0.510
+14_pca_agglomeration ('churn', True)                                    dMCC -0.247 acc  40.95 n 94 | MCC medio 0.560
+14_pca_agglomeration ('orange', False)                                  dMCC -0.401 acc  38.40 n 168 | MCC medio 0.143
+14_pca_agglomeration ('orange', True)                                   dMCC -0.193 acc 152.24 n 224 | MCC medio 0.336
+14_pca_agglomeration ()                                                 dMCC -0.284 acc  66.62 n 678 | MCC medio 0.372

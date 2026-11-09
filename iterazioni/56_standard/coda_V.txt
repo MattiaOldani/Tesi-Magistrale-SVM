@@ -1,0 +1,19 @@
+# --- V. kernel variabile (cap. 5 e 6): baseline meta_exhaustive, macchina migliorata, PI
+RUN 15_exhaustive_churn execute.sh
+CP 15_exhaustive_churn/churn/exhaustive_churn.json 15_exhaustive_churn/churn/final_churn_motore_migliore.json
+RUN 13_meta_kernel_exhaustive_search execute.sh
+PY 13_meta_kernel_exhaustive_search/orange ../finalize_and_merge.py orange
+CP 13_meta_kernel_exhaustive_search/orange/exhaustive_orange.json 14_scelta_motore_fit/orange/exhaustive_orange.json
+CP 13_meta_kernel_exhaustive_search/orange/final_orange.json 14_scelta_motore_fit/orange/final_orange.json
+CP 13_meta_kernel_exhaustive_search/orange/svc_poly_scan_orange.json 14_scelta_motore_fit/orange/svc_poly_scan_orange.json
+PY 14_scelta_motore_fit/orange ../redo_final_fit.py
+RUN 14_scelta_motore_fit execute.sh
+CP 14_scelta_motore_fit/orange/final_orange_motore_migliore.json 15_exhaustive_churn/final_orange_motore_migliore.json
+CP 15_exhaustive_churn/churn/final_churn_motore_migliore.json 33_macchina_perfetta/churn/final_churn_motore_migliore.json
+CP 14_scelta_motore_fit/orange/final_orange_motore_migliore.json 33_macchina_perfetta/orange/final_orange_motore_migliore.json
+CP 15_exhaustive_churn/churn/final_churn_motore_migliore.json 40_validazione_PI/kernel_variabile/churn/final_churn_motore_migliore.json
+CP 14_scelta_motore_fit/orange/final_orange_motore_migliore.json 40_validazione_PI/kernel_variabile/orange/final_orange_motore_migliore.json
+RUN 33_macchina_perfetta execute.sh
+RUN 45_c_simmetrica_rifit execute.sh
+RUN 40_validazione_PI/kernel_variabile execute.sh
+RUN 46_pi_rifit_regola_simmetrica execute_variabile.sh

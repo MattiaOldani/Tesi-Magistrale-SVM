@@ -1,0 +1,9 @@
+# --- F. kernel fisso (cap. 4 e 6): scelta regola/lambda, motore, validazione finale, iniziale+finale, PI
+RUN 35_sistemazione_tesi/03_scelta_regola_lambda execute.sh
+RUN 35_sistemazione_tesi/04_scelta_motore execute.sh
+RUN 35_sistemazione_tesi/05_validazione_finale execute.sh
+RUN 44_kernel_fisso_iniziale_finale execute.sh
+RUN 40_validazione_PI/kernel_fisso execute.sh
+RUN 46_pi_rifit_regola_simmetrica execute_fisso.sh
+RUN 38_block_power_iteration/pipeline_grado2 execute.sh
+RUN 38_block_power_iteration/pipeline_grado34 execute.sh

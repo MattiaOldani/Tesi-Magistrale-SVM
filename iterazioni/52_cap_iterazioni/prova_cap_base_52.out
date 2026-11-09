@@ -1,0 +1,15 @@
+churn: 3150 righe, 13 feature, C = 1.0, K = 5
+Set parameter Username
+Set parameter LicenseID to value 2782741
+Academic license - for non-commercial use only - expires 2027-02-24
+CAP None: colonne   6 (prefisso uguale all'esatto   6) MCC finale 0.5589 max 0.5589 | iterazioni simplesso    63697 | tempo    4.1s | controlli esatti 0
+      solve esatto:   35, pivot medi   1819.9, mediana   570.0, max   8029
+CAP   50: colonne   6 (prefisso uguale all'esatto   1) MCC finale 0.5589 max 0.5589 | iterazioni simplesso    82448 | tempo    5.4s | controlli esatti 4
+      solve cap   :   30, pivot medi     50.0, mediana    50.0, max     50
+      solve esatto:   25, pivot medi   3237.9, mediana  1431.0, max   8029
+CAP   20: colonne   6 (prefisso uguale all'esatto   1) MCC finale 0.5589 max 0.5589 | iterazioni simplesso    89549 | tempo    6.0s | controlli esatti 5
+      solve cap   :   30, pivot medi     20.0, mediana    20.0, max     20
+      solve esatto:   30, pivot medi   2965.0, mediana  1396.5, max   8029
+CAP    5: colonne   6 (prefisso uguale all'esatto   1) MCC finale 0.5589 max 0.5589 | iterazioni simplesso    88292 | tempo    5.5s | controlli esatti 5
+      solve cap   :   30, pivot medi      5.0, mediana     5.0, max      5
+      solve esatto:   30, pivot medi   2938.1, mediana  2018.0, max   8029

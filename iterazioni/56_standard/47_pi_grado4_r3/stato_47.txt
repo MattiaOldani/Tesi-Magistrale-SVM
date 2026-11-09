@@ -1,0 +1,17 @@
+ricerca cancer rc=0
+ricerca churn rc=0
+Traceback (most recent call last):
+  File "/home/oldani/tesi/56_standard/47_pi_grado4_r3/unisci_47.py", line 27, in <module>
+    old["summary"] = m40.compute_summary(old["outer_folds"])
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/oldani/tesi/56_standard/40_validazione_PI/kernel_fisso/svm_40_kernel_fisso_pi.py", line 773, in compute_summary
+    for r in outer_results if not r[variant]["by_degree"][degree]["svm"]["failed"]
+                                  ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^
+KeyError: 2
+unione FALLITA
+FINITO
+cancer: grado 4 sostituito nel 40, tolti 1040 task di grado 4 dal ckpt 46
+churn: grado 4 sostituito nel 40, tolti 947 task di grado 4 dal ckpt 46
+rifit cancer rc=0
+rifit churn rc=0
+FINITO_B

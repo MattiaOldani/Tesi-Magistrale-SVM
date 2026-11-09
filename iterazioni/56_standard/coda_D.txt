@@ -1,0 +1,8 @@
+# --- D. kernel variabile, protocollo diretto (cap. 5 e 6): base, tecniche singole, scelta di r bipartita
+RUN 37_kernel_variabile execute.sh
+RUN 35_sistemazione_tesi/10_screening execute.sh
+RUN 35_sistemazione_tesi/11_filtro execute.sh
+RUN 35_sistemazione_tesi/12_stopping execute.sh
+RUN 35_sistemazione_tesi/13_beam execute.sh
+RUN 35_sistemazione_tesi/14_pca_agglomeration execute.sh
+RUN 38_block_power_iteration/pipeline_bipartito execute.sh

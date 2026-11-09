@@ -1,0 +1,12 @@
+churn iniziale g2: SVM 0.626±0.031 KT 0.741±0.022 L 0.614±0.027 A 0.739±0.016 col 20 scad 0/65 | fit SVM 0.232 L 3.1 | esec SVM 175 KT 41.1 A 746
+churn iniziale g3: SVM 0.795±0.032 KT 0.827±0.045 L 0.762±0.016 A 0.820±0.032 col 94 scad 0/65 | fit SVM 0.704 L 1.58 | esec SVM 1.71e+03 KT 57 A 1.14e+03
+churn iniziale g4: SVM 0.770±0.016 KT 0.826±0.029 L 0.739±0.030 A 0.816±0.033 col 136 scad 65/65 | fit SVM 1.04 L 2.12 | esec SVM 3.94e+03 KT 78.2 A 1.7e+03
+churn finale g2: SVM 0.608±0.026 KT 0.741±0.022 L 0.606±0.031 A 0.725±0.018 col 10 scad 0/65 | fit SVM 0.242 L 1.25 | esec SVM 76.2 KT 41.1 A 993
+churn finale g3: SVM 0.781±0.026 KT 0.827±0.045 L 0.764±0.051 A 0.837±0.015 col 41 scad 0/65 | fit SVM 0.41 L 2.76 | esec SVM 272 KT 57 A 1.13e+03
+churn finale g4: SVM 0.767±0.034 KT 0.826±0.029 L 0.742±0.042 A 0.816±0.024 col 61 scad 0/65 | fit SVM 0.486 L 2.12 | esec SVM 638 KT 78.2 A 1.54e+03
+cancer iniziale g2: SVM 0.933±0.028 KT 0.725±0.082 L 0.929±0.024 A 0.719±0.087 col 56 scad 0/65 | fit SVM 0.138 L 0.00671 | esec SVM 233 KT 1.09 A 133
+cancer iniziale g3: SVM 0.891±0.033 KT 0.899±0.038 L 0.898±0.036 A 0.899±0.031 col 106 scad 0/65 | fit SVM 0.214 L 0.0111 | esec SVM 861 KT 0.853 A 48.5
+cancer iniziale g4: SVM 0.809±0.046 KT 0.603±0.084 L 0.797±0.031 A 0.592±0.066 col 179 scad 41/65 | fit SVM 0.267 L 0.0313 | esec SVM 3.75e+03 KT 1.12 A 180
+cancer finale g2: SVM 0.948±0.031 KT 0.725±0.082 L 0.936±0.048 A 0.715±0.070 col 13 scad 0/65 | fit SVM 0.131 L 0.00517 | esec SVM 11.8 KT 1.09 A 262
+cancer finale g3: SVM 0.925±0.054 KT 0.899±0.038 L 0.937±0.060 A 0.908±0.052 col 15 scad 0/65 | fit SVM 0.13 L 0.00734 | esec SVM 29.1 KT 0.853 A 157
+cancer finale g4: SVM 0.883±0.049 KT 0.603±0.084 L 0.910±0.038 A 0.557±0.052 col 26 scad 0/65 | fit SVM 0.154 L 0.0339 | esec SVM 219 KT 1.12 A 470

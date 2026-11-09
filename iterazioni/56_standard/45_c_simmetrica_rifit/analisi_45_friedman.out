@@ -1,0 +1,3 @@
+screening {'livelli': [0.7, 0.8, 0.9], 'n_blocchi': 80, 'friedman': 5.090277777777853, 'p': 0.07846215370256282, 'rango_medio': [2.1938, 1.925, 1.8812], 'CD_nemenyi': 0.3705716003213985, 'indistinguibili_dal_migliore': [0.7, 0.8, 0.9], 'mcc_medio': [0.6515, 0.6569, 0.6583]}
+filtro {'livelli': [0.1, 0.2], 'n_blocchi': 120, 'test': 'wilcoxon', 'statistica': 2583.0, 'p': 0.06779564820092157, 'rango_medio': [1.4292, 1.5708], 'mcc_medio': [0.6598, 0.6514], 'n_vittorie': [65, 48]}
+patience {'livelli': [34, 55], 'n_blocchi': 120, 'test': 'wilcoxon', 'statistica': 283.0, 'p': 0.03512729562676805, 'rango_medio': [1.5667, 1.4333], 'mcc_medio': [0.6546, 0.6566], 'n_vittorie': [13, 29]}

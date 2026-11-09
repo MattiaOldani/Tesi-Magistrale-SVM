@@ -1,0 +1,19 @@
+[2026-11-05 13:54:25] INIZIO (N_JOBS=10) | 1 RUN 35_sistemazione_tesi/03_scelta_regola_lambda execute.sh 
+[2026-11-05 21:01:26] OK | 1 RUN 35_sistemazione_tesi/03_scelta_regola_lambda execute.sh 
+[2026-11-05 21:01:26] INIZIO (N_JOBS=10) | 2 RUN 35_sistemazione_tesi/04_scelta_motore execute.sh 
+[2026-11-05 22:24:01] OK | 2 RUN 35_sistemazione_tesi/04_scelta_motore execute.sh 
+[2026-11-05 22:24:01] INIZIO (N_JOBS=10) | 3 RUN 35_sistemazione_tesi/05_validazione_finale execute.sh 
+[2026-11-06 12:23:59] OK | 3 RUN 35_sistemazione_tesi/05_validazione_finale execute.sh 
+[2026-11-06 12:23:59] INIZIO (N_JOBS=10) | 4 RUN 44_kernel_fisso_iniziale_finale execute.sh 
+[2026-11-07 01:04:47] INTERROTTO a mano (N_JOBS 10->20, ripresa da checkpoint) | 4 RUN 44_kernel_fisso_iniziale_finale execute.sh
+[2026-11-07 01:04:47] INIZIO (N_JOBS=20) | 4 RUN 44_kernel_fisso_iniziale_finale execute.sh 
+[2026-11-07 07:08:21] OK | 4 RUN 44_kernel_fisso_iniziale_finale execute.sh 
+[2026-11-07 07:08:21] INIZIO (N_JOBS=20) | 5 RUN 40_validazione_PI/kernel_fisso execute.sh 
+[2026-11-07 13:34:53] ERRORE rc=99 | 5 RUN 40_validazione_PI/kernel_fisso execute.sh 
+[2026-11-07 13:34:53] INIZIO (N_JOBS=20) | 6 RUN 46_pi_rifit_regola_simmetrica execute_fisso.sh 
+[2026-11-07 14:18:18] OK | 6 RUN 46_pi_rifit_regola_simmetrica execute_fisso.sh 
+[2026-11-07 14:18:18] INIZIO (N_JOBS=20) | 7 RUN 38_block_power_iteration/pipeline_grado2 execute.sh 
+[2026-11-07 14:21:48] OK | 7 RUN 38_block_power_iteration/pipeline_grado2 execute.sh 
+[2026-11-07 14:21:48] INIZIO (N_JOBS=20) | 8 RUN 38_block_power_iteration/pipeline_grado34 execute.sh 
+[2026-11-07 18:01:08] OK | 8 RUN 38_block_power_iteration/pipeline_grado34 execute.sh 
+[2026-11-07 18:01:08] CODA FINITA

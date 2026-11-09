@@ -1,0 +1,11 @@
+== 1. deviazione standard con ddof=1: OK
+== 2. tempo completo (total_wall_time da full_start): OK
+   c_selection = "MCC medio interno massimo, uguale per SVM e baseline (a parita' il C piu' piccolo)": 4 file
+== 3. regola di C (MCC interno medio massimo): OK
+== 4. fold esterni e interni: OK
+   class_weight='balanced'-equivalente: 1 usi
+   class_weight=class_weight: 24 usi
+   class_weight=class_weights(train_labels: 24 usi
+== 5. pesi per classe: OK
+
+ESITO: tutto coerente

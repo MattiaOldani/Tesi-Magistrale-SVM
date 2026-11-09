@@ -1,0 +1,28 @@
+
+##### churn  audit {'n_confronti': 30, 'max_abs_diff_mcc': 0.0, 'n_diff_oltre_1e-6': 0}  celle con C cambiato 23/30
+norma g2: SVM_PI 0.625±0.010 SVM_EX 0.625±0.007 SVC_KT 0.790±0.026 SVC_L 0.620±0.016 SVC_A 0.787±0.033
+     colonne PI 8.6 EX 11.4 | esec PI 64 EX 72 KT 35 A 842 | fit PI 0.20 L 1.571 | griglia PI scaduti 0/65 falliti 0 | vinc. PI vs EX [2, 2, 1]
+norma g3: SVM_PI 0.807±0.044 SVM_EX 0.791±0.026 SVC_KT 0.844±0.017 SVC_L 0.795±0.040 SVC_A 0.852±0.026
+     colonne PI 32.6 EX 37.8 | esec PI 189 EX 243 KT 53 A 950 | fit PI 0.22 L 1.069 | griglia PI scaduti 0/65 falliti 0 | vinc. PI vs EX [3, 2, 0]
+norma g4: SVM_PI 0.784±0.031 SVM_EX 0.802±0.025 SVC_KT 0.829±0.037 SVC_L 0.783±0.032 SVC_A 0.813±0.034
+     colonne PI 44.6 EX 69.4 | esec PI 280 EX 606 KT 74 A 1464 | fit PI 0.29 L 1.371 | griglia PI scaduti 0/65 falliti 1 | vinc. PI vs EX [2, 3, 0]
+sbila g2: SVM_PI 0.608±0.029 SVM_EX 0.608±0.026 SVC_KT 0.741±0.022 SVC_L 0.606±0.026 SVC_A 0.729±0.019
+     colonne PI 9.4 EX 10.0 | esec PI 67 EX 76 KT 41 A 882 | fit PI 0.16 L 1.030 | griglia PI scaduti 0/65 falliti 0 | vinc. PI vs EX [1, 2, 2]
+sbila g3: SVM_PI 0.734±0.033 SVM_EX 0.781±0.026 SVC_KT 0.827±0.045 SVC_L 0.734±0.037 SVC_A 0.825±0.033
+     colonne PI 29.4 EX 40.8 | esec PI 193 EX 272 KT 57 A 993 | fit PI 0.18 L 1.910 | griglia PI scaduti 0/65 falliti 4 | vinc. PI vs EX [0, 5, 0]
+sbila g4: SVM_PI 0.747±0.035 SVM_EX 0.767±0.034 SVC_KT 0.826±0.029 SVC_L 0.720±0.024 SVC_A 0.810±0.030
+     colonne PI 41.2 EX 61.2 | esec PI 293 EX 638 KT 78 A 1425 | fit PI 0.27 L 1.414 | griglia PI scaduti 0/65 falliti 1 | vinc. PI vs EX [1, 4, 0]
+
+##### cancer  audit {'n_confronti': 30, 'max_abs_diff_mcc': 0.0, 'n_diff_oltre_1e-6': 0}  celle con C cambiato 29/30
+norma g2: SVM_PI 0.925±0.051 SVM_EX 0.948±0.031 SVC_KT 0.725±0.082 SVC_L 0.944±0.026 SVC_A 0.677±0.056
+     colonne PI 3.6 EX 12.8 | esec PI 10 EX 12 KT 1 A 287 | fit PI 0.12 L 0.004 | griglia PI scaduti 0/65 falliti 0 | vinc. PI vs EX [0, 3, 2]
+norma g3: SVM_PI 0.910±0.043 SVM_EX 0.925±0.054 SVC_KT 0.899±0.038 SVC_L 0.918±0.031 SVC_A 0.893±0.042
+     colonne PI 9.6 EX 14.8 | esec PI 22 EX 29 KT 1 A 162 | fit PI 0.10 L 0.006 | griglia PI scaduti 0/65 falliti 0 | vinc. PI vs EX [2, 3, 0]
+norma g4: SVM_PI 0.898±0.043 SVM_EX 0.883±0.049 SVC_KT 0.603±0.084 SVC_L 0.910±0.047 SVC_A 0.558±0.119
+     colonne PI 8.4 EX 26.0 | esec PI 47 EX 219 KT 1 A 620 | fit PI 0.52 L 0.013 | griglia PI scaduti 0/65 falliti 0 | vinc. PI vs EX [2, 3, 0]
+sbila g2: SVM_PI 0.940±0.034 SVM_EX 0.940±0.049 SVC_KT 0.685±0.043 SVC_L 0.940±0.034 SVC_A 0.681±0.082
+     colonne PI 7.6 EX 14.6 | esec PI 11 EX 13 KT 1 A 317 | fit PI 0.10 L 0.004 | griglia PI scaduti 0/65 falliti 0 | vinc. PI vs EX [2, 2, 1]
+sbila g3: SVM_PI 0.940±0.034 SVM_EX 0.925±0.044 SVC_KT 0.925±0.012 SVC_L 0.944±0.035 SVC_A 0.910±0.049
+     colonne PI 7.4 EX 14.2 | esec PI 22 EX 30 KT 1 A 211 | fit PI 0.11 L 0.006 | griglia PI scaduti 0/65 falliti 0 | vinc. PI vs EX [3, 2, 0]
+sbila g4: SVM_PI 0.918±0.050 SVM_EX 0.888±0.035 SVC_KT 0.609±0.080 SVC_L 0.911±0.042 SVC_A 0.488±0.096
+     colonne PI 5.6 EX 14.4 | esec PI 44 EX 228 KT 1 A 678 | fit PI 0.11 L 0.014 | griglia PI scaduti 0/65 falliti 0 | vinc. PI vs EX [4, 1, 0]
