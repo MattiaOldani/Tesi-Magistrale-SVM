@@ -1,0 +1,288 @@
+
+cancer normale grado 2  (regole batch: scadute 0, fallite 0, ricostruzioni 0)
+  K=1        MCC 0.948±0.031  tempo      11.8s (x 1.00 vs K=1)  colonne    12.8
+  rel_0.05   MCC 0.933±0.043  tempo      11.5s (x 1.02 vs K=1)  colonne    12.6
+  rel_0.15   MCC 0.936±0.039  tempo      10.3s (x 1.14 vs K=1)  colonne    17.0
+  rel_0.25   MCC 0.936±0.039  tempo       9.9s (x 1.19 vs K=1)  colonne    17.6
+  fix_0.001  MCC 0.948±0.031  tempo      11.6s (x 1.02 vs K=1)  colonne    12.8
+  fix_0.003  MCC 0.929±0.053  tempo      10.4s (x 1.13 vs K=1)  colonne    14.8
+  fix_0.005  MCC 0.944±0.037  tempo       9.7s (x 1.22 vs K=1)  colonne    17.0
+
+cancer normale grado 3  (regole batch: scadute 0, fallite 0, ricostruzioni 0)
+  K=1        MCC 0.925±0.054  tempo      29.1s (x 1.00 vs K=1)  colonne    14.8
+  rel_0.05   MCC 0.929±0.046  tempo      25.6s (x 1.14 vs K=1)  colonne    26.8
+  rel_0.15   MCC 0.921±0.058  tempo      27.2s (x 1.07 vs K=1)  colonne    64.0
+  rel_0.25   MCC 0.929±0.028  tempo      27.9s (x 1.04 vs K=1)  colonne    52.0
+  fix_0.001  MCC 0.926±0.026  tempo      21.1s (x 1.38 vs K=1)  colonne    30.0
+  fix_0.003  MCC 0.930±0.037  tempo      20.6s (x 1.41 vs K=1)  colonne    50.8
+  fix_0.005  MCC 0.922±0.042  tempo      20.8s (x 1.40 vs K=1)  colonne    64.4
+
+cancer normale grado 4  (regole batch: scadute 0, fallite 0, ricostruzioni 0)
+  K=1        MCC 0.883±0.049  tempo     218.9s (x 1.00 vs K=1)  colonne    26.0
+  rel_0.05   MCC 0.908±0.032  tempo     312.8s (x 0.70 vs K=1)  colonne     7.6
+  rel_0.15   MCC 0.889±0.038  tempo     324.7s (x 0.67 vs K=1)  colonne     2.6
+  rel_0.25   MCC 0.881±0.046  tempo     349.8s (x 0.63 vs K=1)  colonne     6.6
+  fix_0.001  MCC 0.851±0.095  tempo     190.6s (x 1.15 vs K=1)  colonne    57.0
+  fix_0.003  MCC 0.874±0.055  tempo     233.7s (x 0.94 vs K=1)  colonne    97.6
+  fix_0.005  MCC 0.847±0.103  tempo     273.0s (x 0.80 vs K=1)  colonne   113.4
+
+cancer sbilanciata grado 2  (regole batch: scadute 0, fallite 0, ricostruzioni 0)
+  K=1        MCC 0.940±0.049  tempo      13.0s (x 1.00 vs K=1)  colonne    14.6
+  rel_0.05   MCC 0.928±0.068  tempo      12.2s (x 1.06 vs K=1)  colonne    15.2
+  rel_0.15   MCC 0.944±0.044  tempo      11.0s (x 1.18 vs K=1)  colonne    14.8
+  rel_0.25   MCC 0.948±0.057  tempo      10.1s (x 1.29 vs K=1)  colonne    20.2
+  fix_0.001  MCC 0.940±0.049  tempo      12.4s (x 1.05 vs K=1)  colonne    14.6
+  fix_0.003  MCC 0.929±0.033  tempo      11.3s (x 1.15 vs K=1)  colonne    15.0
+  fix_0.005  MCC 0.948±0.047  tempo      10.1s (x 1.28 vs K=1)  colonne    15.4
+
+cancer sbilanciata grado 3  (regole batch: scadute 0, fallite 0, ricostruzioni 0)
+  K=1        MCC 0.925±0.044  tempo      30.2s (x 1.00 vs K=1)  colonne    14.2
+  rel_0.05   MCC 0.922±0.048  tempo      26.2s (x 1.15 vs K=1)  colonne    23.0
+  rel_0.15   MCC 0.914±0.046  tempo      27.4s (x 1.10 vs K=1)  colonne    46.4
+  rel_0.25   MCC 0.918±0.038  tempo      28.6s (x 1.05 vs K=1)  colonne    97.6
+  fix_0.001  MCC 0.914±0.043  tempo      21.2s (x 1.42 vs K=1)  colonne    29.6
+  fix_0.003  MCC 0.926±0.039  tempo      20.6s (x 1.47 vs K=1)  colonne    44.4
+  fix_0.005  MCC 0.903±0.057  tempo      21.5s (x 1.40 vs K=1)  colonne    59.8
+
+cancer sbilanciata grado 4  (regole batch: scadute 0, fallite 0, ricostruzioni 0)
+  K=1        MCC 0.888±0.035  tempo     228.4s (x 1.00 vs K=1)  colonne    14.4
+  rel_0.05   MCC 0.891±0.062  tempo     379.0s (x 0.60 vs K=1)  colonne     6.4
+  rel_0.15   MCC 0.885±0.022  tempo     409.2s (x 0.56 vs K=1)  colonne     2.8
+  rel_0.25   MCC 0.889±0.055  tempo     451.3s (x 0.51 vs K=1)  colonne     7.0
+  fix_0.001  MCC 0.851±0.123  tempo     191.2s (x 1.19 vs K=1)  colonne    52.2
+  fix_0.003  MCC 0.870±0.084  tempo     218.3s (x 1.05 vs K=1)  colonne   104.0
+  fix_0.005  MCC 0.870±0.084  tempo     241.6s (x 0.95 vs K=1)  colonne   169.6
+
+ionosphere normale grado 2  (regole batch: scadute 0, fallite 0, ricostruzioni 0)
+  K=1        MCC 0.636±0.145  tempo      10.3s (x 1.00 vs K=1)  colonne    26.2
+  rel_0.05   MCC 0.674±0.112  tempo       9.1s (x 1.14 vs K=1)  colonne    24.0
+  rel_0.15   MCC 0.653±0.102  tempo       7.9s (x 1.31 vs K=1)  colonne    34.8
+  rel_0.25   MCC 0.701±0.104  tempo       7.2s (x 1.43 vs K=1)  colonne    32.8
+  fix_0.001  MCC 0.636±0.145  tempo       9.4s (x 1.10 vs K=1)  colonne    26.2
+  fix_0.003  MCC 0.683±0.094  tempo       8.0s (x 1.29 vs K=1)  colonne    27.8
+  fix_0.005  MCC 0.710±0.111  tempo       7.2s (x 1.43 vs K=1)  colonne    30.6
+
+ionosphere normale grado 3  (regole batch: scadute 0, fallite 0, ricostruzioni 0)
+  K=1        MCC 0.642±0.113  tempo     312.0s (x 1.00 vs K=1)  colonne   361.0
+  rel_0.05   MCC 0.706±0.105  tempo     143.8s (x 2.17 vs K=1)  colonne   435.2
+  rel_0.15   MCC 0.663±0.152  tempo      99.7s (x 3.13 vs K=1)  colonne   558.8
+  rel_0.25   MCC 0.660±0.144  tempo      89.0s (x 3.50 vs K=1)  colonne   721.8
+  fix_0.001  MCC 0.685±0.075  tempo      69.8s (x 4.47 vs K=1)  colonne   387.6
+  fix_0.003  MCC 0.691±0.047  tempo      53.0s (x 5.89 vs K=1)  colonne   474.6
+  fix_0.005  MCC 0.702±0.114  tempo      49.3s (x 6.33 vs K=1)  colonne   445.4
+
+ionosphere normale grado 4  (regole batch: scadute 18, fallite 0, ricostruzioni 0)
+  K=1        MCC 0.571±0.077  tempo    1709.5s (x 1.00 vs K=1)  colonne   141.0
+  rel_0.05   MCC 0.592±0.074  tempo    1687.7s (x 1.01 vs K=1)  colonne  1621.2
+  rel_0.15   MCC 0.589±0.048  tempo    1175.2s (x 1.45 vs K=1)  colonne  3032.6
+  rel_0.25   MCC 0.577±0.080  tempo    1177.3s (x 1.45 vs K=1)  colonne  3158.4
+  fix_0.001  MCC 0.568±0.079  tempo     584.1s (x 2.93 vs K=1)  colonne  2304.8
+  fix_0.003  MCC 0.509±0.062  tempo     548.7s (x 3.12 vs K=1)  colonne  2433.2
+  fix_0.005  MCC 0.549±0.090  tempo     604.7s (x 2.83 vs K=1)  colonne  2857.6
+
+ionosphere sbilanciata grado 2  (regole batch: scadute 0, fallite 0, ricostruzioni 0)
+  K=1        MCC 0.697±0.114  tempo      12.0s (x 1.00 vs K=1)  colonne    27.8
+  rel_0.05   MCC 0.716±0.126  tempo       9.3s (x 1.29 vs K=1)  colonne    25.4
+  rel_0.15   MCC 0.666±0.167  tempo       9.0s (x 1.34 vs K=1)  colonne    27.8
+  rel_0.25   MCC 0.670±0.158  tempo       7.5s (x 1.60 vs K=1)  colonne    27.2
+  fix_0.001  MCC 0.697±0.114  tempo      11.0s (x 1.10 vs K=1)  colonne    27.8
+  fix_0.003  MCC 0.637±0.120  tempo       9.1s (x 1.32 vs K=1)  colonne    21.2
+  fix_0.005  MCC 0.657±0.154  tempo       7.9s (x 1.52 vs K=1)  colonne    29.6
+
+ionosphere sbilanciata grado 3  (regole batch: scadute 0, fallite 0, ricostruzioni 0)
+  K=1        MCC 0.701±0.080  tempo     328.6s (x 1.00 vs K=1)  colonne   417.0
+  rel_0.05   MCC 0.675±0.139  tempo     166.8s (x 1.97 vs K=1)  colonne   435.4
+  rel_0.15   MCC 0.706±0.130  tempo     106.8s (x 3.08 vs K=1)  colonne   448.6
+  rel_0.25   MCC 0.695±0.148  tempo      88.8s (x 3.70 vs K=1)  colonne   734.2
+  fix_0.001  MCC 0.671±0.107  tempo      71.1s (x 4.62 vs K=1)  colonne   409.6
+  fix_0.003  MCC 0.660±0.152  tempo      51.6s (x 6.37 vs K=1)  colonne   480.0
+  fix_0.005  MCC 0.671±0.105  tempo      49.1s (x 6.69 vs K=1)  colonne   498.2
+
+ionosphere sbilanciata grado 4  (regole batch: scadute 16, fallite 0, ricostruzioni 0)
+  K=1        MCC 0.514±0.121  tempo    1896.3s (x 1.00 vs K=1)  colonne   150.8
+  rel_0.05   MCC 0.591±0.012  tempo    1623.9s (x 1.17 vs K=1)  colonne  1771.4
+  rel_0.15   MCC 0.558±0.068  tempo    1278.1s (x 1.48 vs K=1)  colonne  2329.4
+  rel_0.25   MCC 0.547±0.062  tempo    1128.3s (x 1.68 vs K=1)  colonne  3792.4
+  fix_0.001  MCC 0.578±0.050  tempo     572.4s (x 3.31 vs K=1)  colonne  1784.0
+  fix_0.003  MCC 0.562±0.085  tempo     514.4s (x 3.69 vs K=1)  colonne  2666.0
+  fix_0.005  MCC 0.543±0.073  tempo     593.8s (x 3.19 vs K=1)  colonne  2914.4
+
+churn normale grado 2  (regole batch: scadute 0, fallite 0, ricostruzioni 0)
+  K=1        MCC 0.625±0.007  tempo      71.9s (x 1.00 vs K=1)  colonne    11.4
+  rel_0.05   MCC 0.625±0.007  tempo      71.5s (x 1.01 vs K=1)  colonne    11.4
+  rel_0.15   MCC 0.622±0.003  tempo      75.2s (x 0.96 vs K=1)  colonne    12.8
+  rel_0.25   MCC 0.625±0.008  tempo      74.8s (x 0.96 vs K=1)  colonne    13.8
+  fix_0.001  MCC 0.625±0.007  tempo      74.0s (x 0.97 vs K=1)  colonne    11.4
+  fix_0.003  MCC 0.625±0.007  tempo      74.8s (x 0.96 vs K=1)  colonne    11.4
+  fix_0.005  MCC 0.625±0.007  tempo      75.5s (x 0.95 vs K=1)  colonne    11.4
+
+churn normale grado 3  (regole batch: scadute 20, fallite 0, ricostruzioni 41)
+  K=1        MCC 0.791±0.026  tempo     243.0s (x 1.00 vs K=1)  colonne    37.8
+  rel_0.05   MCC 0.794±0.013  tempo     248.4s (x 0.98 vs K=1)  colonne    40.4
+  rel_0.15   MCC 0.823±0.024  tempo     334.3s (x 0.73 vs K=1)  colonne    49.6
+  rel_0.25   MCC 0.812±0.018  tempo     372.3s (x 0.65 vs K=1)  colonne    60.2
+  fix_0.001  MCC 0.791±0.026  tempo     249.2s (x 0.97 vs K=1)  colonne    37.8
+  fix_0.003  MCC 0.814±0.029  tempo     246.7s (x 0.99 vs K=1)  colonne    48.2
+  fix_0.005  MCC 0.790±0.028  tempo     255.0s (x 0.95 vs K=1)  colonne    49.2
+
+churn normale grado 4  (regole batch: scadute 156, fallite 4, ricostruzioni 343)
+  K=1        MCC 0.802±0.025  tempo     606.0s (x 1.00 vs K=1)  colonne    69.4
+  rel_0.05   MCC 0.794±0.035  tempo     862.4s (x 0.70 vs K=1)  colonne    91.0
+  rel_0.15   MCC 0.797±0.022  tempo    1028.5s (x 0.59 vs K=1)  colonne   126.6
+  rel_0.25   MCC 0.822±0.026  tempo    1395.8s (x 0.43 vs K=1)  colonne   154.0
+  fix_0.001  MCC 0.781±0.028  tempo     778.5s (x 0.78 vs K=1)  colonne    76.0
+  fix_0.003  MCC 0.761±0.019  tempo    1110.0s (x 0.55 vs K=1)  colonne   101.6
+  fix_0.005  MCC 0.810±0.039  tempo    1176.6s (x 0.51 vs K=1)  colonne   115.2
+
+churn sbilanciata grado 2  (regole batch: scadute 0, fallite 0, ricostruzioni 0)
+  K=1        MCC 0.608±0.026  tempo      76.2s (x 1.00 vs K=1)  colonne    10.0
+  rel_0.05   MCC 0.608±0.026  tempo      77.6s (x 0.98 vs K=1)  colonne    10.0
+  rel_0.15   MCC 0.613±0.024  tempo      77.4s (x 0.98 vs K=1)  colonne    11.6
+  rel_0.25   MCC 0.615±0.022  tempo      74.1s (x 1.03 vs K=1)  colonne    14.2
+  fix_0.001  MCC 0.608±0.026  tempo      82.4s (x 0.93 vs K=1)  colonne    10.0
+  fix_0.003  MCC 0.608±0.026  tempo      86.7s (x 0.88 vs K=1)  colonne    10.0
+  fix_0.005  MCC 0.608±0.026  tempo      77.6s (x 0.98 vs K=1)  colonne    10.0
+
+churn sbilanciata grado 3  (regole batch: scadute 44, fallite 6, ricostruzioni 137)
+  K=1        MCC 0.781±0.026  tempo     272.3s (x 1.00 vs K=1)  colonne    40.8
+  rel_0.05   MCC 0.799±0.013  tempo     312.4s (x 0.87 vs K=1)  colonne    41.6
+  rel_0.15   MCC 0.788±0.034  tempo     422.4s (x 0.64 vs K=1)  colonne    51.2
+  rel_0.25   MCC 0.755±0.045  tempo     493.8s (x 0.55 vs K=1)  colonne    50.0
+  fix_0.001  MCC 0.781±0.026  tempo     285.8s (x 0.95 vs K=1)  colonne    40.8
+  fix_0.003  MCC 0.786±0.024  tempo     271.3s (x 1.00 vs K=1)  colonne    41.8
+  fix_0.005  MCC 0.794±0.019  tempo     285.1s (x 0.96 vs K=1)  colonne    44.0
+
+churn sbilanciata grado 4  (regole batch: scadute 212, fallite 2, ricostruzioni 415)
+  K=1        MCC 0.767±0.034  tempo     638.2s (x 1.00 vs K=1)  colonne    61.2
+  rel_0.05   MCC 0.769±0.028  tempo    1341.8s (x 0.48 vs K=1)  colonne    95.4
+  rel_0.15   MCC 0.773±0.049  tempo    1199.7s (x 0.53 vs K=1)  colonne   150.0
+  rel_0.25   MCC 0.783±0.013  tempo    1990.1s (x 0.32 vs K=1)  colonne   200.2
+  fix_0.001  MCC 0.754±0.026  tempo     937.5s (x 0.68 vs K=1)  colonne    80.2
+  fix_0.003  MCC 0.769±0.035  tempo    1133.7s (x 0.56 vs K=1)  colonne    98.4
+  fix_0.005  MCC 0.743±0.027  tempo    1476.2s (x 0.43 vs K=1)  colonne   115.2
+
+german normale grado 2  (regole batch: scadute 0, fallite 0, ricostruzioni 0)
+  K=1        MCC 0.386±0.096  tempo      57.2s (x 1.00 vs K=1)  colonne    36.6
+  rel_0.05   MCC 0.383±0.084  tempo      61.1s (x 0.94 vs K=1)  colonne    36.2
+  rel_0.15   MCC 0.401±0.079  tempo      44.0s (x 1.30 vs K=1)  colonne    36.2
+  rel_0.25   MCC 0.425±0.074  tempo      39.0s (x 1.47 vs K=1)  colonne    35.2
+  fix_0.001  MCC 0.386±0.096  tempo      60.6s (x 0.94 vs K=1)  colonne    36.6
+  fix_0.003  MCC 0.386±0.096  tempo      61.4s (x 0.93 vs K=1)  colonne    36.6
+  fix_0.005  MCC 0.386±0.076  tempo      43.3s (x 1.32 vs K=1)  colonne    38.8
+
+german normale grado 3  (regole batch: scadute 0, fallite 0, ricostruzioni 0)
+  K=1        MCC 0.259±0.066  tempo     994.2s (x 1.00 vs K=1)  colonne   234.6
+  rel_0.05   MCC 0.291±0.032  tempo     753.8s (x 1.32 vs K=1)  colonne   239.4
+  rel_0.15   MCC 0.249±0.042  tempo     542.3s (x 1.83 vs K=1)  colonne   253.6
+  rel_0.25   MCC 0.174±0.096  tempo     514.5s (x 1.93 vs K=1)  colonne   282.8
+  fix_0.001  MCC 0.239±0.034  tempo     579.2s (x 1.72 vs K=1)  colonne   268.8
+  fix_0.003  MCC 0.257±0.047  tempo     482.0s (x 2.06 vs K=1)  colonne   300.8
+  fix_0.005  MCC 0.265±0.047  tempo     443.8s (x 2.24 vs K=1)  colonne   295.8
+
+german normale grado 4  (regole batch: scadute 33, fallite 2, ricostruzioni 15)
+  K=1        MCC 0.166±0.119  tempo    5153.8s (x 1.00 vs K=1)  colonne   314.6
+  rel_0.05   MCC 0.130±0.030  tempo    4529.9s (x 1.14 vs K=1)  colonne   654.2
+  rel_0.15   MCC 0.191±0.053  tempo    4922.0s (x 1.05 vs K=1)  colonne  1224.4
+  rel_0.25   MCC 0.236±0.035  tempo    5022.0s (x 1.03 vs K=1)  colonne  1504.8
+  fix_0.001  MCC 0.181±0.045  tempo    2542.9s (x 2.03 vs K=1)  colonne  1157.8
+  fix_0.003  MCC 0.192±0.047  tempo    2991.8s (x 1.72 vs K=1)  colonne  1341.0
+  fix_0.005  MCC 0.190±0.037  tempo    3323.2s (x 1.55 vs K=1)  colonne  1480.4
+
+german sbilanciata grado 2  (regole batch: scadute 0, fallite 0, ricostruzioni 0)
+  K=1        MCC 0.380±0.048  tempo      51.4s (x 1.00 vs K=1)  colonne    30.2
+  rel_0.05   MCC 0.385±0.072  tempo      49.4s (x 1.04 vs K=1)  colonne    30.8
+  rel_0.15   MCC 0.373±0.081  tempo      40.2s (x 1.28 vs K=1)  colonne    32.8
+  rel_0.25   MCC 0.355±0.098  tempo      36.2s (x 1.42 vs K=1)  colonne    38.4
+  fix_0.001  MCC 0.380±0.048  tempo      50.7s (x 1.01 vs K=1)  colonne    30.2
+  fix_0.003  MCC 0.380±0.048  tempo      51.3s (x 1.00 vs K=1)  colonne    30.2
+  fix_0.005  MCC 0.362±0.079  tempo      39.9s (x 1.29 vs K=1)  colonne    33.0
+
+german sbilanciata grado 3  (regole batch: scadute 0, fallite 0, ricostruzioni 0)
+  K=1        MCC 0.285±0.108  tempo     990.8s (x 1.00 vs K=1)  colonne   245.6
+  rel_0.05   MCC 0.265±0.074  tempo     801.6s (x 1.24 vs K=1)  colonne   249.6
+  rel_0.15   MCC 0.279±0.086  tempo     546.7s (x 1.81 vs K=1)  colonne   261.2
+  rel_0.25   MCC 0.256±0.037  tempo     511.9s (x 1.94 vs K=1)  colonne   292.2
+  fix_0.001  MCC 0.275±0.055  tempo     567.1s (x 1.75 vs K=1)  colonne   255.6
+  fix_0.003  MCC 0.295±0.041  tempo     430.0s (x 2.30 vs K=1)  colonne   268.8
+  fix_0.005  MCC 0.289±0.065  tempo     432.7s (x 2.29 vs K=1)  colonne   302.2
+
+german sbilanciata grado 4  (regole batch: scadute 32, fallite 1, ricostruzioni 21)
+  K=1        MCC 0.189±0.080  tempo    5107.9s (x 1.00 vs K=1)  colonne   272.8
+  rel_0.05   MCC 0.211±0.118  tempo    4424.1s (x 1.15 vs K=1)  colonne   723.0
+  rel_0.15   MCC 0.202±0.073  tempo    4278.5s (x 1.19 vs K=1)  colonne  1326.8
+  rel_0.25   MCC 0.185±0.055  tempo    5634.7s (x 0.91 vs K=1)  colonne  1634.8
+  fix_0.001  MCC 0.232±0.084  tempo    2272.4s (x 2.25 vs K=1)  colonne  1212.8
+  fix_0.003  MCC 0.173±0.072  tempo    2748.1s (x 1.86 vs K=1)  colonne  1270.8
+  fix_0.005  MCC 0.202±0.038  tempo    3354.5s (x 1.52 vs K=1)  colonne  1387.8
+
+sonar normale grado 2  (regole batch: scadute 0, fallite 0, ricostruzioni 0)
+  K=1        MCC 0.615±0.077  tempo      60.9s (x 1.00 vs K=1)  colonne   142.8
+  rel_0.05   MCC 0.597±0.179  tempo      49.2s (x 1.24 vs K=1)  colonne   131.4
+  rel_0.15   MCC 0.616±0.136  tempo      34.3s (x 1.77 vs K=1)  colonne   158.0
+  rel_0.25   MCC 0.586±0.186  tempo      28.3s (x 2.15 vs K=1)  colonne   175.2
+  fix_0.001  MCC 0.579±0.124  tempo      36.0s (x 1.69 vs K=1)  colonne   137.2
+  fix_0.003  MCC 0.636±0.128  tempo      23.3s (x 2.61 vs K=1)  colonne   153.6
+  fix_0.005  MCC 0.605±0.230  tempo      22.1s (x 2.76 vs K=1)  colonne   162.4
+
+sonar normale grado 3  (regole batch: scadute 0, fallite 0, ricostruzioni 0)
+  K=1        MCC 0.457±0.160  tempo    6354.3s (x 1.00 vs K=1)  colonne  1029.6
+  rel_0.05   MCC 0.488±0.153  tempo    2474.4s (x 2.57 vs K=1)  colonne  1557.0
+  rel_0.15   MCC 0.516±0.158  tempo    1373.1s (x 4.63 vs K=1)  colonne  1760.6
+  rel_0.25   MCC 0.507±0.164  tempo    1085.1s (x 5.86 vs K=1)  colonne  1952.6
+  fix_0.001  MCC 0.556±0.107  tempo     601.0s (x10.57 vs K=1)  colonne  1606.2
+  fix_0.003  MCC 0.489±0.091  tempo     436.4s (x14.56 vs K=1)  colonne  1740.4
+  fix_0.005  MCC 0.498±0.182  tempo     449.2s (x14.15 vs K=1)  colonne  1879.4
+
+sonar normale grado 4  (regole batch: scadute 390, fallite 0, ricostruzioni 0)
+  K=1        MCC 0.468±0.166  tempo    8460.2s (x 1.00 vs K=1)  colonne   173.8
+  rel_0.05   MCC 0.448±0.155  tempo   12212.4s (x 0.69 vs K=1)  colonne 18876.2
+  rel_0.15   MCC 0.446±0.151  tempo   14080.5s (x 0.60 vs K=1)  colonne 20705.0
+  rel_0.25   MCC 0.477±0.123  tempo   17437.7s (x 0.49 vs K=1)  colonne 25552.4
+  fix_0.001  MCC 0.458±0.143  tempo   11995.3s (x 0.71 vs K=1)  colonne 16568.8
+  fix_0.003  MCC 0.437±0.183  tempo   12481.3s (x 0.68 vs K=1)  colonne 18942.2
+  fix_0.005  MCC 0.447±0.149  tempo   13256.6s (x 0.64 vs K=1)  colonne 20853.0
+
+sonar sbilanciata grado 2  (regole batch: scadute 0, fallite 0, ricostruzioni 0)
+  K=1        MCC 0.643±0.173  tempo      61.2s (x 1.00 vs K=1)  colonne   132.2
+  rel_0.05   MCC 0.626±0.129  tempo      47.5s (x 1.29 vs K=1)  colonne   148.0
+  rel_0.15   MCC 0.645±0.095  tempo      34.7s (x 1.76 vs K=1)  colonne   156.2
+  rel_0.25   MCC 0.625±0.165  tempo      32.1s (x 1.91 vs K=1)  colonne   177.8
+  fix_0.001  MCC 0.657±0.151  tempo      37.9s (x 1.61 vs K=1)  colonne   134.6
+  fix_0.003  MCC 0.606±0.121  tempo      22.8s (x 2.69 vs K=1)  colonne   156.4
+  fix_0.005  MCC 0.625±0.144  tempo      22.1s (x 2.77 vs K=1)  colonne   164.4
+
+sonar sbilanciata grado 3  (regole batch: scadute 0, fallite 0, ricostruzioni 0)
+  K=1        MCC 0.471±0.066  tempo    6845.5s (x 1.00 vs K=1)  colonne   735.0
+  rel_0.05   MCC 0.520±0.075  tempo    2566.9s (x 2.67 vs K=1)  colonne  1703.8
+  rel_0.15   MCC 0.519±0.138  tempo    1419.6s (x 4.82 vs K=1)  colonne  1816.0
+  rel_0.25   MCC 0.518±0.114  tempo    1107.2s (x 6.18 vs K=1)  colonne  2058.6
+  fix_0.001  MCC 0.487±0.122  tempo     603.6s (x11.34 vs K=1)  colonne  1596.6
+  fix_0.003  MCC 0.508±0.132  tempo     451.4s (x15.16 vs K=1)  colonne  1713.2
+  fix_0.005  MCC 0.508±0.094  tempo     460.4s (x14.87 vs K=1)  colonne  1908.0
+
+sonar sbilanciata grado 4  (regole batch: scadute 390, fallite 0, ricostruzioni 0)
+  K=1        MCC 0.487±0.203  tempo    8388.0s (x 1.00 vs K=1)  colonne   119.6
+  rel_0.05   MCC 0.458±0.137  tempo   12332.6s (x 0.68 vs K=1)  colonne 18933.4
+  rel_0.15   MCC 0.475±0.122  tempo   14036.4s (x 0.60 vs K=1)  colonne 21565.0
+  rel_0.25   MCC 0.473±0.091  tempo   17365.3s (x 0.48 vs K=1)  colonne 26017.8
+  fix_0.001  MCC 0.430±0.113  tempo   11990.2s (x 0.70 vs K=1)  colonne 16211.2
+  fix_0.003  MCC 0.448±0.140  tempo   12518.0s (x 0.67 vs K=1)  colonne 19657.0
+  fix_0.005  MCC 0.437±0.166  tempo   13040.0s (x 0.64 vs K=1)  colonne 20257.2
+
+Friedman MCC test: stat 4.43  p 6.18e-01  N=150  CD Nemenyi=0.736
+  rel_0.25   rank medio 3.803
+  rel_0.05   rank medio 3.883
+  rel_0.15   rank medio 3.887
+  K=1        rank medio 4.053
+  fix_0.001  rank medio 4.063
+  fix_0.005  rank medio 4.127
+  fix_0.003  rank medio 4.183
+
+Friedman tempo di esecuzione (rank 1 = piu' veloce): stat 189.55  p 3.18e-38  N=150  CD Nemenyi=0.736
+  fix_0.005  rank medio 2.720
+  fix_0.003  rank medio 2.833
+  fix_0.001  rank medio 3.460
+  rel_0.25   rank medio 4.333
+  rel_0.15   rank medio 4.587
+  rel_0.05   rank medio 4.947
+  K=1        rank medio 5.120

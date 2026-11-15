@@ -1,0 +1,120 @@
+
+cancer_deg2  pool=465  {'converged': 130, 'timed_out': 0, 'failed': 0}
+  round0 negativi % pool: med 0.6  min 0.0  max 21.1
+  round: med 1.0  max 6
+  colonne finali: add-all 6.0  K=1 1.5
+  negativi per round (mediana): [3, 4, 1, 0, 0, 0, 0]
+  negativi vs round prima (%): [11, 11, 0, 0, 0, 0]
+  MCC interno finale (mediana): add-all 0.921  K=1 0.926
+
+cancer_deg3  pool=4960  {'converged': 130, 'timed_out': 0, 'failed': 0}
+  round0 negativi % pool: med 1.9  min 0.0  max 16.1
+  round: med 3.0  max 10
+  colonne finali: add-all 136.5  K=1 9.0
+  negativi per round (mediana): [92, 23, 4, 1, 0, 0, 0, 1]
+  negativi vs round prima (%): [15, 13, 12, 0, 0, 0, 29]
+  MCC interno finale (mediana): add-all 0.883  K=1 0.912
+
+cancer_deg4  pool=40920  {'converged': 121, 'timed_out': 9, 'failed': 0}
+  round0 negativi % pool: med 0.5  min 0.0  max 11.1
+  round: med 5.0  max 12
+  colonne finali: add-all 800.0  K=1 15.0
+  negativi per round (mediana): [204, 366, 117, 25, 6, 1, 1, 1]
+  negativi vs round prima (%): [60, 31, 25, 26, 17, 35, 21]
+  MCC interno finale (mediana): add-all 0.728  K=1 0.897
+
+ionosphere_deg2  pool=595  {'converged': 130, 'timed_out': 0, 'failed': 0}
+  round0 negativi % pool: med 2.7  min 0.0  max 16.6
+  round: med 3.0  max 9
+  colonne finali: add-all 22.5  K=1 10.0
+  negativi per round (mediana): [16, 7, 2, 1, 1, 0, 0, 2]
+  negativi vs round prima (%): [21, 25, 25, 33, 0, 0, 83]
+  MCC interno finale (mediana): add-all 0.699  K=1 0.735
+
+ionosphere_deg3  pool=7140  {'converged': 130, 'timed_out': 0, 'failed': 0}
+  round0 negativi % pool: med 2.9  min 0.0  max 19.4
+  round: med 6.0  max 10
+  colonne finali: add-all 516.5  K=1 84.0
+  negativi per round (mediana): [204, 209, 69, 16, 4, 1, 0, 1]
+  negativi vs round prima (%): [81, 30, 22, 23, 21, 0, 50]
+  MCC interno finale (mediana): add-all 0.749  K=1 0.807
+
+ionosphere_deg4  pool=66045  {'converged': 108, 'timed_out': 22, 'failed': 0}
+  round0 negativi % pool: med 1.9  min 0.0  max 9.6
+  round: med 6.0  max 16
+  colonne finali: add-all 3369.5  K=1 55.0
+  negativi per round (mediana): [1286, 1390, 543, 110, 19, 4, 2, 0]
+  negativi vs round prima (%): [82, 30, 21, 18, 19, 20, 0]
+  MCC interno finale (mediana): add-all 0.694  K=1 0.742
+
+sonar_deg2  pool=1830  {'converged': 130, 'timed_out': 0, 'failed': 0}
+  round0 negativi % pool: med 5.7  min 0.5  max 22.0
+  round: med 6.0  max 13
+  colonne finali: add-all 306.5  K=1 63.0
+  negativi per round (mediana): [104, 80, 25, 10, 4, 2, 2, 1]
+  negativi vs round prima (%): [61, 33, 36, 51, 40, 50, 17]
+  MCC interno finale (mediana): add-all 0.797  K=1 0.798
+
+sonar_deg3  pool=37820  {'converged': 130, 'timed_out': 0, 'failed': 0}
+  round0 negativi % pool: med 2.5  min 0.5  max 12.5
+  round: med 7.0  max 11
+  colonne finali: add-all 3665.0  K=1 1143.5
+  negativi per round (mediana): [954, 1543, 694, 140, 20, 4, 2, 1]
+  negativi vs round prima (%): [170, 41, 20, 17, 16, 25, 33]
+  MCC interno finale (mediana): add-all 0.894  K=1 0.977
+
+sonar_deg4  pool=595665  {'converged': 0, 'timed_out': 130, 'failed': 0}
+  round0 negativi % pool: med 2.4  min 0.3  max 13.5
+  round: med 1.0  max 1
+  colonne finali: add-all 60626.0  K=1 319.0
+  negativi per round (mediana): [14520, 61790]
+  negativi vs round prima (%): [624]
+  MCC interno finale (mediana): add-all 0.547  K=1 0.782
+
+german_deg2  pool=300  {'converged': 130, 'timed_out': 0, 'failed': 0}
+  round0 negativi % pool: med 8.0  min 4.3  max 13.0
+  round: med 5.0  max 10
+  colonne finali: add-all 44.0  K=1 32.0
+  negativi per round (mediana): [24, 9, 4, 3, 1, 0, 0, 1]
+  negativi vs round prima (%): [39, 40, 63, 50, 0, 0, 50]
+  MCC interno finale (mediana): add-all 0.473  K=1 0.482
+
+german_deg3  pool=2600  {'converged': 129, 'timed_out': 0, 'failed': 1}
+  round0 negativi % pool: med 7.6  min 5.9  max 13.0
+  round: med 8.0  max 24
+  colonne finali: add-all 328.5  K=1 178.0
+  negativi per round (mediana): [197, 54, 33, 20, 15, 10, 7, 5]
+  negativi vs round prima (%): [28, 52, 50, 70, 64, 67, 59]
+  MCC interno finale (mediana): add-all 0.438  K=1 0.558
+
+german_deg4  pool=17550  {'converged': 50, 'timed_out': 80, 'failed': 0}
+  round0 negativi % pool: med 6.2  min 4.9  max 10.0
+  round: med 8.0  max 13
+  colonne finali: add-all 2241.0  K=1 164.0
+  negativi per round (mediana): [1080, 632, 297, 123, 54, 23, 12, 6]
+  negativi vs round prima (%): [54, 45, 44, 44, 49, 50, 50]
+  MCC interno finale (mediana): add-all 0.577  K=1 0.597
+
+churn_deg2  pool=91  {'converged': 130, 'timed_out': 0, 'failed': 0}
+  round0 negativi % pool: med 9.9  min 1.1  max 41.8
+  round: med 3.0  max 6
+  colonne finali: add-all 15.0  K=1 9.0
+  negativi per round (mediana): [9, 3, 1, 0, 0, 0, 0]
+  negativi vs round prima (%): [29, 17, 0, 0, 0, 0]
+  MCC interno finale (mediana): add-all 0.606  K=1 0.601
+
+churn_deg3  pool=455  {'converged': 74, 'timed_out': 0, 'failed': 56}
+  round0 negativi % pool: med 13.8  min 7.7  max 25.1
+  round: med 3.0  max 9
+  colonne finali: add-all 100.5  K=1 39.0
+  negativi per round (mediana): [63, 24, 5, 1, 0, 0, 0, 0]
+  negativi vs round prima (%): [37, 16, 20, 0, 0, 10, 0]
+  MCC interno finale (mediana): add-all 0.709  K=1 0.726
+
+churn_deg4  pool=1820  {'converged': 31, 'timed_out': 27, 'failed': 72}
+  round0 negativi % pool: med 21.0  min 11.0  max 31.0
+  round: med 0.0  max 6
+  colonne finali: add-all 410.0  K=1 65.0
+  negativi per round (mediana): [382, 79, 14, 2, 0, 0, 0]
+  negativi vs round prima (%): [21, 17, 11, 0, 0, 0]
+  MCC interno finale (mediana): add-all 0.579  K=1 0.765
