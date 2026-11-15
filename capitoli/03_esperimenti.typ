@@ -54,7 +54,7 @@ I dataset sono sei problemi di classificazione binaria, scelti per coprire dimen
 - `cancer`, `churn`, `german`, `ionosphere` e `sonar` sono usati nella linea a kernel fisso;
 - `churn` e `orange` sono usati invece nella linea a kernel variabile.
 
-Nel confronto finale del Capitolo 7 tutti e sei i dataset sono usati con entrambe le macchine.
+Nel confronto finale del Capitolo 8 tutti e sei i dataset sono usati con entrambe le macchine.
 
 #align(center)[
   #table(

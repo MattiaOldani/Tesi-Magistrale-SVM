@@ -2,7 +2,7 @@
 
 = Tentativi di accelerazione
 
-Le macchine dei Capitoli 4 e 5 sono quelle definitive. Sono competitive sulla qualità, come si vedrà nel Capitolo 7, ma restano più lente delle baseline. Questo capitolo raccoglie i tentativi fatti per renderle più veloci senza cambiare il modello, nessuno dei quali è entrato nella versione finale. Sono di due tipi:
+Le macchine dei Capitoli 4 e 5 sono quelle definitive. Sono competitive sulla qualità, come si vedrà nel Capitolo 8, ma restano più lente delle baseline. Questo capitolo raccoglie i tentativi fatti per renderle più veloci senza cambiare il modello, nessuno dei quali è entrato nella versione finale. Sono di due tipi:
 - un approccio *euristico* alla ricerca della colonna da aggiungere, la *power iteration*, che evita di calcolare il gradiente su tutto il pool e lo stima solo su una lista ridotta di candidati;
 - interventi sul *motore*, cioè su come Gurobi risolve il problema ridotto a ogni round: parametri del solver, soluzioni inesatte, rimozione delle righe inattive e una ricerca di $C$ che abbandona presto i valori poco promettenti.
 
@@ -322,7 +322,7 @@ Gli interventi sono quattro: i parametri di Gurobi, un limite sulle iterazioni d
 
 === Parametri del solver
 
-Sono stati confrontati, su problemi SVM sintetici con le dimensioni tipiche delle celle larghe e alte e sul solve dopo l'aggiunta di una colonna, i parametri di Gurobi che toccano il warm start e il simplesso @gurobi: presolve disattivato (`Presolve`), warm start forzato (`LPWarmStart`), simplesso duale invece di primale (`Method`), regola di pricing (`SimplexPricing`) e scaling (`ScaleFlag`). Nessuno cambia il numero di iterazioni o il valore ottimo, e i tempi differiscono al più del $4%$ (da $131$ a $136$ ms per solve con 131 righe e 1200 colonne, da $770$ a $779$ ms con 640 righe e 450 colonne). L'unico cambiamento con un effetto è il metodo: il metodo a barriera senza crossover è più veloce del simplesso warm sulle celle larghe, di 1.5 volte con 300 colonne e di 2 volte con 2400, mentre sulle celle alte è più lento di 2-3 volte (da $61$ a $122$ ms con 2000 righe e 40 colonne). Con il motore scelto nel Capitolo 4, che vince complessivamente il confronto tra i motori, i parametri non offrono quindi margine. Un motore che scelga il metodo in base alla forma del problema non è stato provato.
+Sono stati confrontati, su problemi SVM sintetici con le dimensioni tipiche delle celle larghe e alte e sul solve dopo l'aggiunta di una colonna, i parametri di Gurobi che toccano il warm start e il simplesso @gurobi: presolve disattivato (`Presolve`), warm start forzato (`LPWarmStart`), simplesso duale invece di primale (`Method`), regola di pricing (`SimplexPricing`) e scaling (`ScaleFlag`). Nessuno cambia il numero di iterazioni o il valore ottimo, e i tempi differiscono al più del $4%$ (da $131$ a $136$ ms per solve con 131 righe e 1200 colonne, da $770$ a $779$ ms con 640 righe e 450 colonne). L'unico cambiamento con un effetto è il metodo: il metodo a barriera senza crossover è più veloce del simplesso warm sulle celle larghe, di 1.5 volte con 300 colonne e di 2 volte con 2400, mentre sulle celle alte è più lento di 2-3 volte (da $61$ a $122$ ms con 2000 righe e 40 colonne). Con il motore scelto nel Capitolo 4, che vince complessivamente il confronto tra i motori, i parametri non offrono quindi margine. Un motore che scelga il metodo durante la selezione, passando dal simplesso al metodo a barriera quando serve, è costruito e valutato nel Capitolo 7.
 
 === Limite sulle iterazioni
 

@@ -57,13 +57,14 @@ Nel confronto finale si aggiungono tre classificatori di riferimento che lavoran
 
 La metrica di riferimento è il coefficiente di correlazione di Matthews (MCC), scelto perché resta informativo anche sui dataset sbilanciati. Ogni metodo è valutato con il proprio valore di $C$ migliore, e ogni dataset è affrontato in due varianti, una *normale* e una *sbilanciata* con pesi per classe. Le modifiche interne alla macchina sono provate con una K-fold, i confronti finali contro le baseline con una nested K-fold, così che la stima riportata non sia contaminata dalla scelta degli iperparametri.
 
-Le domande a cui la tesi risponde con dati quantitativi sono quattro:
+Le domande a cui la tesi risponde con dati quantitativi sono cinque:
 + a parità di grado, la SVM primale con selezione incrementale è competitiva con le SVC, e a quale costo?
 + quali componenti interne (regola di selezione, motore di ottimizzazione) incidono sulla qualità e quali solo sul tempo?
 + nel kernel variabile, la ricerca del grado migliore è praticabile, e quali tecniche ne riducono il costo senza perdere qualità?
 + la power iteration accelera la ricerca dei candidati, e quale qualità cede in cambio?
++ aggiungere più colonne per round accelera la selezione senza perdere qualità, e quale motore di ottimizzazione la regge?
 
-Le risposte sono raccolte nel Capitolo 8.
+Le risposte sono raccolte nel Capitolo 9.
 
 == Struttura della tesi
 
@@ -77,6 +78,8 @@ Il *Capitolo 5* tratta la SVM a kernel variabile. Confronta due formulazioni pos
 
 Le macchine dei Capitoli 4 e 5 sono quelle definitive. Il *Capitolo 6* raccoglie i tentativi di accelerarle che non sono entrati nella versione finale: la power iteration, un approccio euristico alla ricerca dei candidati, a kernel fisso e variabile; il profiling del tempo di esecuzione; gli interventi sul motore Gurobi (parametri, limite sulle iterazioni, shrinking delle righe) e il successive halving nella ricerca di $C$.
 
-Il *Capitolo 7* confronta le due macchine definitive con la SVC con kernel trick su tutti i dataset e con tre classificatori di riferimento: SVC con kernel gaussiano, Random Forest e XGBoost.
+Il *Capitolo 7* presenta la selezione multipla di colonne, la tecnica di accelerazione che non costa qualità: a ogni round si aggiunge un blocco di colonne invece di una sola. Un profiling misura quante colonne hanno gradiente negativo, da cui si ricavano regole relative e fisse per la dimensione del blocco; le regole sono valutate nella macchina a kernel fisso con quattro motori (`warm_primal`, metodo a barriera e due motori ibridi), insieme alla calibrazione della soglia che decide il passaggio dal simplesso al metodo a barriera; regole e motori sono poi portati nella macchina a kernel variabile, dove si valuta anche la rimozione fisica delle colonne scartate a fine fase.
 
-Il *Capitolo 8* raccoglie le conclusioni, i limiti e gli sviluppi futuri.
+Il *Capitolo 8* confronta le due macchine definitive con la SVC con kernel trick su tutti i dataset e con tre classificatori di riferimento: SVC con kernel gaussiano, Random Forest e XGBoost.
+
+Il *Capitolo 9* raccoglie le conclusioni, i limiti e gli sviluppi futuri.

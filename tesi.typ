@@ -45,8 +45,9 @@
 #include "capitoli/04_kernel_fisso.typ"
 #include "capitoli/05_kernel_variabile.typ"
 #include "capitoli/06_tentativi_accelerazione.typ"
-#include "capitoli/07_confronto_classificatori.typ"
-#include "capitoli/08_conclusioni.typ"
+#include "capitoli/07_selezione_multipla.typ"
+#include "capitoli/08_confronto_classificatori.typ"
+#include "capitoli/09_conclusioni.typ"
 
 #show: backmatter
 
