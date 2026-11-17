@@ -7,8 +7,8 @@ grid + final fit.
 
 Files (default output ../../img):
   multipla_regole_gG_D.svg   MCC vs execution time, warm engine: K=1 (56/44
-                             "finale") and the 6 batch rules, degree G, dataset D
-  multipla_motori_speedup.svg  speedup of fix_0.005 over K=1 for the 4 engines,
+                             "finale") and the 7 batch rules, degree G, dataset D
+  multipla_motori_speedup.svg  speedup of fix_0.0025 over K=1 for the 4 engines,
                              every dataset x degree (mean of the two variants)
   multipla_soglia_pivot.svg  offline calibration of the hybrid2 threshold:
                              total time vs T, with all-warm, all-barrier, oracle
@@ -40,11 +40,12 @@ ENGINES = {"warm": "batch_{n}.json", "barrier": "batch_barrier_{n}.json",
 ENGINE_LABEL = {"warm": "warm_primal", "barrier": "barrier", "hybrid": "ibrido (errore)",
                 "hybrid2": "ibrido (errore o pivot)"}
 COLORS = {"warm": "#0072B2", "barrier": "#D55E00", "hybrid": "#009E73", "hybrid2": "#CC79A7"}
-RULES = ["rel_0.05", "rel_0.15", "rel_0.25", "fix_0.001", "fix_0.003", "fix_0.005"]
+RULES = ["rel_0.05", "rel_0.15", "rel_0.25", "fix_0.001", "fix_0.0025", "fix_0.003", "fix_0.005"]
 RULE_LABEL = {"rel_0.05": "rel 5%", "rel_0.15": "rel 15%", "rel_0.25": "rel 25%",
-              "fix_0.001": "fix 0.1%", "fix_0.003": "fix 0.3%", "fix_0.005": "fix 0.5%"}
+              "fix_0.001": "fix 0.1%", "fix_0.0025": "fix 0.25%", "fix_0.003": "fix 0.3%", "fix_0.005": "fix 0.5%"}
 RULE_COLOR = {"rel_0.05": "#56B4E9", "rel_0.15": "#0072B2", "rel_0.25": "#003f63",
-              "fix_0.001": "#F0A35E", "fix_0.003": "#D55E00", "fix_0.005": "#8a3a00"}
+              "fix_0.001": "#F0A35E", "fix_0.0025": "#E07B2E", "fix_0.003": "#D55E00", "fix_0.005": "#8a3a00"}
+SPEED_RULE = "fix_0.0025"  # rule chosen for chapter 8
 SIZES = {"cancer": 569, "ionosphere": 351, "churn": 3150, "german": 1000, "sonar": 208}
 
 
@@ -98,14 +99,12 @@ def speedup_figure():
         ref = json.load(open(REF.format(n=name)))["finale"]["outer_folds"]
         data = {e: json.load(open(f"{name}/" + p.format(n=name))) for e, p in ENGINES.items()}
         for degree in (2, 3, 4):
-            if name == "sonar" and degree == 4:
-                continue  # dropped from the hybrid runs: too slow under every engine
             cells += [f"{name}, grado {degree}"]
             for e in ENGINES:
                 values = []
                 for variant in ("normale", "sbilanciata"):
                     base = np.mean([cell_values(f[variant]["by_degree"][str(degree)])[1] for f in ref])
-                    t = np.mean([cell_values(f[variant]["by_degree"][str(degree)]["fix_0.005"])[1]
+                    t = np.mean([cell_values(f[variant]["by_degree"][str(degree)][SPEED_RULE])[1]
                                  for f in data[e]["outer_folds"]])
                     values += [base / t]
                 speed[e] += [float(np.mean(values))]
@@ -121,7 +120,7 @@ def speedup_figure():
     ax.grid(alpha=0.25, which="both", axis="x")
     ax.spines[["top", "right"]].set_visible(False)
     ax.set_xlabel("Speedup del tempo di esecuzione rispetto a K=1 (scala log)")
-    ax.set_title("Regola fix 0.5%, quattro motori\n(media di modalità normale e sbilanciata)", fontsize=10.5)
+    ax.set_title("Regola fix 0.25%, quattro motori\n(media di modalità normale e sbilanciata)", fontsize=10.5)
     ax.legend(loc="upper center", bbox_to_anchor=(0.5, -0.08), ncol=2, frameon=False, fontsize=8.5)
     save(fig, "multipla_motori_speedup.svg")
     for c, *s in zip(cells, *(speed[e] for e in ENGINES)):
@@ -135,7 +134,7 @@ def threshold_figure():
         b = pickle.load(open(f"{name}/ckpt_batch_barrier_{name}.pkl", "rb"))
         rows = 5 * size * 0.64  # model rows summed over the 5 inner folds
         for key, rw in w.items():
-            if (name == "sonar" and key[1] == 4) or key not in b or rw.get("error") or b[key].get("error"):
+            if (name == "sonar" and key[1] == 4) or key[3] == ("fix", 0.0025) or key not in b or rw.get("error") or b[key].get("error"):
                 continue
             it = rw["simplex_iterations"][1:]  # round 0 is the cold initial solve
             piv += [max(it) / rows if it else 0.0]

@@ -44,8 +44,10 @@ class BatchWarmFold(m05.WarmFold):
 
     def add_columns(self, matrix):
         for j in range(matrix.shape[1]):
-            coeffs = (self.train_labels * matrix[:, j]).tolist()
-            self.w += [self.model.addVar(lb=-gp.GRB.INFINITY, column=gp.Column(coeffs, self.constrs))]
+            coeffs = self.train_labels * matrix[:, j]
+            nonzero = np.flatnonzero(coeffs)  # as 49: no explicit zero coefficients
+            self.w += [self.model.addVar(lb=-gp.GRB.INFINITY, column=gp.Column(
+                coeffs[nonzero].tolist(), [self.constrs[t] for t in nonzero]))]
         self.model.setObjective(
             0.5 * gp.quicksum(wi * wi for wi in self.w)
             + gp.quicksum(c * s for c, s in zip(self.c_vector, self.slack.values())),
@@ -54,6 +56,13 @@ class BatchWarmFold(m05.WarmFold):
         wall_start = time.time()
         self.model.optimize()
         self.last_wall_time = time.time() - wall_start
+
+    # 49 optimizations (58, 16/11/2026): one getAttr instead of one .X/.Pi per variable/constraint
+    def weights(self):
+        return np.array(self.model.getAttr("X", self.w))
+
+    def dual_multiplier(self):
+        return np.array(self.model.getAttr("Pi", self.constrs))
 
 
 def run_profile(train_raw, train_labels, kernel_spec, inner_splits, C, balanced, time_budget):

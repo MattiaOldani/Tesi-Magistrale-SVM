@@ -8,7 +8,8 @@ the K most negative candidates instead of only the argmin.
 
 Rules (chosen from the profiling of step 1, see analisi_57_profiling.out):
 - relative: K = ceil(p * n_neg), p in {5%, 15%, 25%}
-- fixed:    K = min(ceil(x * pool), n_neg), x in {0.1%, 0.3%, 0.5%}
+- fixed:    K = min(ceil(x * pool), n_neg), x in {0.1%, 0.25%, 0.3%, 0.5%}
+  (0.25% added on 16/11/2026, hybrid only: a "round" alternative to 0.3%)
 n_neg = candidates with a negative score in that round, pool = all kernel
 columns of that degree. The stop is unchanged: no negative score left.
 
@@ -45,9 +46,21 @@ method for the next round. switch_round and switch_reason are saved.
 Env DEGREES (e.g. "2 3") overrides the degrees (sonar degree 4 is skipped
 from the hybrid run on: too slow under every engine).
 
+KERNEL=rbf (59b, added 17/11/2026; default "polynomial" = everything above,
+unchanged): truncated series of the Gaussian kernel, gamma = g/p. A "degree"
+D in DEGREES is the truncation: the pool holds the monomials of every degree
+2..D with coefficient sqrt((2 gamma)^d / prod c_i!), all times the row factor
+exp(-gamma ||x||^2); the model starts from the degree-0 column (the row factor
+itself) and the base features times sqrt(2 gamma) and the row factor. g in
+GAMMAS (default "0.01 0.1 1") is chosen with C (highest inner MCC on the
+g x C grid, m44.choose_C_by_mcc), so the execution time sums the whole grid.
+C_TOP=5 extends the C grid to 1e5 (17 values, the first 13 are m44.Cs);
+EXTRA is appended to the output names; K=1 is the rule "rel:1e-9".
+
 Usage: cd <dataset> && python3 ../svm_57_batch.py <dataset>
 Resumes from ckpt_batch[_barrier]_<dataset>.pkl. Env: N_JOBS (default 20),
-ENGINE (warm|barrier|hybrid|hybrid2), DEGREES, SMOKE=1 (1 outer fold, degrees 2-3, 2 C values)."""
+ENGINE (warm|barrier|hybrid|hybrid2), DEGREES, RULES (e.g. "fix:0.0025"), SMOKE=1 (1 outer fold, degrees 2-3, 2 C values),
+KERNEL, GAMMAS, C_TOP, CS (C grid override, smoke checks only), EXTRA."""
 
 import json
 import math
@@ -55,6 +68,7 @@ import os
 import pickle
 import sys
 import time
+from collections import Counter
 
 import gurobipy as gp
 import numpy as np
@@ -69,14 +83,28 @@ from svm_57_profiling import BatchWarmFold  # noqa: E402
 SMOKE = os.environ.get("SMOKE") == "1"
 N_JOBS = int(os.environ.get("N_JOBS", "2" if SMOKE else "20"))
 RULE_LAMBDA = 3
-RULES = [("rel", 0.05), ("rel", 0.15), ("rel", 0.25), ("fix", 0.001), ("fix", 0.003), ("fix", 0.005)]
+
+
+def parse_rules(default):
+    """Env RULES (e.g. "fix:0.0025") overrides the rule list: 58 runs only the chosen rule."""
+    spec = os.environ.get("RULES")
+    return [(kind, float(x)) for kind, x in (r.split(":") for r in spec.split())] if spec else default
+
+
+RULES = parse_rules([("rel", 0.05), ("rel", 0.15), ("rel", 0.25), ("fix", 0.001), ("fix", 0.0025), ("fix", 0.003),
+                     ("fix", 0.005)])
 DEGREES = [int(d) for d in os.environ["DEGREES"].split()] if os.environ.get("DEGREES") \
     else [2, 3] if SMOKE else [2, 3, 4]
-CS = [0.1, 1.0] if SMOKE else m44.Cs
+C_TOP = int(os.environ.get("C_TOP", "3"))  # 3 = m44.Cs
+CS = [float(c) for c in os.environ["CS"].split()] if "CS" in os.environ else [0.1, 1.0] if SMOKE \
+    else [10.0 ** (e / 2) for e in range(-6, 2 * C_TOP + 1)]
+KERNEL = os.environ.get("KERNEL", "polynomial")
+assert KERNEL in ("polynomial", "rbf"), KERNEL
+GAMMAS = [float(g) for g in os.environ.get("GAMMAS", "0.01 0.1 1").split()] if KERNEL == "rbf" else [None]
 N_OUTER = 1 if SMOKE else m44.K_OUTER
 CHECKPOINT_EVERY = 25
 ENGINE = os.environ.get("ENGINE", "warm")
-SUFFIX = "" if ENGINE == "warm" else f"_{ENGINE}"
+SUFFIX = ("" if ENGINE == "warm" else f"_{ENGINE}") + ("_rbf" if KERNEL == "rbf" else "") + os.environ.get("EXTRA", "")
 PIVOT_THRESHOLD = 3  # hybrid2: simplex iterations per row in one round (T=3 best offline)
 
 
@@ -138,26 +166,89 @@ def batch_size(rule, n_neg, pool):
     return min(math.ceil(value * pool), n_neg)
 
 
-def run_svm_batch(train_raw, train_labels, combo, coeffs, inner_splits, C, balanced, rule, time_budget):
+def row_factor(scaled, gamma):
+    return np.exp(-gamma * np.sum(scaled ** 2, axis=1))
+
+
+def rbf_spec(base_columns, max_degree):
+    """Mixed pool of the truncated RBF: monomials of degrees 2..max_degree,
+    combo_indices padded to max_degree with the index p of a column of ones
+    (see pool_columns), so m44.build_kernel_matrix builds every degree."""
+    p = len(base_columns)
+    combos, names, degree, denom = [], [], [], []
+    for d in range(2, max_degree + 1):
+        spec = m44.build_kernel_spec(base_columns, d)
+        combos += [list(c) + [p] * (max_degree - d) for c in spec["combo_indices"]]
+        names += spec["names"]
+        degree += [d] * len(spec["names"])
+        denom += [math.prod(math.factorial(c) for c in Counter(c).values()) for c in spec["combo_indices"].tolist()]
+    return {"combo_indices": np.array(combos, dtype=np.intp), "names": names,
+            "degree": np.array(degree), "denom": np.array(denom, dtype=float)}
+
+
+def rbf_coeffs(spec, g, p):
+    return np.sqrt((2 * g / p) ** spec["degree"] / spec["denom"])
+
+
+def initial_features(scaled, g):
+    """Model columns before any selection: the base features, or degrees 0 and 1 of the RBF series."""
+    if KERNEL == "polynomial":
+        return scaled.copy()
+    gamma = g / scaled.shape[1]
+    row = row_factor(scaled, gamma)[:, None]
+    return np.hstack([row, math.sqrt(2 * gamma) * row * scaled])
+
+
+def pool_columns(scaled, combo, coeffs, g):
+    """Columns of the monomials combo (rows of scaled): polynomial as 44, or RBF (ones column + row factor)."""
+    if KERNEL == "polynomial":
+        return m44.build_kernel_matrix(scaled, combo, coeffs)
+    extended = np.hstack([scaled, np.ones((scaled.shape[0], 1))])
+    return m44.build_kernel_matrix(extended, combo, coeffs) * row_factor(scaled, g / scaled.shape[1])[:, None]
+
+
+def fit_final_rbf(train_raw, train_labels, test_raw, test_labels, sel_combo, sel_coeffs, C, balanced, g):
+    """m44.fit_final_svm with the RBF columns."""
+    scaler = m44.StandardScaler().fit(train_raw)
+    feats = []
+    for x in (scaler.transform(train_raw), scaler.transform(test_raw)):
+        cols = [initial_features(x, g)] + ([pool_columns(x, sel_combo, sel_coeffs, g)] if len(sel_combo) else [])
+        feats += [np.hstack(cols)]
+    wall = time.time()
+    weights, bias, objective, gtime, _ = m44.solve_primal(feats[0], train_labels, m44.per_row_C(train_labels, C, balanced))
+    wall = time.time() - wall
+    if weights is None:
+        final = {"failed": True, "total_wall_time": wall, "gurobi_time": gtime}
+        for metric in m44.QUALITY_METRICS:
+            final[f"{metric}_final"] = m44.worst_case(metric)
+        return final
+    metrics = m44.metrics_dict(*m44.evaluate(test_labels, np.where(feats[1] @ weights + bias >= 0, 1, -1)))
+    final = {"failed": False, "total_wall_time": wall, "gurobi_time": gtime, "objective": objective}
+    for metric in m44.QUALITY_METRICS:
+        final[f"{metric}_final"] = metrics[metric]
+    return final
+
+
+def run_svm_batch(train_raw, train_labels, combo, coeffs, inner_splits, C, balanced, rule, time_budget, g=None):
     full_start = time.time()
     k = len(inner_splits)
     scaled_by_fold, kernel_by_fold, c_by_fold = [], [], []
     for train_idx, _ in inner_splits:
         scaled = m44.StandardScaler().fit(train_raw[train_idx]).transform(train_raw)
         scaled_by_fold += [scaled]
-        kernel_by_fold += [m44.build_kernel_matrix(scaled, combo, coeffs)]
+        kernel_by_fold += [pool_columns(scaled[train_idx], combo, coeffs, g)]  # train rows only, as 49
         c_by_fold += [m44.per_row_C(train_labels[train_idx], C, balanced)]
 
     pool = combo.shape[0]
     selected = np.zeros(pool, dtype=bool)
     order = []
-    current = [scaled_by_fold[i].copy() for i in range(k)]
+    current = [initial_features(scaled_by_fold[i], g) for i in range(k)]
     folds = [
         Fold(current[i][train_idx], train_labels[train_idx], c_by_fold[i])
         for i, (train_idx, _) in enumerate(inner_splits)
     ]
 
-    data = {"C": C, "rule": rule_key(rule), "mcc": [], "n_negative": [], "batch_sizes": [],
+    data = {"C": C, "gamma": g, "rule": rule_key(rule), "mcc": [], "n_negative": [], "batch_sizes": [],
             "simplex_iterations": [], "n_rebuilds": 0, "n_switches": 0, "engine": ENGINE}
     switched = [False] * k
     failed = timed_out = False
@@ -194,7 +285,7 @@ def run_svm_batch(train_raw, train_labels, combo, coeffs, inner_splits, C, balan
             f = folds[i]
             pred = np.where(current[i][test_idx] @ f.weights() + f.bias() >= 0, 1, -1)
             mccs += [m44.evaluate(train_labels[test_idx], pred)[-1]]
-            fold_gradients += [-(train_labels[train_idx] * f.dual_multiplier()) @ kernel_by_fold[i][train_idx, :]]
+            fold_gradients += [-(train_labels[train_idx] * f.dual_multiplier()) @ kernel_by_fold[i]]
         data["mcc"] += [float(np.mean(mccs))]
         data["simplex_iterations"] += [sum(float(f.model.IterCount) for f in folds)]  # 0 with barrier
         data.setdefault("barrier_iterations", []).append(sum(int(f.model.BarIterCount) for f in folds))
@@ -216,7 +307,7 @@ def run_svm_batch(train_raw, train_labels, combo, coeffs, inner_splits, C, balan
         selected[chosen] = True
         order += chosen.tolist()
         for i, (train_idx, _) in enumerate(inner_splits):
-            new_cols = kernel_by_fold[i][:, chosen]
+            new_cols = pool_columns(scaled_by_fold[i], combo[chosen], coeffs[chosen], g)  # all rows
             current[i] = np.hstack([current[i], new_cols])
             folds[i].model.setParam("TimeLimit", max(1.0, time_budget - elapsed))
             folds[i].add_columns(new_cols[train_idx])
@@ -240,12 +331,13 @@ def tagged(key, fn, args):
 
 def main():
     name = sys.argv[-1]
-    time_budget = 60 if SMOKE else m44.TASK_TIME_BUDGET[name]
+    time_budget = 60 if SMOKE else {**m44.TASK_TIME_BUDGET, "orange": 5 * 60}[name]  # orange as 47/49
     dataset = m44.load_dataset(name)
     columns = dataset.columns.values
     raw = dataset[columns[:-1]].to_numpy(dtype=float)
     labels = dataset[columns[-1]].to_numpy()
-    specs = {d: m44.build_kernel_spec(columns[:-1], d) for d in DEGREES}
+    specs = {d: (m44.build_kernel_spec if KERNEL == "polynomial" else rbf_spec)(columns[:-1], d) for d in DEGREES}
+    p = len(columns) - 1
     outer = list(m44.k_fold_splits(int(np.sum(labels == -1)), int(np.sum(labels == 1)), m44.K_OUTER))[:N_OUTER]
 
     inner_by_outer = []
@@ -254,19 +346,27 @@ def main():
         inner_by_outer += [list(m44.k_fold_splits(int(np.sum(tl == -1)), int(np.sum(tl == 1)), m44.K_INNER))]
 
     # heaviest degree first: better packing of the parallel queue
-    keys = [(o, d, b, rule, C) for d in sorted(DEGREES, reverse=True) for o in range(len(outer))
-            for b in m44.BALANCES for rule in RULES for C in CS]
+    def task_key(o, d, b, rule, g, C):  # polynomial keeps the 57 key (old checkpoints stay valid)
+        return (o, d, b, rule, C) if g is None else (o, d, b, rule, g, C)
+
+    keys = [task_key(o, d, b, rule, g, C) for d in sorted(DEGREES, reverse=True) for o in range(len(outer))
+            for b in m44.BALANCES for rule in RULES for g in GAMMAS for C in CS]
 
     ckpt = f"ckpt_batch{SUFFIX}_{name}.pkl"
     store = pickle.load(open(ckpt, "rb")) if os.path.exists(ckpt) else {}
     todo = [key for key in keys if key not in store]
-    print(f"{name}: {len(keys)} task, {len(todo)} da fare, N_JOBS={N_JOBS}, engine {ENGINE}, budget {time_budget}s", flush=True)
+    print(f"{name}: {len(keys)} task, {len(todo)} da fare, N_JOBS={N_JOBS}, engine {ENGINE}, kernel {KERNEL}, "
+          f"g {GAMMAS}, {len(CS)} C, budget {time_budget}s", flush=True)
+
+    def coeffs_of(d, g):
+        return specs[d]["coeffs"] if g is None else rbf_coeffs(specs[d], g, p)
 
     def args(key):
-        o, d, b, rule, C = key
+        o, d, b, rule, C = key[:4] + key[-1:]
+        g = key[4] if len(key) == 6 else None
         tr = outer[o][0]
-        spec = specs[d]
-        return (raw[tr], labels[tr], spec["combo_indices"], spec["coeffs"], inner_by_outer[o], C, b, rule, time_budget)
+        return (raw[tr], labels[tr], specs[d]["combo_indices"], coeffs_of(d, g), inner_by_outer[o], C, b, rule,
+                time_budget, g)
 
     done = 0
     for key, row in Parallel(n_jobs=N_JOBS, return_as="generator_unordered")(
@@ -288,12 +388,20 @@ def main():
                 spec = specs[d]
                 by_rule = {}
                 for rule in RULES:
-                    grid = [store[(o, d, b, rule, C)] for C in CS]
+                    grid = [dict(store[task_key(o, d, b, rule, g, C)], gamma=g) for g in GAMMAS for C in CS]
                     winner, fallback = m44.choose_C_by_mcc(grid)
                     sel = winner.get("selected_idx", [])
-                    final = m44.fit_final_svm(raw[tr], labels[tr], raw[te], labels[te],
-                                              spec["combo_indices"][sel], spec["coeffs"][sel], winner["C"], b)
+                    g = winner["gamma"]
+                    t0 = time.time()
+                    if KERNEL == "polynomial":
+                        final = m44.fit_final_svm(raw[tr], labels[tr], raw[te], labels[te],
+                                                  spec["combo_indices"][sel], spec["coeffs"][sel], winner["C"], b)
+                    else:
+                        final = fit_final_rbf(raw[tr], labels[tr], raw[te], labels[te], spec["combo_indices"][sel],
+                                              coeffs_of(d, g)[sel], winner["C"], b, g)
+                    final["wall_time_full"] = time.time() - t0  # with the feature build, as 53 profilo.totale
                     final["chosen_C"] = winner["C"]
+                    final["chosen_gamma"] = g
                     final["n_selected_features"] = len(sel)
                     final["selected_names"] = [spec["names"][i] for i in sel]
                     by_rule[rule_key(rule)] = {"svm_selection_grid": grid, "fallback_level": fallback, "svm": final}
@@ -302,7 +410,7 @@ def main():
         outer_results += [fold]
 
     with open(f"batch{SUFFIX}_{name}.json", "w") as f:
-        json.dump({"engine": ENGINE, "rules": [rule_key(r) for r in RULES], "rule_lambda": RULE_LAMBDA, "degrees": DEGREES,
+        json.dump({"engine": ENGINE, "kernel": KERNEL, "gammas": GAMMAS, "rules": [rule_key(r) for r in RULES], "rule_lambda": RULE_LAMBDA, "degrees": DEGREES,
                    "Cs": CS, "task_time_budget_seconds": time_budget, "smoke": SMOKE,
                    "outer_folds": outer_results}, f)
     print("FATTO", flush=True)
