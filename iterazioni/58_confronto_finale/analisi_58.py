@@ -190,7 +190,7 @@ def plots(data):
     """Pareto MCC vs time per (dataset, mode), one panel per SVG, same style as
     the chapter 8 figures (55 capitoli_6_7.plots): SVMs filled, the others
     hollow; the multiple-selection machines have a black edge. Written in the
-    thesis img/ as 08_confronto_<dataset>_<mode>.svg."""
+    thesis img/ as 09_confronto_<dataset>_<mode>.svg."""
     for name, rows in data.items():
         for v in VARIANTS:
             fig, ax = plt.subplots(figsize=(5.4, 4.4))
@@ -198,6 +198,8 @@ def plots(data):
                 if key[0] != v:
                     continue
                 method, d = key[1], key[2] if len(key) == 3 else None
+                if method == "SVC_RBF":  # 13-C grid; chapter 9 compares SVC_KT_RBF (C up to 1e5) in its own sections
+                    continue
                 col, mk, ours, multi = STYLE[method]
                 mk = mk or DEG_MARK[d]
                 mcc, t, _ = zip(*vals)
@@ -213,7 +215,7 @@ def plots(data):
             ax.set_ylabel("MCC")
             ax.legend(loc="upper center", bbox_to_anchor=(0.5, -0.18), ncol=3, frameon=False, fontsize=7)
             fig.tight_layout()
-            fig.savefig(os.path.join(IMG, f"08_confronto_{name}_{v}.svg"))
+            fig.savefig(os.path.join(IMG, f"09_confronto_{name}_{v}.svg"))
             plt.close(fig)
     print(f"\n  grafici in {os.path.relpath(IMG, HERE)}/")
 

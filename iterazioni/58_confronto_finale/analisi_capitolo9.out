@@ -1,0 +1,116 @@
+
+== 2. Selezione multipla contro SVC_KT (36 righe dataset x modalita' x grado)
+  cancer     normale     g2  SVC_KT 0.725±0.082     1.1s | fisso mult 0.929±0.053     8.7s | var mult 0.940±0.024    12.4s
+  cancer     normale     g3  SVC_KT 0.899±0.038     0.9s | fisso mult 0.937±0.031    16.3s | var mult 0.940±0.024    12.4s
+  cancer     normale     g4  SVC_KT 0.603±0.084     1.1s | fisso mult 0.866±0.067   137.3s | var mult 0.940±0.024    12.4s
+  cancer     sbilanciata g2  SVC_KT 0.685±0.043     1.1s | fisso mult 0.929±0.033     8.9s | var mult 0.952±0.034    13.6s
+  cancer     sbilanciata g3  SVC_KT 0.925±0.012     0.8s | fisso mult 0.914±0.045    16.6s | var mult 0.952±0.034    13.6s
+  cancer     sbilanciata g4  SVC_KT 0.609±0.080     1.1s | fisso mult 0.874±0.076   131.1s | var mult 0.952±0.034    13.6s
+  churn      normale     g2  SVC_KT 0.790±0.026    34.8s | fisso mult 0.625±0.007    55.5s | var mult 0.836±0.039   348.5s
+  churn      normale     g3  SVC_KT 0.844±0.017    52.8s | fisso mult 0.818±0.022   190.6s | var mult 0.836±0.039   348.5s
+  churn      normale     g4  SVC_KT 0.829±0.037    73.8s | fisso mult 0.805±0.028  1012.2s | var mult 0.836±0.039   348.5s
+  churn      sbilanciata g2  SVC_KT 0.741±0.022    41.1s | fisso mult 0.608±0.026    66.6s | var mult 0.857±0.023   632.5s
+  churn      sbilanciata g3  SVC_KT 0.827±0.045    57.0s | fisso mult 0.786±0.025   207.0s | var mult 0.857±0.023   632.5s
+  churn      sbilanciata g4  SVC_KT 0.826±0.029    78.2s | fisso mult 0.800±0.026  1077.5s | var mult 0.857±0.023   632.5s
+  german     normale     g2  SVC_KT 0.230±0.076    50.4s | fisso mult 0.386±0.096    39.8s | var mult 0.238±0.056   519.1s
+  german     normale     g3  SVC_KT 0.318±0.062     2.9s | fisso mult 0.257±0.048   325.0s | var mult 0.238±0.056   519.1s
+  german     normale     g4  SVC_KT 0.224±0.038     2.7s | fisso mult 0.213±0.074  1831.5s | var mult 0.238±0.056   519.1s
+  german     sbilanciata g2  SVC_KT 0.261±0.078    50.3s | fisso mult 0.380±0.048    33.3s | var mult 0.216±0.054   657.0s
+  german     sbilanciata g3  SVC_KT 0.320±0.081     2.8s | fisso mult 0.274±0.057   331.9s | var mult 0.216±0.054   657.0s
+  german     sbilanciata g4  SVC_KT 0.225±0.038     2.7s | fisso mult 0.200±0.083  1649.7s | var mult 0.216±0.054   657.0s
+  ionosphere normale     g2  SVC_KT 0.788±0.096     0.2s | fisso mult 0.683±0.094     7.4s | var mult 0.682±0.105    80.5s
+  ionosphere normale     g3  SVC_KT 0.700±0.064     0.4s | fisso mult 0.679±0.100    42.4s | var mult 0.682±0.105    80.5s
+  ionosphere normale     g4  SVC_KT 0.746±0.039     0.4s | fisso mult 0.547±0.064   361.8s | var mult 0.682±0.105    80.5s
+  ionosphere sbilanciata g2  SVC_KT 0.793±0.060     0.2s | fisso mult 0.637±0.120     7.5s | var mult 0.641±0.094    77.6s
+  ionosphere sbilanciata g3  SVC_KT 0.692±0.075     0.5s | fisso mult 0.685±0.062    42.4s | var mult 0.641±0.094    77.6s
+  ionosphere sbilanciata g4  SVC_KT 0.732±0.051     0.4s | fisso mult 0.576±0.069   354.9s | var mult 0.641±0.094    77.6s
+  orange     normale     g2  SVC_KT 0.377±0.051   487.8s | fisso mult 0.362±0.054   106.3s | var mult 0.464±0.051   281.3s
+  orange     normale     g3  SVC_KT 0.573±0.062   624.2s | fisso mult 0.380±0.062   618.3s | var mult 0.464±0.051   281.3s
+  orange     normale     g4  SVC_KT 0.331±0.031    47.4s | fisso mult 0.341±0.025  1745.0s | var mult 0.464±0.051   281.3s
+  orange     sbilanciata g2  SVC_KT 0.432±0.033   488.7s | fisso mult 0.441±0.017   151.9s | var mult 0.527±0.024   232.0s
+  orange     sbilanciata g3  SVC_KT 0.455±0.031   638.9s | fisso mult 0.433±0.052   835.0s | var mult 0.527±0.024   232.0s
+  orange     sbilanciata g4  SVC_KT 0.277±0.022    46.9s | fisso mult 0.322±0.036  3026.5s | var mult 0.527±0.024   232.0s
+  sonar      normale     g2  SVC_KT 0.526±0.124     0.2s | fisso mult 0.644±0.156    17.5s | var mult 0.675±0.089   706.8s
+  sonar      normale     g3  SVC_KT 0.736±0.123     0.2s | fisso mult 0.517±0.066   343.2s | var mult 0.675±0.089   706.8s
+  sonar      normale     g4  SVC_KT 0.450±0.121     0.2s | fisso mult 0.469±0.118 12303.2s | var mult 0.675±0.089   706.8s
+  sonar      sbilanciata g2  SVC_KT 0.523±0.111     0.2s | fisso mult 0.662±0.168    17.3s | var mult 0.648±0.140   873.2s
+  sonar      sbilanciata g3  SVC_KT 0.736±0.123     0.3s | fisso mult 0.526±0.139   349.6s | var mult 0.648±0.140   873.2s
+  sonar      sbilanciata g4  SVC_KT 0.450±0.121     0.3s | fisso mult 0.448±0.119 12227.3s | var mult 0.648±0.140   873.2s
+  fisso multipla vs SVC_KT: sopra in 13/36, MCC medio 0.582 contro 0.589, tempo / riferimento mediano x38.1 (da 0.22 a 50344.7)
+  variabile multipla vs SVC_KT: sopra in 22/36, MCC medio 0.640 contro 0.589, tempo / riferimento mediano x14.9 (da 0.36 a 5171.2)
+  migliore delle tre (multipla): SVC_KT 13, fisso multipla 3, variabile multipla 20
+    grado 2: SVC_KT 2, fisso multipla 3, variabile multipla 7
+    grado 3: SVC_KT 8, fisso multipla 0, variabile multipla 4
+    grado 4: SVC_KT 3, fisso multipla 0, variabile multipla 9
+  (controllo sezione 1)
+  fisso K=1 vs SVC_KT: sopra in 14/36, MCC medio 0.575 contro 0.589, tempo / riferimento mediano x28.5 (da 0.17 a 25573.0)
+  variabile K=1 vs SVC_KT: sopra in 24/36, MCC medio 0.643 contro 0.589, tempo / riferimento mediano x15.5 (da 0.37 a 241.1)
+  migliore delle tre (K=1): SVC_KT 12, fisso K=1 6, variabile K=1 18
+    grado 2: SVC_KT 2, fisso K=1 5, variabile K=1 5
+    grado 3: SVC_KT 7, fisso K=1 1, variabile K=1 4
+    grado 4: SVC_KT 3, fisso K=1 0, variabile K=1 9
+
+== 3-4. Macchine RBF contro SVC_KT_RBF (C fino a 1e5), per troncamento D
+ -- K=1
+  cancer     normale     SVC_KT_RBF 0.936±0.047     4.1s | var 0.915±0.047     109s | D2 0.940±0.048     75s D3 0.926±0.043   1988s D4 0.922±0.036   9257s
+  cancer     sbilanciata SVC_KT_RBF 0.940±0.051     4.4s | var 0.926±0.026     129s | D2 0.948±0.040    144s D3 0.933±0.038   2318s D4 0.933±0.028   9716s
+  churn      normale     SVC_KT_RBF 0.848±0.031    99.0s | var 0.692±0.023    3461s | D2 0.647±0.032    223s D3 0.810±0.031   1781s D4 0.829±0.009  12512s
+  churn      sbilanciata SVC_KT_RBF 0.847±0.031   218.4s | var 0.669±0.030    3146s | D2 0.631±0.018    271s D3 0.802±0.013   2147s D4 0.838±0.015  13021s
+  german     normale     SVC_KT_RBF 0.442±0.079    35.9s | var 0.340±0.094     820s | D2 0.387±0.085    122s D3 0.281±0.093   2868s D4 0.279±0.059  37939s
+  german     sbilanciata SVC_KT_RBF 0.425±0.060    37.7s | var 0.331±0.106    1187s | D2 0.371±0.079    127s D3 0.284±0.053   3719s D4 0.292±0.053  38374s
+  ionosphere normale     SVC_KT_RBF 0.890±0.055     2.8s | var 0.849±0.036      97s | D2 0.854±0.058    117s D3 0.839±0.108   7992s D4 0.809±0.104  12307s
+  ionosphere sbilanciata SVC_KT_RBF 0.890±0.064     2.9s | var 0.844±0.070     128s | D2 0.843±0.067    139s D3 0.875±0.037   8154s D4 0.798±0.088  12531s
+  orange     normale     SVC_KT_RBF 0.587±0.056   287.4s | var 0.495±0.053    1140s | D2 0.389±0.037    380s D3 0.516±0.025   2446s D4 0.469±0.058  11447s
+  orange     sbilanciata SVC_KT_RBF 0.519±0.030   335.2s | var 0.484±0.029    1263s | D2 0.451±0.021    401s D3 0.473±0.032   3333s D4 0.477±0.027  13772s
+  sonar      normale     SVC_KT_RBF 0.696±0.095     2.4s | var 0.651±0.129     127s | D2 0.679±0.103    431s D3 0.688±0.104  30350s D4 0.649±0.131  45923s
+  sonar      sbilanciata SVC_KT_RBF 0.686±0.083     2.3s | var 0.640±0.129     132s | D2 0.681±0.101    366s D3 0.660±0.095  30536s D4 0.690±0.103  45921s
+  fisso RBF K=1 vs SVC_KT_RBF: sopra in 3/36, MCC medio 0.664 contro 0.726, tempo / riferimento mediano x89.2 (da 1.20 a 20272.5)
+  variabile RBF K=1 vs SVC_KT_RBF: sopra in 0/12, MCC medio 0.653 contro 0.726, tempo / riferimento mediano x30.3 (da 3.77 a 58.3)
+  migliore delle tre (RBF K=1): SVC_KT_RBF 33, fisso RBF 3, variabile RBF 0
+    grado 2: SVC_KT_RBF 10, fisso RBF 2, variabile RBF 0
+    grado 3: SVC_KT_RBF 12, fisso RBF 0, variabile RBF 0
+    grado 4: SVC_KT_RBF 11, fisso RBF 1, variabile RBF 0
+ -- multipla
+  cancer     normale     SVC_KT_RBF 0.936±0.047     4.1s | var 0.922±0.041      88s | D2 0.940±0.048     52s D3 0.933±0.043    233s D4 0.922±0.046   2232s
+  cancer     sbilanciata SVC_KT_RBF 0.940±0.051     4.4s | var 0.909±0.037      89s | D2 0.948±0.040     88s D3 0.926±0.044    260s D4 0.919±0.049   2934s
+  churn      normale     SVC_KT_RBF 0.848±0.031    99.0s | var 0.750±0.013    1213s | D2 0.647±0.032    227s D3 0.804±0.030   1177s D4 0.838±0.014   4033s
+  churn      sbilanciata SVC_KT_RBF 0.847±0.031   218.4s | var 0.736±0.020    7250s | D2 0.631±0.018    268s D3 0.801±0.017   1424s D4 0.837±0.023   6144s
+  german     normale     SVC_KT_RBF 0.442±0.079    35.9s | var 0.336±0.081     317s | D2 0.387±0.085    123s D3 0.305±0.080    759s D4 0.304±0.045   2558s
+  german     sbilanciata SVC_KT_RBF 0.425±0.060    37.7s | var 0.319±0.096     840s | D2 0.371±0.079    125s D3 0.294±0.060    895s D4 0.274±0.045   3068s
+  ionosphere normale     SVC_KT_RBF 0.890±0.055     2.8s | var 0.854±0.045     736s | D2 0.841±0.044     68s D3 0.868±0.067    941s D4 0.856±0.097   6197s
+  ionosphere sbilanciata SVC_KT_RBF 0.890±0.064     2.9s | var 0.838±0.090    2143s | D2 0.843±0.067     78s D3 0.875±0.043    958s D4 0.845±0.107   5425s
+  orange     normale     SVC_KT_RBF 0.587±0.056   287.4s | var 0.483±0.035     854s | D2 0.389±0.037    379s D3 0.519±0.030   1761s D4 0.404±0.228   4904s
+  orange     sbilanciata SVC_KT_RBF 0.519±0.030   335.2s | var 0.479±0.014     787s | D2 0.451±0.021    398s D3 0.464±0.032   2212s D4 0.449±0.031   5935s
+  sonar      normale     SVC_KT_RBF 0.696±0.095     2.4s | var 0.665±0.108    2301s | D2 0.618±0.152    104s D3 0.686±0.119   1121s D4 0.647±0.179  36148s
+  sonar      sbilanciata SVC_KT_RBF 0.686±0.083     2.3s | var 0.670±0.133    3638s | D2 0.660±0.134     88s D3 0.710±0.113   1011s D4 0.647±0.159  35377s
+  fisso RBF multipla vs SVC_KT_RBF: sopra in 3/36, MCC medio 0.663 contro 0.726, tempo / riferimento mediano x27.8 (da 1.19 a 15617.7)
+  variabile RBF multipla vs SVC_KT_RBF: sopra in 0/12, MCC medio 0.663 contro 0.726, tempo / riferimento mediano x21.8 (da 2.35 a 1605.9)
+  migliore delle tre (RBF multipla): SVC_KT_RBF 33, fisso RBF 3, variabile RBF 0
+    grado 2: SVC_KT_RBF 10, fisso RBF 2, variabile RBF 0
+    grado 3: SVC_KT_RBF 11, fisso RBF 1, variabile RBF 0
+    grado 4: SVC_KT_RBF 12, fisso RBF 0, variabile RBF 0
+
+== 5. Random Forest e XGBoost (12 celle)
+  cancer     normale     SVM pol. 0.948 | con RBF 0.948 | SVC_KT 0.899 | RF 0.914 XGB 0.921 | distacco -0.026 / -0.026
+  cancer     sbilanciata SVM pol. 0.952 | con RBF 0.952 | SVC_KT 0.925 | RF 0.896 XGB 0.933 | distacco -0.019 / -0.019
+  churn      normale     SVM pol. 0.836 | con RBF 0.838 | SVC_KT 0.844 | RF 0.830 XGB 0.850 | distacco +0.014 / +0.011
+  churn      sbilanciata SVM pol. 0.857 | con RBF 0.857 | SVC_KT 0.827 | RF 0.863 XGB 0.870 | distacco +0.013 / +0.013
+  german     normale     SVM pol. 0.386 | con RBF 0.387 | SVC_KT 0.318 | RF 0.391 XGB 0.401 | distacco +0.015 / +0.013
+  german     sbilanciata SVM pol. 0.380 | con RBF 0.380 | SVC_KT 0.320 | RF 0.408 XGB 0.398 | distacco +0.028 / +0.028
+  ionosphere normale     SVM pol. 0.687 | con RBF 0.868 | SVC_KT 0.788 | RF 0.864 XGB 0.864 | distacco +0.177 / -0.003
+  ionosphere sbilanciata SVM pol. 0.701 | con RBF 0.875 | SVC_KT 0.793 | RF 0.853 XGB 0.846 | distacco +0.153 / -0.022
+  orange     normale     SVM pol. 0.464 | con RBF 0.519 | SVC_KT 0.573 | RF 0.661 XGB 0.676 | distacco +0.212 / +0.157
+  orange     sbilanciata SVM pol. 0.527 | con RBF 0.527 | SVC_KT 0.455 | RF 0.659 XGB 0.646 | distacco +0.132 / +0.132
+  sonar      normale     SVM pol. 0.675 | con RBF 0.688 | SVC_KT 0.736 | RF 0.699 XGB 0.721 | distacco +0.046 / +0.033
+  sonar      sbilanciata SVM pol. 0.662 | con RBF 0.710 | SVC_KT 0.736 | RF 0.693 XGB 0.721 | distacco +0.059 / +0.011
+  SVM polinomiale migliore sopra: RF 3/12, XGB 2/12
+  SVM migliore con RBF sopra:     RF 6/12, XGB 4/12
+  distacco medio dal migliore dei due: polinomiale 0.067, con RBF 0.027
+  celle in cui la SVM polinomiale e' sopra entrambi: 2/12, con RBF 4/12
+  SVC_KT (grado migliore) sotto il migliore dei due in 10/12
+
+Friedman MCC, variabile K=1 / multipla, RF, XGB: stat 54.19  p 1.02e-11  N=60  CD Nemenyi=0.606
+  XGB        rank medio 1.783
+  RF         rank medio 2.025
+  variabile multipla rank medio 3.042
+  variabile K=1 rank medio 3.150

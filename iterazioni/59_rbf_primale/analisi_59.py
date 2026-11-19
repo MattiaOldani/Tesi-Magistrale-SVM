@@ -321,7 +321,7 @@ def compare(rows58, vout, fout):
 def plot_compare(rows58, vout, fout):
     """MCC per cell: SVC RBF (C up to 1e5), the variable RBF machines and the fixed RBF machines at D=3; one SVG."""
     cells = [(n, v) for n in DATASETS for v in VARIANTS]
-    series = [("SVC RBF", lambda n, v: svc_rbf(n)[v], c67.OTHER_C["SVC_RBF"], "^"),
+    series = [("SVC_KT_RBF", lambda n, v: svc_rbf(n)[v], c67.OTHER_C["SVC_RBF"], "^"),
               ("RBF variabile K=1", lambda n, v: vout[(n, v, "rbf", "K=1")], c67.VAR_C, "*"),
               ("RBF variabile multipla", lambda n, v: vout[(n, v, "rbf", "multipla")], c67.VAR_C, "P"),
               ("RBF fisso K=1, D=3", lambda n, v: fout[(n, v, DEGREES[1], "rbf K=1")], KERNEL_C["rbf"], "s"),
@@ -332,7 +332,7 @@ def plot_compare(rows58, vout, fout):
         mcc = [[r[0] for r in get(n, v)] for n, v in cells]
         ax.errorbar(x, [np.mean(m) for m in mcc], yerr=[np.std(m, ddof=1) for m in mcc], fmt=mk, color=col,
                     markersize=5, capsize=2, elinewidth=0.8, label=lab,
-                    markerfacecolor="white" if lab == "SVC RBF" else col)
+                    markerfacecolor="white" if lab == "SVC_KT_RBF" else col)
     ax.set_xticks(np.arange(len(cells)))
     ax.set_xticklabels([f"{n}\n{'norm.' if v == 'normale' else 'sbil.'}" for n, v in cells], fontsize=7)
     c67.style(ax)

@@ -2,7 +2,7 @@
 
 #show: project.with(
   university: "Università degli Studi di Milano",
-  unilogo: image("img/logo.svg", height: 50mm),
+  unilogo: image("img/logo.svg", height: 60mm),
   faculty: [Facoltà di Scienze e Tecnologie],
   department: [Dipartimento di Informatica \ Giovanni degli Antoni],
   cdl: [Corso di Laurea Magistrale in Informatica],
@@ -54,8 +54,8 @@
 #include "capitoli/06_tentativi_accelerazione.typ"
 #include "capitoli/07_selezione_multipla.typ"
 #include "capitoli/08_kernel_rbf.typ"
-#include "capitoli/08_confronto_classificatori.typ"
-#include "capitoli/09_conclusioni.typ"
+#include "capitoli/09_confronto_classificatori.typ"
+#include "capitoli/10_conclusioni.typ"
 
 #show: backmatter
 #set page(header: none)

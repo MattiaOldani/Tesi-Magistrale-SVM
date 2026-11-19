@@ -6,13 +6,13 @@ std (ddof=1) over the 5 outer folds, execution time = selection over the C
 grid + final fit.
 
 Files (default output ../../img):
-  multipla_regole_gG_D.svg   MCC vs execution time, warm engine: K=1 (56/44
+  07_multipla_regole_gG_D.svg   MCC vs execution time, warm engine: K=1 (56/44
                              "finale") and the 7 batch rules, degree G, dataset D
-  multipla_motori_speedup.svg  speedup of fix_0.0025 over K=1 for the 4 engines,
+  07_multipla_motori_speedup.svg  speedup of fix_0.0025 over K=1 for the 4 engines,
                              every dataset x degree (mean of the two variants)
-  multipla_soglia_pivot.svg  offline calibration of the hybrid2 threshold:
+  07_multipla_soglia_pivot.svg  offline calibration of the hybrid2 threshold:
                              total time vs T, with all-warm, all-barrier, oracle
-  multipla_variabile_D_V.svg variable kernel, hybrid engine: MCC vs execution
+  07_multipla_variabile_D_V.svg variable kernel, hybrid engine: MCC vs execution
                              time for K=1 (56/45) and the 4 rules x patience 3/5
                              (hollow = 3, filled = 5), dataset D, mode V
 
@@ -90,7 +90,7 @@ def rules_figures():
                                    markersize=7, label=RULE_LABEL[r]) for r in RULES]
             ax.legend(handles=handles, loc="upper center", bbox_to_anchor=(0.5, -0.2), ncol=4, frameon=False,
                       fontsize=8.5)
-            save(fig, f"multipla_regole_g{degree}_{name}.svg")
+            save(fig, f"07_multipla_regole_g{degree}_{name}.svg")
 
 
 def speedup_figure():
@@ -122,7 +122,7 @@ def speedup_figure():
     ax.set_xlabel("Speedup del tempo di esecuzione rispetto a K=1 (scala log)")
     ax.set_title("Regola fix 0.25%, quattro motori\n(media di modalità normale e sbilanciata)", fontsize=10.5)
     ax.legend(loc="upper center", bbox_to_anchor=(0.5, -0.08), ncol=2, frameon=False, fontsize=8.5)
-    save(fig, "multipla_motori_speedup.svg")
+    save(fig, "07_multipla_motori_speedup.svg")
     for c, *s in zip(cells, *(speed[e] for e in ENGINES)):
         print(f"  {c:22s}" + "".join(f"{v:7.2f}" for v in s))
 
@@ -157,7 +157,7 @@ def threshold_figure():
     ax.set_ylabel("Tempo totale delle selezioni (ore)")
     ax.set_title(f"Calibrazione della soglia, {len(piv)} esecuzioni appaiate", fontsize=10.5)
     ax.legend(loc="upper center", bbox_to_anchor=(0.5, -0.2), ncol=2, frameon=False, fontsize=8.5)
-    save(fig, "multipla_soglia_pivot.svg")
+    save(fig, "07_multipla_soglia_pivot.svg")
     for t, v in zip(ts, total):
         print(f"  T={t:5}: {v:6.1f} h")
     print(f"  warm {tw.sum() / 3600:.1f} h, barrier {tb.sum() / 3600:.1f} h, oracolo {np.minimum(tw, tb).sum() / 3600:.1f} h")
@@ -201,7 +201,7 @@ def variable_figures():
                         plt.Line2D([], [], marker="o", ls="", color="#444444", markersize=7, label="patience 5")]
             ax.legend(handles=handles, loc="upper center", bbox_to_anchor=(0.5, -0.2), ncol=4, frameon=False,
                       fontsize=8.5)
-            save(fig, f"multipla_variabile_{name}_{variant}.svg")
+            save(fig, f"07_multipla_variabile_{name}_{variant}.svg")
 
 
 def main():

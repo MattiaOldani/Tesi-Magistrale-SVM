@@ -1,10 +1,11 @@
 = Tentativi di accelerazione
 
-Le macchine dei Capitoli 4 e 5 sono quelle definitive. Sono competitive sulla qualità, come si vedrà nel Capitolo 9, ma restano più lente delle baseline. Questo capitolo raccoglie i tentativi fatti per renderle più veloci senza cambiare il modello, nessuno dei quali è entrato nella versione finale. Sono di due tipi:
+Le macchine dei Capitoli 4 e 5 sono quelle definitive. Sono competitive sulla qualità, come si vedrà nel Capitolo 9, ma restano più lente delle baseline. Questo capitolo raccoglie i tentativi fatti per renderle più veloci senza cambiare il modello, nessuno dei quali è entrato nella versione finale. Sono di tre tipi:
 - un approccio *euristico* alla ricerca della colonna da aggiungere, la *power iteration*, che evita di calcolare il gradiente su tutto il pool e lo stima solo su una lista ridotta di candidati;
-- interventi sul *motore*, cioè su come Gurobi risolve il problema ridotto a ogni round: parametri del solver, soluzioni inesatte, rimozione delle righe inattive e una ricerca di $C$ che abbandona presto i valori poco promettenti.
+- interventi sul *motore*, cioè su come Gurobi risolve il problema ridotto a ogni round: parametri del solver, soluzioni inesatte e rimozione delle righe inattive;
+- una ricerca di $C$, il *successive halving*, che abbandona presto i valori poco promettenti e riduce il numero di selezioni.
 
-Tra i due gruppi si colloca una misura di dove va il tempo di esecuzione (*profiling*), che spiega perché la power iteration accelera poco e perché i tentativi successivi si sono spostati sul solver.
+Tra i primi due gruppi si colloca una misura di dove va il tempo di esecuzione (*profiling*), che spiega perché la power iteration accelera poco e perché i tentativi successivi si sono spostati sul solver.
 
 == Power iteration a kernel fisso
 
@@ -12,51 +13,51 @@ Nella column generation a ogni round il gradiente va calcolato per tutte le colo
 
 === Come funziona
 
-Con $m$ righe e un pool di $P$ colonne candidate, il calcolo dei gradienti $g = -Phi^T (y ast.op alpha)$ (Capitolo 2) costa $O(m P)$ a ogni round e per ogni fold interno. A kernel fisso il pool contiene tutti i monomi di grado $d$ e cresce come $O(n^d)$ nel numero $n$ di feature; a kernel variabile, a ogni fase di grado $g gt.eq 3$ contiene i prodotti tra le $n$ feature originali e le $B$ colonne scelte nella fase precedente, quindi $n B$ candidati (Capitolo 5). L'idea della power iteration è stimare, con un costo lineare in $n$, dove si concentrano i gradienti più negativi, e calcolare il gradiente esatto solo per un piccolo insieme di candidati, la *shortlist*, senza costruire né scandire il pool.
+Con $m$ righe e un pool di $P$ colonne candidate, il calcolo dei gradienti $g = -Phi^T (y ast.op alpha)$ (Capitolo 2) costa $O(m P)$ a ogni round e per ogni fold interno. A kernel fisso il pool contiene tutti i monomi di grado $d$ e cresce come $O(n^d)$ nel numero $n$ di feature; a kernel variabile, a ogni fase di grado $g gt.eq 3$ contiene i prodotti tra le $n$ feature originali e le $q = abs(S_(g-1))$ colonne scelte nella fase precedente, quindi $n q$ candidati (Capitolo 5). L'idea della power iteration è stimare, con un costo lineare in $n$, dove si concentrano i gradienti più negativi, e calcolare il gradiente esatto solo per un piccolo insieme di candidati, la *shortlist*, senza costruire né scandire il pool.
 
 La colonna aggiunta è quindi il minimo del gradiente sulla shortlist, non sul pool, e anche il criterio di arresto ($g gt.eq 0$ per tutti i candidati) è verificato solo sulla shortlist. La ricerca diventa *euristica*: perde la garanzia che, all'arresto, nessuna colonna del pool abbia gradiente negativo. La sua qualità si misura con l'*hit-rate*, la frazione di round in cui la shortlist contiene la colonna con il gradiente più negativo dell'intero pool.
 
 ==== Grado 2
 
-Sia $X in RR^(m times n)$ la matrice delle feature originali standardizzate di un fold interno e $w = y ast.op alpha$, dove $alpha$ sono i moltiplicatori duali del problema ridotto di quel fold. Il candidato di grado 2 associato alle feature $(i, k)$, con $i lt.eq k$, è $phi_(i k)(x) = c_(i k) x_i x_k$, con $c_(i k) = 1$ sulla diagonale e $sqrt(2)$ fuori diagonale. Il suo gradiente è
+Sia $X in RR^(m times n)$ la matrice delle feature originali standardizzate di un fold interno e $beta = y ast.op alpha$, dove $alpha$ sono i moltiplicatori duali del problema ridotto di quel fold. Il candidato di grado 2 associato alle feature $(i, k)$, con $i lt.eq k$, è $phi_(i k)(x) = c_(i k) x_i x_k$, con $c_(i k) = 1$ sulla diagonale e $sqrt(2)$ fuori diagonale. Il suo gradiente è
 
-$ g_(i k) = -c_(i k) sum_t w_t x_(t i) x_(t k) = -c_(i k) M_(i k), quad M = X^T "diag"(w) X in RR^(n times n). $
+$ g_(i k) = -c_(i k) sum_t beta_t x_(t i) x_(t k) = -c_(i k) M_(i k), quad M = X^T "diag"(beta) X in RR^(n times n). $
 
 $M$ è simmetrica e la colonna con il gradiente più negativo corrisponde alla voce più grande di $M$ (a meno del fattore $c_(i k)$). Costruire $M$ costa $O(m n^2)$, quanto scandire il pool, ma non serve costruirla per sapere dove sono le sue voci grandi. Se $M approx lambda z z^T$ con $z$ autovettore associato all'autovalore $lambda$ più grande in valore assoluto, allora $M_(i k) approx lambda z_i z_k$ è grande dove sono grandi entrambe le coordinate $abs(z_i)$ e $abs(z_k)$. L'autovettore si ottiene con la *power iteration* @golub2013matrix, che parte da un vettore casuale $z_0$ e itera
 
-$ z_(j+1) = (M z_j) / norm(M z_j), quad M z_j = X^T (w ast.op (X z_j)). $
+$ z_(j+1) = (M z_j) / norm(M z_j), quad M z_j = X^T (beta ast.op (X z_j)). $
 
-La seconda forma usa solo due prodotti matrice-vettore con $X$, di costo $O(m n)$ ciascuno, e non costruisce $M$. Dopo $s$ passi ($s = 20$ in tutti gli esperimenti del capitolo, con un seme fisso per l'inizializzazione) si prendono le $K = ceil(sqrt(n))$ coordinate di $z$ più grandi in valore assoluto. Ogni fold interno ha i propri moltiplicatori e quindi la propria shortlist: l'unione delle shortlist sui fold è l'insieme di feature su cui si costruiscono i candidati. Sono candidati i soli monomi $x_i x_k$ le cui *due* feature appartengono all'insieme, in numero dell'ordine di $K^2$ invece di $n^2$. Il gradiente esatto è calcolato per ogni fold su questi candidati e aggregato con la regola `mean_and_std` con $lambda = 3$ scelta nel Capitolo 4, e la colonna con punteggio più basso entra nel modello.
+La seconda forma usa solo due prodotti matrice-vettore con $X$, di costo $O(m n)$ ciascuno, e non costruisce $M$. Dopo $s$ passi ($s = 20$ in tutti gli esperimenti del capitolo, con un seme fisso per l'inizializzazione) si prendono le $ell = ceil(sqrt(n))$ coordinate di $z$ più grandi in valore assoluto. Ogni fold interno ha i propri moltiplicatori e quindi la propria shortlist: l'unione delle shortlist sui fold è l'insieme di feature su cui si costruiscono i candidati. Sono candidati i soli monomi $x_i x_k$ le cui *due* feature appartengono all'insieme, in numero dell'ordine di $ell^2$ invece di $n^2$. Il gradiente esatto è calcolato per ogni fold su questi candidati e aggregato con la regola `mean_and_std` con $lambda = 3$ scelta nel Capitolo 4, e la colonna con punteggio più basso entra nel modello.
 
 ==== Grado superiore al 2
 
-Un monomio di grado $d$ con indici $(i_1, dots, i_d)$ ha gradiente $g = -c sum_t w_t x_(t i_1) dots.c x_(t i_d) = -c T_(i_1 dots i_d)$, dove $c$ è la radice del coefficiente multinomiale e $T = sum_t w_t x_t^(times.o d)$ è un tensore simmetrico di ordine $d$ con $n^d$ voci. Il passo della power iteration, nella forma nota come *tensor power method* @delathauwer2000rank1 @kofidis2002rank1 @kolda2009tensor, contrae $T$ lungo $d - 1$ modi,
+Un monomio di grado $d$ con indici $(i_1, dots, i_d)$ ha gradiente $g = -c sum_t beta_t x_(t i_1) dots.c x_(t i_d) = -c T_(i_1 dots i_d)$, dove $c$ è la radice del coefficiente multinomiale e $T = sum_t beta_t x_t^(times.o d)$ è un tensore simmetrico di ordine $d$ con $n^d$ voci. Il passo della power iteration, nella forma nota come *tensor power method* @delathauwer2000rank1 @kofidis2002rank1 @kolda2009tensor, contrae $T$ lungo $d - 1$ modi,
 
 $
-  z arrow.l (T (z, dots, z, dot)) / norm(T (z, dots, z, dot)), quad T (z, dots, z, dot) = X^T (w ast.op (X z)^(d - 1)),
+  z arrow.l (T (z, dots, z, dot)) / norm(T (z, dots, z, dot)), quad T (z, dots, z, dot) = X^T (beta ast.op (X z)^(d - 1)),
 $
 
-dove la potenza è elemento per elemento. Il costo del passo è ancora $O(m n)$ e non dipende da $d$; cambia solo l'esponente. La shortlist contiene le $K = ceil(n^(1\/d))$ coordinate maggiori di $z$ e i candidati sono i monomi i cui $d$ indici stanno *tutti* nell'unione delle shortlist dei fold. Con $K = ceil(n^(1\/d))$ i candidati di una sola direzione sono dell'ordine di $n$ a ogni grado, contro $binom(n + d - 1, d)$ del pool; l'unione sui fold e sulle direzioni dell'ordine $r$ li aumenta.
+dove la potenza è elemento per elemento. Il costo del passo è ancora $O(m n)$ e non dipende da $d$; cambia solo l'esponente. La shortlist contiene le $ell = ceil(n^(1\/d))$ coordinate maggiori di $z$ e i candidati sono i monomi i cui $d$ indici stanno *tutti* nell'unione delle shortlist dei fold. Con $ell = ceil(n^(1\/d))$ i candidati di una sola direzione sono dell'ordine di $n$ a ogni grado, contro $binom(n + d - 1, d)$ del pool; l'unione sui fold e sulle direzioni dell'ordine $r$ li aumenta.
 
 ==== Ordine
 
-La power iteration seguita fino a convergenza dà una sola direzione, quella con l'autovalore maggiore in valore assoluto. Se la colonna con il gradiente più negativo carica su una direzione secondaria, non compare tra le coordinate grandi di $z$ e la shortlist non la contiene, per grande che sia $K$. L'hit-rate misurato sui cinque dataset del kernel fisso con il protocollo diretto e non nested della sezione sui miglioramenti del Capitolo 4 ($K$ da 2 a 10, $C = 1$, due modalità) conferma il limite: con $r = 1$ è del $24.8%$ a grado 2, del $4.8%$ a grado 3 e del $2.5%$ a grado 4.
+La power iteration seguita fino a convergenza dà una sola direzione, quella con l'autovalore maggiore in valore assoluto. Se la colonna con il gradiente più negativo carica su una direzione secondaria, non compare tra le coordinate grandi di $z$ e la shortlist non la contiene, per grande che sia $ell$. L'hit-rate misurato sui cinque dataset del kernel fisso con il protocollo diretto e non nested della sezione sui miglioramenti del Capitolo 4 ($K$ da 2 a 10, $C = 1$, due modalità) conferma il limite: con $r = 1$ è del $24.8%$ a grado 2, del $4.8%$ a grado 3 e del $2.5%$ a grado 4.
 
 L'estensione all'*ordine* $r$ mantiene un sottospazio di dimensione $r$ invece di un vettore. A grado 2 si itera il *metodo delle potenze a blocco* @golub2013matrix,
 
-$ Z_(j+1) = op("QR")(M Z_j), quad M Z_j = X^T (w ast.op (X Z_j)), $
+$ Z_(j+1) = op("QR")(M Z_j), quad M Z_j = X^T (beta ast.op (X Z_j)), $
 
-con $Z_j in RR^(n times r)$ e la fattorizzazione QR che tiene le colonne ortonormali: senza la QR tutte le colonne convergerebbero alla stessa direzione. Dopo $s$ passi le colonne di $Z$ approssimano i primi $r$ autovettori di $M$, e la shortlist è l'unione delle $K$ coordinate maggiori di ciascuna colonna. A kernel fisso e grado 3 o più il tensore non ha una fattorizzazione ortogonale e non esiste un analogo diretto della QR. Si usa la *deflazione sequenziale* @anandkumar2014tensor: si calcola una prima direzione $z_1$ con l'autovalore $lambda_1 = sum_t w_t (x_t^T z_1)^d$, e la seconda si cerca sottraendo a ogni passo la componente già trovata,
+con $Z_j in RR^(n times r)$ e la fattorizzazione QR che tiene le colonne ortonormali: senza la QR tutte le colonne convergerebbero alla stessa direzione. Dopo $s$ passi le colonne di $Z$ approssimano i primi $r$ autovettori di $M$, e la shortlist è l'unione delle $ell$ coordinate maggiori di ciascuna colonna. A kernel fisso e grado 3 o più il tensore non ha una fattorizzazione ortogonale e non esiste un analogo diretto della QR. Si usa la *deflazione sequenziale* @anandkumar2014tensor: si calcola una prima direzione $z_1$ con l'autovalore $lambda_1 = sum_t beta_t (x_t^T z_1)^d$, e la seconda si cerca sottraendo a ogni passo la componente già trovata,
 
-$ z arrow.l X^T (w ast.op (X z)^(d - 1)) - lambda_1 (z_1^T z)^(d - 1) z_1, $
+$ z arrow.l X^T (beta ast.op (X z)^(d - 1)) - lambda_1 (z_1^T z)^(d - 1) z_1, $
 
 e così via per le componenti successive. A differenza del caso matriciale, non c'è la garanzia che le direzioni ottenute siano ortogonali o approssimino i primi $r$ autovettori: la deflazione è un meccanismo euristico, verificato su dati sintetici (senza deflazione le componenti collassano sulla stessa direzione, con la deflazione si separano).
 
-Il costo per passo passa da $O(m n)$ a $O(r m n + n r^2)$, dove il secondo termine è la QR, e resta lineare in $n$ per $r$ fisso e piccolo. Il rango è il parametro che regola il compromesso: con $r = 1$ la ricerca è la più veloce e la più imprecisa, e al crescere di $r$ l'hit-rate sale ma la shortlist si allarga. Il caso limite $r = n$ coincide con la scansione del pool, senza alcun risparmio. La scelta di $r$ è discussa di seguito.
+Il costo per passo passa da $O(m n)$ a $O(r m n + n r^2)$, dove il secondo termine è la QR, e resta lineare in $n$ per $r$ fisso e piccolo. L'ordine è il parametro che regola il compromesso: con $r = 1$ la ricerca è la più veloce e la più imprecisa, e al crescere di $r$ l'hit-rate sale ma la shortlist si allarga. Il caso limite $r = n$ coincide con la scansione del pool, senza alcun risparmio. La scelta di $r$ è discussa di seguito.
 
 === Scelta dell'ordine r
 
-L'ordine $r$ è scelto con il protocollo diretto e non nested della sezione sui miglioramenti del Capitolo 4: K-fold con $K$ da 2 a 10, $C = 1$, i cinque dataset del kernel fisso (Capitolo 3) e due modalità, cioè 18 task per dataset e per grado. La power iteration con $r$ da 1 a 5 e $s = 20$ passi è confrontata con la scansione esaustiva, che usa la stessa regola (`mean_and_std` con $lambda = 3$) e lo stesso motore (`warm_primal`) della versione migliorata. Si misurano l'hit-rate e la coppia MCC e accelerazione. MCC e accelerazione sono calcolati sui soli task in cui la scansione e le cinque varianti della power iteration riescono e non scadono, così le medie sono accoppiate: sono 90 task su 90 a grado 2, 77 a grado 3 e 48 a grado 4: su `sonar` a grado 4 la scansione scade in quasi tutti i task e solo 3 task su 18 sono accoppiati. L'MCC è la media dei dataset, e l'accelerazione è il rapporto tra il tempo totale della scansione e quello della power iteration sugli stessi task.
+L'ordine $r$ è scelto con il protocollo diretto e non nested della sezione sui miglioramenti del Capitolo 4: K-fold con $K$ da 2 a 10, $C = 1$, i cinque dataset del kernel fisso (Capitolo 3) e due modalità, cioè 18 task per dataset e per grado. La power iteration con $r$ da 1 a 5 e $s = 20$ passi è confrontata con la scansione esaustiva, che usa la stessa regola (`mean_and_std` con $lambda = 3$) e lo stesso motore (`warm_primal`) della versione migliorata. Si misurano l'hit-rate e la coppia MCC e accelerazione. MCC e accelerazione sono calcolati sui soli task in cui la scansione e le cinque varianti della power iteration riescono e non scadono, così le medie sono accoppiate: sono 90 task su 90 a grado 2, 77 a grado 3 e 48 a grado 4; su `sonar` a grado 4 la scansione scade in quasi tutti i task e solo 3 task su 18 sono accoppiati. L'MCC è la media dei dataset, e l'accelerazione è il rapporto tra il tempo totale della scansione e quello della power iteration sugli stessi task.
 
 #figure(
   image("../img/06_hitrate_fisso.svg", width: 60%),
@@ -163,7 +164,7 @@ La power iteration è valutata con il protocollo nested del Capitolo 3, sugli st
   caption: [Tempo di esecuzione (ricerca di $C$ più fit finale): SVM con power iteration, SVM a scansione esaustiva, `SVC_KT` e `SVC_A`. Disposizione come nella figura precedente.],
 )
 
-*Qualità.* Rispetto alla scansione esaustiva la power iteration ha differenze di MCC comprese tra $-0.047$ e $+0.015$: $0.000$, $-0.047$ e $-0.020$ su `churn` ai gradi 2, 3 e 4, $-0.023$, $-0.015$ e $+0.015$ su `cancer`. Sono differenze dell'ordine delle deviazioni standard, che con cinque fold sono di $0.03$-$0.05$, tranne su `churn` a grado 3, dove la power iteration perde in tutti e 5 i fold; negli altri confronti fold per fold vince tra 0 e 2 fold su 5. Il quadro rispetto alle altre baseline è quello dei risultati sulla versione migliorata. Su `churn` `SVC_KT` e `SVC_A` restano sopra la SVM di circa $0.1$ ($0.741$ e $0.729$ contro $0.608$ a grado 2), e `SVC_L`, con le stesse colonne, è alla pari. Su `cancer` la power iteration supera `SVC_KT` e `SVC_A` ai gradi 2 e 4 ($0.925$ contro $0.725$ e $0.677$ a grado 2, $0.898$ contro $0.603$ e $0.558$ a grado 4), ed è sotto `SVC_L` di $0.019$, $0.008$ e $0.012$.
+*Qualità.* Rispetto alla scansione esaustiva la power iteration ha differenze di MCC comprese tra $-0.047$ e $+0.015$: $0.000$, $-0.047$ e $-0.020$ su `churn` ai gradi 2, 3 e 4, $-0.023$, $-0.015$ e $+0.015$ su `cancer`. Sono differenze dell'ordine delle deviazioni standard, che con cinque fold sono di $0.03$-$0.05$, tranne su `churn` a grado 3, dove la power iteration perde in tutti e 5 i fold; negli altri confronti fold per fold vince tra 0 e 2 fold su 5. Il quadro rispetto alle altre baseline è quello dei risultati sulla versione migliorata. Su `churn` `SVC_KT` e `SVC_A` restano sopra la SVM di circa $0.1$ ($0.741$ e $0.729$ contro $0.608$ a grado 2), e `SVC_L`, con le stesse colonne, è alla pari. Su `cancer` la power iteration supera `SVC_KT` e `SVC_A` a ogni grado, di molto ai gradi 2 e 4 ($0.925$ contro $0.725$ e $0.677$ a grado 2, $0.898$ contro $0.603$ e $0.558$ a grado 4), ed è sotto `SVC_L` di $0.019$, $0.008$ e $0.012$.
 
 *Modelli.* La power iteration sceglie meno colonne della scansione a ogni grado, e la differenza cresce con il grado: su `churn` da $10.0$ a $9.4$, da $40.8$ a $29.4$ e da $61.2$ a $41.2$, su `cancer` da $12.8$ a $3.6$, da $14.8$ a $9.6$ e da $26.0$ a $8.4$. Con la shortlist, i candidati sono in numero minore e la ricerca si ferma prima.
 
@@ -177,17 +178,17 @@ La power iteration descritta nella sezione precedente stima, con un costo linear
 
 === Come funziona
 
-Nelle fasi di grado $g gt.eq 3$ i candidati sono i prodotti $x_i y_j$ tra una feature originale e una colonna $y_j$ scelta nella fase precedente. Detta $Y in RR^(m times B)$ la matrice di queste colonne, il gradiente del candidato $(i, j)$ è $g_(i j) = -c N_(i j)$ con
+Nelle fasi di grado $g gt.eq 3$ i candidati sono i prodotti $x_i y_j$ tra una feature originale e una colonna $y_j$ scelta nella fase precedente. Detta $Y in RR^(m times q)$ la matrice di queste $q$ colonne, il gradiente del candidato $(i, j)$ è $g_(i j) = -c R_(i j)$ con
 
-$ N = X^T "diag"(w) Y in RR^(n times B), $
+$ R = X^T "diag"(beta) Y in RR^(n times q), $
 
-una matrice rettangolare. Le sue voci grandi si cercano tra i vettori singolari dominanti, con un'iterazione alternata sui due lati (*orthogonal iteration* @golub2013matrix, la stessa idea delle SVD approssimate randomizzate @halko2011randomness) che non costruisce $N$:
+una matrice rettangolare. Le sue voci grandi si cercano tra i vettori singolari dominanti, con un'iterazione alternata sui due lati (*orthogonal iteration* @golub2013matrix, la stessa idea delle SVD approssimate randomizzate @halko2011randomness) che non costruisce $R$:
 
-$ u arrow.l N v = X^T (w ast.op (Y v)), quad v arrow.l N^T u = Y^T (w ast.op (X u)), $
+$ u arrow.l R v = X^T (beta ast.op (Y v)), quad v arrow.l R^T u = Y^T (beta ast.op (X u)), $
 
-con normalizzazione a ogni passo, di costo $O(m (n + B))$. La shortlist prende le $ceil(sqrt(n))$ coordinate maggiori di $u$ tra le feature originali e le $ceil(sqrt(B))$ maggiori di $v$ tra le colonne della fase precedente; i candidati sono i prodotti tra i due insiemi. La fase di grado 2 usa lo schema quadrato descritto sopra.
+con normalizzazione a ogni passo, di costo $O(m (n + q))$. La shortlist prende le $ceil(sqrt(n))$ coordinate maggiori di $u$ tra le feature originali e le $ceil(sqrt(q))$ maggiori di $v$ tra le colonne della fase precedente; i candidati sono i prodotti tra i due insiemi. La fase di grado 2 usa lo schema quadrato descritto sopra.
 
-L'ordine $r$ si estende come a kernel fisso: la QR è applicata alle due matrici $U in RR^(n times r)$ e $V in RR^(B times r)$ dell'iterazione alternata, che approssimano i primi $r$ vettori singolari di $N$.
+L'ordine $r$ si estende come a kernel fisso: la QR è applicata alle due matrici $U in RR^(n times r)$ e $V in RR^(q times r)$ dell'iterazione alternata, che approssimano i primi $r$ vettori singolari di $R$.
 
 === Scelta dell'ordine r
 
@@ -208,17 +209,17 @@ Nella fase di grado 2 l'hit-rate sale da $26%$ e $49%$ (`churn` e `orange`) a $9
   caption: [MCC medio della power iteration contro l'ordine $r$ nel kernel variabile, con la scansione esaustiva tratteggiata, sui task accoppiati (3 su 18 per `churn`, 5 su 18 per `orange`). Sopra ogni punto l'accelerazione rispetto alla scansione. L'anello indica l'ordine scelto.],
 )
 
-Con $r = 1$ l'accelerazione è enorme ($87$ e $17$ volte) ma l'MCC è nettamente inferiore alla scansione ($0.542$ contro $0.808$ su `churn`, $0.483$ contro $0.529$ su `orange`). Da $r = 2$ su `churn` e da $r = 3$ su `orange` l'MCC si avvicina a quello della scansione, e l'accelerazione cala da $11$ a $2.5$ volte su `churn` e da $9.3$ a $1.6$ su `orange`. *L'ordine scelto è $r = 4$*, lo stesso in tutte le fasi: hit-rate alto anche a gradi $gt.eq 3$ ($60%$ e $85%$) con un'accelerazione ancora apprezzabile ($5.9$ e $1.5$ volte). L'ordine $r = 5$ ha un hit-rate più alto ma un'accelerazione più bassa. Una variante con $r = 3$ nella fase di grado 2 e $r = 4$ oltre, provata con lo stesso protocollo, non ha dato vantaggi misurabili rispetto a $r = 4$ costante.
+Con $r = 1$ l'accelerazione è enorme ($87$ e $17$ volte) ma l'MCC è nettamente inferiore alla scansione ($0.542$ contro $0.808$ su `churn`, $0.483$ contro $0.529$ su `orange`). Da $r = 2$ su `churn` e da $r = 3$ su `orange` l'MCC si avvicina a quello della scansione, e l'accelerazione cala, da $r = 2$ a $r = 5$, da $11$ a $2.5$ volte su `churn` e da $9.3$ a $1.5$-$1.6$ su `orange` ($1.5$ a $r = 4$, $1.6$ a $r = 5$). *L'ordine scelto è $r = 4$*, lo stesso in tutte le fasi: hit-rate alto anche a gradi $gt.eq 3$ ($60%$ e $85%$) con un'accelerazione ancora apprezzabile ($5.9$ e $1.5$ volte). L'ordine $r = 5$ ha un hit-rate più alto, ma su `churn` un'accelerazione molto più bassa ($2.5$ contro $5.9$ volte). Una variante con $r = 3$ nella fase di grado 2 e $r = 4$ oltre, provata con lo stesso protocollo, non ha dato vantaggi misurabili rispetto a $r = 4$ costante.
 
 === Risultati
 
-La power iteration è valutata con lo stesso protocollo nested dei risultati del Capitolo 5: stessi fold esterni, stessa griglia di 13 valori di $C$ e stessa regola unica di scelta di $C$. La ricerca è la ladder a fasi di grado con la regola `mean_and_std` con $lambda = 3$, in cui la scelta dei candidati di ogni fase passa dalla shortlist della power iteration bipartita con $r = 4$ e $s = 20$; non ha tetto sul grado e non usa screening, filtro sul peso né `patience`. Ha un limite di 30 minuti per ogni selezione, che nella baseline e nella versione migliorata non c'è. Una selezione interrotta al limite ha un modello incompleto e non partecipa alla scelta di $C$, come le selezioni fallite; il suo tempo, di 30 minuti, conta comunque nel tempo di esecuzione. I confronti sono con la baseline `meta_exhaustive`, sulla sua griglia di 6 valori di $C$, e con la versione migliorata, sulla griglia di 13 valori; la power iteration è riportata sulla griglia di 13 valori e ristretta ai 6 valori della baseline.
+La power iteration è valutata con lo stesso protocollo nested dei risultati del Capitolo 5: stessi fold esterni, stessa griglia di 13 valori di $C$ e stessa regola unica di scelta di $C$. La ricerca è quella a fasi di grado del Capitolo 5, con la regola `mean_and_std` con $lambda = 3$, in cui la scelta dei candidati di ogni fase passa dalla shortlist della power iteration bipartita con $r = 4$ e $s = 20$; non ha tetto sul grado e non usa screening, filtro sul peso né `patience`. Ha un limite di 30 minuti per ogni selezione, che nella baseline e nella versione migliorata non c'è. Una selezione interrotta al limite ha un modello incompleto e non partecipa alla scelta di $C$, come le selezioni fallite; il suo tempo, di 30 minuti, conta comunque nel tempo di esecuzione. I confronti sono con la baseline `meta_exhaustive`, sulla sua griglia di 6 valori di $C$, e con la versione migliorata, sulla griglia di 13 valori; la power iteration è riportata sulla griglia di 13 valori e ristretta ai 6 valori della baseline.
 
 #figure(
   table(
-    columns: (1.25fr, 1fr, 1fr, 1fr),
+    columns: (1.05fr, 1fr, 1.05fr, 1fr),
     align: center + horizon,
-    [*Cella*], [*MCC baseline*], [*MCC migliorata*], [*MCC power iteration*],
+    [*Cella*], [*MCC baseline*], [*MCC migliorata*], [*MCC PI*],
 
     [`churn` normale], [$0.843 plus.minus 0.041$], [$0.796 plus.minus 0.040$], [*$0.844 plus.minus 0.022$*],
 
@@ -293,9 +294,9 @@ Il quadro spiega i risultati della power iteration. La power iteration riduce so
 
 #figure(
   table(
-    columns: (1.4fr, 1fr, 1fr, 1fr, 1fr),
+    columns: (1.65fr, 1fr, 1fr, 1.2fr, 1fr),
     align: center + horizon,
-    [*Cella*], [*Iterazioni per solve (mediana)*], [*ms per solve*], [*µs per iterazione*], [*Righe inattive*],
+    [*Cella*], [*Iterazioni per solve (mediana)*], [*ms/solve*], [*µs/iterazione*], [*Righe inattive*],
     [`cancer` fisso g3], [12], [5.2], [355], [$76%$],
     [`ionosphere` fisso g3], [4], [28.6], [3746], [$73%$],
     [`sonar` fisso g3], [3], [108], [27635], [$45%$],
@@ -312,11 +313,11 @@ Il quadro spiega i risultati della power iteration. La power iteration riduce so
   caption: [Solve warm della selezione, medie su tutti i solve della cella (modalità normale e sbilanciata insieme): mediana delle iterazioni del simplesso, tempo medio per solve, tempo per iterazione e quota media di righe con margine strettamente maggiore di 1 all'ottimo.],
 )
 
-Nelle celle *larghe* (`sonar`, `ionosphere`, `cancer` ai gradi alti) bastano pochissime iterazioni, ma ognuna costa molto, perché il costo di un'iterazione cresce con il numero di colonne del modello: su `sonar` a grado 3 un solve fa in mediana 3 iterazioni e costa $108$ ms. Nelle celle *alte* (`churn`, `orange`, `german`, con migliaia di righe) il costo per iterazione è basso, ma un solve ne richiede centinaia. In entrambi i casi una quota grande delle righe è inattiva: dal $43%$ all'$80%$ delle righe ha margine strettamente maggiore di 1, cioè moltiplicatore nullo, e non contribuisce né all'ottimo né al gradiente. Da queste due osservazioni nascono i tentativi della sezione seguente.
+Nelle celle *larghe* (`sonar`, `ionosphere`, `cancer` ai gradi alti) bastano pochissime iterazioni, ma ognuna costa molto, perché il costo di un'iterazione cresce con il numero di colonne del modello: su `sonar` a grado 3 un solve fa in mediana 3 iterazioni e costa $108$ ms. Nelle celle *alte* (`churn`, `orange`, `german`, con migliaia di righe) il costo per iterazione è basso, ma un solve ne richiede centinaia. In entrambi i casi una quota grande delle righe è inattiva: su tutte le celle, comprese quelle ai gradi 2 e 4 non riportate in tabella, dal $43%$ all'$80%$ delle righe ha margine strettamente maggiore di 1, cioè moltiplicatore nullo, e non contribuisce né all'ottimo né al gradiente. Da queste due osservazioni nascono i tentativi della sezione seguente.
 
 == Interventi sul motore
 
-Gli interventi sono quattro: i parametri di Gurobi, un limite sulle iterazioni del simplesso, la rimozione delle righe inattive e una ricerca di $C$ che scarta presto i valori meno promettenti. I primi tre non cambiano il modello, il quarto cambia il protocollo di scelta di $C$.
+Gli interventi sono tre: i parametri di Gurobi, un limite sulle iterazioni del simplesso e la rimozione delle righe inattive. Nessuno dei tre cambia il modello.
 
 === Parametri del solver
 
@@ -328,7 +329,7 @@ Durante la selezione non serve l'ottimo esatto a ogni round: basta un gradiente 
 - un solve interrotto per limite di iterazioni non conserva il progresso: il solve successivo riparte da zero (2447 iterazioni contro le 113 del solve warm completo), e una sequenza di 200 solve da 5 iterazioni non arriva mai all'ottimo. Il progresso si conserva solo salvando la base dopo l'interruzione e rimettendola a mano (129 iterazioni);
 - nel punto interrotto i moltiplicatori duali non sono ammissibili: dopo 3 iterazioni vanno da $-3.31$ a $4.05$ con $C = 1$, e 16 su 600 sono fuori dall'intervallo $[0, C]$. Il gradiente calcolato da quei valori non garantisce più il significato del criterio di arresto, $g gt.eq 0$ per tutti i candidati.
 
-Allargare la tolleranza di ottimalità (`OptimalityTol` da $10^(-4)$ a $10^(-2)$) non accorcia il percorso del simplesso (113 iterazioni in tutti i casi), e un barrier inesatto risparmia al più il $10$-$25%$ rispetto al barrier esatto, con duali lontani da quelli esatti.
+Allargare la tolleranza di ottimalità (`OptimalityTol` da $10^(-4)$ a $10^(-2)$) non accorcia il percorso del simplesso (113 iterazioni in tutti i casi), e un metodo a barriera inesatto risparmia al più il $10$-$25%$ rispetto a quello esatto, con duali lontani da quelli esatti.
 
 La versione praticabile del CAP rimette la base a mano dopo ogni interruzione, calcola il gradiente dai duali del punto interrotto e, quando la regola indica l'arresto, risolve il modello all'ottimo e ripete il controllo, così che l'arresto mantenga il suo significato. Su `churn`, kernel fisso di grado 2, $C = 1$ e 5 fold interni, la selezione con CAP di 50, 20 e 5 iterazioni impiega $5.4$, $6.0$ e $5.5$ secondi contro i $4.1$ della selezione esatta, cioè da 1.3 a 1.5 volte di più, con un numero totale di iterazioni più alto (da $82000$ a $90000$ contro $64000$). Le colonne finali e l'MCC sono gli stessi, ma l'ordine di inserimento cambia già dalla seconda colonna. Il lavoro non viene risparmiato, solo rimandato: i solve troncati lasciano il modello lontano dall'ottimo, e i falsi arresti, 4-5 per selezione, richiedono ciascuno un solve esatto che parte da quel punto ed è più lungo di un solve della selezione esatta (in media 2900-3200 iterazioni contro 1800).
 
@@ -370,9 +371,9 @@ Lo shrinking accelera solo su `churn`, di 1.16 volte a kernel fisso e di 1.34 a 
 
 La quota di righe attive da sola non spiega il guadagno. `churn` e `cancer` ne tengono la stessa quota ($42$-$49%$), ma su `cancer` i solve costano pochi millisecondi e il risparmio è assorbito dalla gestione della base e dai controlli; `orange` ha più righe di `churn`, ma ne tiene attive il $72$-$73%$, e non guadagna nulla. Il guadagno richiede insieme molte righe e poche righe attive, una combinazione che tra i sei dataset si presenta solo su `churn`. Lo shrinking non è stato adottato.
 
-=== Ricerca di C con successive halving
+== Ricerca di $C$ con successive halving
 
-L'ultimo intervento non riguarda il singolo solve ma il numero di selezioni. La ricerca di $C$ esegue una selezione completa per ognuno dei 13 valori della griglia e sceglie quello con l'MCC interno più alto (Capitolo 3). Il *successive halving* @jamieson2016nonstochastic fa partire insieme tutte le configurazioni con un budget piccolo, scarta la metà peggiore e raddoppia il budget delle sopravvissute, finché ne resta una. Applicato alla nostra ricerca, il budget è il numero di round: dopo $b_0$ round si confronta l'MCC interno dei 13 valori di $C$, si tengono i 7 migliori, dopo $2 b_0$ round i 4 migliori, e così via fino all'ultimo, che completa la selezione.
+L'ultimo tentativo non riguarda il solver ma il numero di selezioni, e a differenza dei precedenti cambia il protocollo di scelta di $C$. La ricerca di $C$ esegue una selezione completa per ognuno dei 13 valori della griglia e sceglie quello con l'MCC interno più alto (Capitolo 3). Il *successive halving* @jamieson2016nonstochastic fa partire insieme tutte le configurazioni con un budget piccolo, scarta la metà peggiore e raddoppia il budget delle sopravvissute, finché ne resta una. Applicato alla nostra ricerca, il budget è il numero di round: dopo $b_0$ round si confronta l'MCC interno dei 13 valori di $C$, si tengono i 7 migliori, dopo $2 b_0$ round i 4 migliori, e così via fino all'ultimo, che completa la selezione.
 
 La tecnica è stata provata in simulazione, senza nuove esecuzioni, dalle traiettorie salvate durante le esecuzioni nested: per ogni selezione si conoscono l'MCC interno dopo ogni round e il tempo di ogni solve. Il tempo di una selezione interrotta dopo $b$ round è stimato riscalando il suo tempo totale con la quota del tempo di Gurobi dei primi $b$ round. Il fit finale sul fold esterno esiste solo per il $C$ scelto dalla ricerca completa, per cui la simulazione misura la scelta sull'MCC interno: quante volte il successive halving sceglie lo stesso $C$ della ricerca completa, e quanto MCC interno perde il $C$ che sceglie.
 
@@ -380,7 +381,12 @@ La tecnica è stata provata in simulazione, senza nuove esecuzioni, dalle traiet
   table(
     columns: (1fr, 0.6fr, 1fr, 1fr, 1fr, 1fr),
     align: center + horizon,
-    [*Macchina*], [*$b_0$*], [*Stesso $C$*], [*Accelerazione*], [*MCC interno perso (media)*], [*Celle con perdita $> 0.01$*],
+    [*Macchina*],
+    [*$b_0$*],
+    [*Stesso $C$*],
+    [*Accelerazione*],
+    [*MCC interno perso (media)*],
+    [*Celle con perdita $> 0.01$*],
     table.cell(rowspan: 4)[fisso], [1], [$20%$], [$13.5 times$], [$0.034$], [$61%$],
     [2], [$27%$], [$12.9 times$], [$0.029$], [$54%$],
     [5], [$41%$], [$10.8 times$], [$0.025$], [$44%$],
@@ -402,4 +408,4 @@ L'accelerazione è grande, da 3.4 a 13.5 volte, ma il successive halving sceglie
 
 == Sintesi del capitolo
 
-Nessuno dei tentativi di accelerazione è entrato nelle macchine definitive. La power iteration è una ricerca euristica che a kernel fisso dà un MCC equivalente alla scansione esaustiva, con modelli più piccoli, ma accelera solo a grado 4; a kernel variabile, senza le tecniche del Capitolo 5, è più lenta della baseline. Il profiling ne spiega il limite: in quasi tutte le celle il tempo è speso nella soluzione del problema ridotto, non nella scansione del pool. Sul solver, i parametri di Gurobi non cambiano nulla, un limite sulle iterazioni rimanda il lavoro invece di risparmiarlo, lo shrinking delle righe, esatto, conviene solo su un dataset con molte righe e poche righe attive, e il successive halving su $C$ accelera molto ma sceglie male il $C$ in quasi metà dei casi. Un guadagno ulteriore richiederebbe di intervenire dentro il solver, con un metodo che sfrutti la struttura del problema (come fanno i solver specializzati per le SVM), restando nel primale: è una delle direzioni discusse nelle conclusioni.
+*Nessuno* dei tentativi di accelerazione è entrato nelle macchine definitive. La power iteration è una ricerca euristica che a kernel fisso dà un MCC equivalente alla scansione esaustiva, con modelli più piccoli, ma accelera solo a grado 4; a kernel variabile, senza le tecniche del Capitolo 5, è più lenta della baseline. Il *profiling* ne spiega il limite: in quasi tutte le celle il tempo è speso nella soluzione del problema ridotto, non nella scansione del pool. Sul solver, i parametri di Gurobi non cambiano nulla, un limite sulle iterazioni rimanda il lavoro invece di risparmiarlo, e lo shrinking delle righe, esatto, conviene solo su un dataset con molte righe e poche righe attive. Il successive halving su $C$, infine, accelera molto ma sceglie male il $C$ in quasi metà dei casi. Un guadagno ulteriore richiederebbe di intervenire dentro il solver, con un metodo che sfrutti la struttura del problema (come fanno i solver specializzati per le SVM), restando nel primale: è una delle direzioni discusse nelle conclusioni.
