@@ -50,6 +50,12 @@ N_JOBS = int(os.environ.get("N_JOBS", "2" if SMOKE else "24"))
 K_OUTER, K_INNER = 5, 5
 SEED = 25
 VARIANTS = {"normale": False, "sbilanciata": True}
+# 59 (17/11/2026): C_TOP=5 extends the SVC_RBF C grid to 1e5 (17 values). The
+# first 65 configurations keep their grid index, so a copy of the 54 checkpoint
+# (without its SVC_RBF final fits) is reused and only the new ones run. KINDS
+# limits the classifiers, SUFFIX goes in the output names.
+C_TOP = int(os.environ.get("C_TOP", "3"))
+SUFFIX = os.environ.get("SUFFIX", "")
 
 
 def grid(**axes):
@@ -57,11 +63,13 @@ def grid(**axes):
 
 
 GRIDS = {
-    "SVC_RBF": grid(C=m44.Cs, gamma_mult=[0.01, 0.1, 1.0, 10.0, 100.0]),
+    "SVC_RBF": grid(C=[10.0 ** (e / 2) for e in range(-6, 2 * C_TOP + 1)], gamma_mult=[0.01, 0.1, 1.0, 10.0, 100.0]),
     "RF": grid(n_estimators=[500], max_depth=[None, 5, 10], max_features=["sqrt", 0.3, 0.6],
                min_samples_leaf=[1, 5]),
     "XGB": grid(n_estimators=[100, 300], learning_rate=[0.05, 0.1], max_depth=[3, 6], subsample=[0.8, 1.0]),
 }
+if "KINDS" in os.environ:
+    GRIDS = {k: GRIDS[k] for k in os.environ["KINDS"].split()}
 if SMOKE:
     GRIDS = {k: v[:2] for k, v in GRIDS.items()}
 
@@ -110,7 +118,7 @@ def final_task(kind, params, balanced, train_x, train_y, test_x, test_y):
 
 def main():
     name = sys.argv[-1]
-    ckpt_path = f"ckpt_54_{name}.pkl"
+    ckpt_path = f"ckpt_54{SUFFIX}_{name}.pkl"
     store = pickle.load(open(ckpt_path, "rb")) if os.path.exists(ckpt_path) else {}
     dataset = m44.load_dataset(name)
     x = dataset.iloc[:, :-1].to_numpy(float)
@@ -177,7 +185,7 @@ def main():
 
     out = {"dataset": name, "k_outer": K_OUTER, "k_inner": K_INNER, "n_jobs": N_JOBS, "smoke": SMOKE,
            "griglie": GRIDS, "outer_folds": folds, "riassunto": summary, "run_wall_time": time.time() - start}
-    with open(f"risultati_54_{name}.json", "w") as f:
+    with open(f"risultati_54{SUFFIX}_{name}.json", "w") as f:
         json.dump(out, f, indent=1, default=m44.to_jsonable)
     print("FATTO", flush=True)
 
