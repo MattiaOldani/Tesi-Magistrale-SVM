@@ -1,5 +1,3 @@
-#set heading(numbering: "1.")
-
 = SVM e Column Generation
 
 Questo capitolo introduce gli strumenti su cui si regge il resto del lavoro. Si parte dalla formulazione della SVM soft margin e dalle funzioni kernel, si confronta l'addestramento nel duale con quello nel primale e si mostra perché il secondo, privo del kernel trick, richieda un meccanismo diverso per lavorare con mappe di feature di grande dimensione: la column generation.
@@ -32,7 +30,7 @@ $ K(x, z) = phi(x)^T phi(z). $
 
 Nell'esempio precedente si verifica che $phi(x)^T phi(z) = x_1^2 z_1^2 + 2 x_1 x_2 z_1 z_2 + x_2^2 z_2^2 = (x^T z)^2$, cioè che il prodotto scalare nello spazio mappato si ottiene con un solo prodotto scalare nello spazio originale. Una funzione simmetrica è un kernel valido se e solo se, per ogni insieme di punti, la matrice di Gram $[K(x_i, x_j)]_(i j)$ è semidefinita positiva (teorema di Mercer @mercer1909 @scholkopf2002kernels); in tal caso esiste una mappa $phi$, eventualmente di dimensione infinita, di cui $K$ è il prodotto scalare.
 
-I kernel più usati sono il polinomiale, $K(x, z) = (x^T z + c)^d$, e il gaussiano, $K(x, z) = exp(-gamma norm(x - z)^2)$. Il secondo corrisponde a una mappa di dimensione infinita, che non può essere costruita in modo esplicito. Il primo ha invece una mappa di dimensione finita, che per gradi bassi si può costruire in modo esplicito e usare con una SVM lineare @chang2010poly, e per questo è il kernel adottato in questa tesi, nella sua versione omogenea $K(x, z) = (x^T z)^d$. Per il teorema multinomiale,
+I kernel più usati sono il polinomiale, $K(x, z) = (x^T z + c)^d$, e il gaussiano, $K(x, z) = exp(-gamma norm(x - z)^2)$. Il secondo corrisponde a una mappa di dimensione infinita, che non può essere costruita in modo esplicito per intero; il Capitolo 8 mostra che, troncata a un grado finito, si riduce ai monomi del kernel polinomiale con pesi diversi. Il primo ha invece una mappa di dimensione finita, che per gradi bassi si può costruire in modo esplicito e usare con una SVM lineare @chang2010poly, e per questo è il kernel adottato in questa tesi, nella sua versione omogenea $K(x, z) = (x^T z)^d$. Per il teorema multinomiale,
 
 $ (x^T z)^d = sum_(p_1 + dots.c + p_n = d) (d!) / (p_1! dots.c p_n!) product_(i=1)^n x_i^(p_i) z_i^(p_i), $
 

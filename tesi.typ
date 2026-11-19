@@ -31,13 +31,20 @@
 
 #dedication[#include "capitoli/00_dedica.typ"]
 
-#show: acknowledgements
-
-#include "capitoli/00_ringraziamenti.typ"
-
-#toc // table of contents
+#{
+  set page(footer: context align(center, counter(page).display()))
+  outline(title: list[Indice], indent: 1em, target: target)
+}
 
 #show: mainmatter
+
+#set page(header: context {
+  let here-page = here().page()
+  if query(heading.where(level: 1)).any(h => h.location().page() == here-page) { return }
+  let before = query(heading.where(level: 1).before(here()))
+  upper(text(style: "italic", "Capitolo " + counter(heading.where(level: 1)).display() + " – " + before.last().body))
+  h(1fr) + counter(page).display()
+})
 
 #include "capitoli/01_introduzione.typ"
 #include "capitoli/02_SVM_CG.typ"
@@ -46,9 +53,14 @@
 #include "capitoli/05_kernel_variabile.typ"
 #include "capitoli/06_tentativi_accelerazione.typ"
 #include "capitoli/07_selezione_multipla.typ"
+#include "capitoli/08_kernel_rbf.typ"
 #include "capitoli/08_confronto_classificatori.typ"
 #include "capitoli/09_conclusioni.typ"
 
 #show: backmatter
+#set page(header: none)
+#set page(footer: context align(center, counter(page).display()))
 
 #bibliography(full: true, "bibliografia.bib")
+
+#include "capitoli/00_ringraziamenti.typ"

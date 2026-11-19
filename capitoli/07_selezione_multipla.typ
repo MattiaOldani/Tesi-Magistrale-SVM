@@ -1,5 +1,3 @@
-#set heading(numbering: "1.")
-
 = Selezione multipla di colonne
 
 Le macchine dei Capitoli 4 e 5 aggiungono una sola colonna per iterazione: la regola di selezione sceglie il candidato con il punteggio più negativo, si risolve di nuovo il problema esteso e si ricalcolano i gradienti su tutto il pool. Il costo della selezione è quindi proporzionale al numero di colonne scelte, perché ogni colonna costa un'ottimizzazione e una scansione del pool. Nella column generation è pratica comune aggiungere a ogni iterazione più colonne con costo ridotto negativo @lubbecke2005 @desrosiers2005primer: le iterazioni diminuiscono, a fronte di problemi intermedi più grandi e di colonne scelte con informazione meno aggiornata.
@@ -44,7 +42,7 @@ Il profiling suggerisce quindi una via intermedia: aggiungere più di una colonn
 
 == Regole di selezione multipla
 
-Sia $N$ il numero di candidati con punteggio negativo nel round corrente e $P$ la dimensione del pool del grado. Sono state definite due famiglie di regole, con tre valori ciascuna, scelti sulle quantità misurate dal profiling:
+Sia $N$ il numero di candidati con punteggio negativo nel round corrente e $P$ la dimensione del pool del grado. Sono state definite due famiglie di regole, con tre valori relativi e quattro fissi, scelti sulle quantità misurate dal profiling:
 
 #align(center)[
   #table(
@@ -52,13 +50,13 @@ Sia $N$ il numero di candidati con punteggio negativo nel round corrente e $P$ l
     align: (left, left, left),
     [*Regola*], [*Colonne aggiunte nel round*], [*Valori*],
     [relativa (`rel`)], [$K = ceil(p dot N)$], [$p in {5%, 15%, 25%}$],
-    [fissa (`fix`)], [$K = min(ceil(x dot P), N)$], [$x in {0.1%, 0.3%, 0.5%}$],
+    [fissa (`fix`)], [$K = min(ceil(x dot P), N)$], [$x in {0.1%, 0.25%, 0.3%, 0.5%}$],
   )
 ]
 
-In entrambe si aggiungono i $K$ candidati con il punteggio più negativo. La regola relativa si adatta al round: aggiunge molto all'inizio, quando le negative sono tante, e sempre meno verso la fine. La regola fissa aggiunge un numero costante di colonne, proporzionale al pool, finché ce ne sono abbastanza. Le percentuali fisse sono basse perché il profiling mostra che le negative sono già poche: sul pool di `sonar` a grado 4 lo 0.5% vale circa 3000 colonne per round, mentre su `churn` a grado 2 una sola. Il criterio di arresto non cambia: la selezione si ferma quando nessun punteggio è negativo. La regola di punteggio (`mean_and_std` con $lambda = 3$) resta quella del Capitolo 4. Con $K = 1$ si ritrova esattamente la macchina del Capitolo 4, che fa da riferimento.
+In entrambe si aggiungono i $K$ candidati con il punteggio più negativo. La regola relativa si adatta al round: aggiunge molto all'inizio, quando le negative sono tante, e sempre meno verso la fine. La regola fissa aggiunge un numero costante di colonne, proporzionale al pool, finché ce ne sono abbastanza. Le percentuali fisse sono basse perché il profiling mostra che le negative sono già poche: sul pool di `sonar` a grado 4 lo 0.5% vale circa 3000 colonne per round, mentre su `churn` a grado 2 una sola. Il criterio di arresto non cambia: la selezione si ferma quando nessun punteggio è negativo. La regola di punteggio (`mean_and_std` con $lambda = 3$) resta quella del Capitolo 4. Con $K = 1$ si ritrova esattamente la macchina del Capitolo 4, che fa da riferimento. Il valore `fix` 0.25% è stato aggiunto dopo i primi risultati, come valore intermedio tra 0.1% e 0.5%, ed eseguito con tutti i motori; è la regola scelta per il confronto finale (Capitolo 9).
 
-*Protocollo.* Le sei regole sono valutate nella macchina completa con il protocollo nested del Capitolo 3, sugli stessi fold, sugli stessi cinque dataset e ai gradi 2, 3 e 4: per ogni regola, ogni fold esterno e ogni modalità si sceglie $C$ con l'MCC interno più alto e si esegue il fit finale sul train esterno. Il riferimento $K = 1$ è la versione migliorata del Capitolo 4, non rieseguita. I tempi sono tempi di esecuzione nel senso del Capitolo 4 (selezioni su tutta la griglia di $C$ più fit finale) e il limite di tempo per esecuzione è quello del Capitolo 4. Il confronto tra le sette alternative ($K = 1$ e le sei regole) usa il test di Friedman @friedman1937 con il post-hoc di Nemenyi @demsar2006, con blocchi dati da dataset, modalità, grado e fold esterno: 150 blocchi, e una differenza critica di $0.736$ sul rango medio.
+*Protocollo.* Le sette regole sono valutate nella macchina completa con il protocollo nested del Capitolo 3, sugli stessi fold, sugli stessi cinque dataset e ai gradi 2, 3 e 4: per ogni regola, ogni fold esterno e ogni modalità si sceglie $C$ con l'MCC interno più alto e si esegue il fit finale sul train esterno. Il riferimento $K = 1$ è la versione migliorata del Capitolo 4, non rieseguita. I tempi sono tempi di esecuzione nel senso del Capitolo 4 (selezioni su tutta la griglia di $C$ più fit finale) e il limite di tempo per esecuzione è quello del Capitolo 4. Il confronto tra le otto alternative ($K = 1$ e le sette regole) usa il test di Friedman @friedman1937 con il post-hoc di Nemenyi @demsar2006, con blocchi dati da dataset, modalità, grado e fold esterno: 150 blocchi, e una differenza critica di $0.857$ sul rango medio.
 
 == Risultati con il motore `warm_primal`
 
@@ -67,20 +65,21 @@ In entrambe si aggiungono i $K$ candidati con il punteggio più negativo. La reg
     columns: 3,
     align: (left, center, center),
     [*Regola*], [*Rango medio MCC*], [*Rango medio tempo*],
-    [`fix` 0.5%], [4.127], [*2.720*],
-    [`fix` 0.3%], [4.183], [2.833],
-    [`fix` 0.1%], [4.063], [3.460],
-    [`rel` 25%], [3.803], [4.333],
-    [`rel` 15%], [3.887], [4.587],
-    [`rel` 5%], [3.883], [4.947],
-    [$K = 1$], [4.053], [5.120],
+    [`fix` 0.25%], [4.440], [*3.100*],
+    [`fix` 0.5%], [4.643], [3.340],
+    [`fix` 0.3%], [4.740], [3.407],
+    [`fix` 0.1%], [4.620], [4.087],
+    [`rel` 25%], [4.293], [5.080],
+    [`rel` 15%], [4.340], [5.373],
+    [`rel` 5%], [4.370], [5.767],
+    [$K = 1$], [4.553], [5.847],
   ),
-  caption: [Motore `warm_primal`: rango medio di Friedman (1 = migliore) sull'MCC del test esterno e sul tempo di esecuzione, su 150 blocchi (5 dataset, 2 modalità, 3 gradi, 5 fold esterni). MCC: $p = 0.62$; tempo: $p = 3 dot 10^(-38)$, differenza critica di Nemenyi $0.736$.],
+  caption: [Motore `warm_primal`: rango medio di Friedman (1 = migliore) sull'MCC del test esterno e sul tempo di esecuzione, su 150 blocchi (5 dataset, 2 modalità, 3 gradi, 5 fold esterni). MCC: $p = 0.63$; tempo: $p = 6 dot 10^(-46)$, differenza critica di Nemenyi $0.857$.],
 )
 
-*La qualità non cambia.* Sull'MCC del test esterno il test di Friedman non rileva differenze ($p = 0.62$): i ranghi medi delle sette alternative stanno tra $3.80$ e $4.18$, con $K = 1$ in mezzo. Aggiungere più colonne per round non peggiora i modelli finali, a differenza dell'aggiunta di tutte le negative del profiling.
+*La qualità non cambia.* Sull'MCC del test esterno il test di Friedman non rileva differenze ($p = 0.63$): i ranghi medi delle otto alternative stanno tra $4.29$ e $4.74$, con $K = 1$ in mezzo. Aggiungere più colonne per round non peggiora i modelli finali, a differenza dell'aggiunta di tutte le negative del profiling.
 
-*Il tempo cambia molto.* Sul tempo la differenza è netta ($p = 3 dot 10^(-38)$). Le tre regole fisse e `rel` 25% sono significativamente più veloci di $K = 1$, mentre `rel` 15% e `rel` 5% non se ne distinguono. Le regole fisse sono le migliori, con `fix` 0.5% e `fix` 0.3% in testa. Gli effetti maggiori sono ai gradi alti con pool grandi: su `sonar` a grado 3 il tempo di esecuzione scende da $6354$ a $436$ secondi in modalità normale e da $6846$ a $451$ in modalità sbilanciata con `fix` 0.3% (circa 15 volte), con un MCC che passa da $0.457$ e $0.471$ a $0.489$ e $0.508$; su `ionosphere` a grado 3 `fix` 0.5% è 6.3 e 6.7 volte più veloce di $K = 1$, con MCC $0.702$ contro $0.642$ (normale) e $0.671$ contro $0.701$ (sbilanciata); su `german` a grado 3 il guadagno è di circa 2.3 volte.
+*Il tempo cambia molto.* Sul tempo la differenza è netta ($p = 6 dot 10^(-46)$). Le quattro regole fisse sono significativamente più veloci di $K = 1$, mentre le tre regole relative non se ne distinguono (`rel` 25% resta poco sotto la differenza critica). Le regole fisse sono le migliori, con `fix` 0.25% in testa, seguita da `fix` 0.5% e `fix` 0.3%. Gli effetti maggiori sono ai gradi alti con pool grandi: su `sonar` a grado 3 il tempo di esecuzione scende da $6354$ a $436$ secondi in modalità normale e da $6846$ a $451$ in modalità sbilanciata con `fix` 0.3% (circa 15 volte), con un MCC che passa da $0.457$ e $0.471$ a $0.489$ e $0.508$; su `ionosphere` a grado 3 `fix` 0.5% è 6.3 e 6.7 volte più veloce di $K = 1$, con MCC $0.702$ contro $0.642$ (normale) e $0.671$ contro $0.701$ (sbilanciata); su `german` a grado 3 il guadagno è di circa 2.3 volte.
 
 #figure(
   grid(
@@ -89,19 +88,19 @@ In entrambe si aggiungono i $K$ candidati con il punteggio più negativo. La reg
     image("../img/multipla_regole_g3_churn.svg"), image("../img/multipla_regole_g3_cancer.svg"),
     image("../img/multipla_regole_g4_churn.svg"), image("../img/multipla_regole_g4_cancer.svg"),
   ),
-  caption: [Motore `warm_primal`: MCC medio contro tempo di esecuzione (scala logaritmica) per $K = 1$ (stella) e per le sei regole, su `churn` (sbilanciata) e `cancer` (normale). Barre di errore: deviazione standard sui 5 fold esterni.],
+  caption: [Motore `warm_primal`: MCC medio contro tempo di esecuzione (scala logaritmica) per $K = 1$ (stella) e per le sette regole, su `churn` (sbilanciata) e `cancer` (normale). Barre di errore: deviazione standard sui 5 fold esterni.],
 )
 
 *Dove `warm_primal` perde.* In tre casi le regole multiple sono più lente di $K = 1$.
-- Su `churn` ai gradi 3 e 4 il motore si rompe: dopo un blocco di colonne il simplesso primale restituisce `UNBOUNDED` su un problema limitato. In questi casi il modello del fold è ricostruito da zero sulle colonne correnti e risolto di nuovo, ma le ricostruzioni sono molte (fino a 415 per modalità a grado 4, contro al più 21 negli altri dataset) e molte esecuzioni finiscono comunque per limite di tempo (212 in modalità sbilanciata a grado 4). Su `churn` a grado 4 ogni regola è da 1.5 a 3.1 volte più lenta di $K = 1$ in modalità sbilanciata.
-- Su `sonar` a grado 4 tutte le 390 esecuzioni di ciascuna modalità raggiungono il limite di tempo: le regole accumulano da 16 a 26 mila colonne prima del limite e sono da 0.5 a 0.7 volte la velocità di $K = 1$. Questa cella è stata esclusa dagli esperimenti successivi, perché è troppo lenta con qualunque motore.
+- Su `churn` ai gradi 3 e 4 il motore si rompe: dopo un blocco di colonne il simplesso primale restituisce `UNBOUNDED` su un problema limitato. In questi casi il modello del fold è ricostruito da zero sulle colonne correnti e risolto di nuovo, ma le ricostruzioni sono molte (fino a 496 per modalità a grado 4, contro al più 22 negli altri dataset) e molte esecuzioni finiscono comunque per limite di tempo (247 in modalità sbilanciata a grado 4). Su `churn` a grado 4 ogni regola è da 1.5 a 3.1 volte più lenta di $K = 1$ in modalità sbilanciata.
+- Su `sonar` a grado 4 tutte le 390 esecuzioni di ciascuna modalità raggiungono il limite di tempo: le regole accumulano da 16 a 26 mila colonne prima del limite e sono da 0.5 a 0.7 volte la velocità di $K = 1$. Come si vedrà, la cella resta al limite di tempo con qualunque motore.
 - Su `cancer` a grado 4 le regole relative sono da 1.4 a 2 volte più lente di $K = 1$, pur scegliendo poche colonne al $C$ selezionato; la causa non è stata indagata.
 
 Il caso di `churn` indica il limite del warm start. Aggiungere una colonna lascia ammissibile la base precedente (Capitolo 4), e lo stesso vale per un blocco di colonne; ma dopo un blocco grande la base di partenza può essere molto lontana da quella ottima, e il simplesso primale impiega molte iterazioni o perde la stabilità numerica. È l'ipotesi da cui nascono i confronti successivi: con molte colonne nuove un metodo che non dipende dalla base, come quello a barriera, potrebbe convenire.
 
 == Motori per la selezione multipla
 
-Sono stati confrontati quattro motori, con le stesse sei regole e lo stesso protocollo:
+Sono stati confrontati quattro motori, con le stesse sette regole e lo stesso protocollo:
 - `warm_primal`: il motore del Capitolo 4, con la ricostruzione del modello in caso di stato non ottimo;
 - *barrier*: lo stesso modello persistente, ma risolto a ogni round con il metodo a barriera senza crossover. Non c'è una base da mantenere e un blocco grande non può romperla; in cambio, ogni round riparte da zero;
 - *ibrido (errore)*: `warm_primal` finché un fold termina con uno stato diverso da ottimo o limite di tempo; da quel momento quel fold passa al metodo a barriera sullo stesso modello, senza ricostruirlo, e lo stato non ottimo viene risolto di nuovo;
@@ -109,34 +108,35 @@ Sono stati confrontati quattro motori, con le stesse sei regole e lo stesso prot
 
 Il metodo a barriera senza crossover restituisce una soluzione interna e non un vertice, quindi moltiplicatori duali in generale diversi da quelli del simplesso quando il problema è degenere. Sulla scelta delle colonne la differenza è piccola: su `cancer` le selezioni con barrier e con `warm_primal` coincidono in 1939 esecuzioni su 2340 (83%), e gli MCC finali coincidono.
 
-I due motori ibridi sono stati eseguiti senza `sonar` a grado 4, per cui i loro confronti usano 140 blocchi (differenza critica $0.761$).
+Tutti e quattro i motori sono stati eseguiti su tutte le celle, `sonar` a grado 4 compresa, per cui ogni confronto usa gli stessi 150 blocchi (differenza critica $0.857$).
 
 #figure(
   table(
     columns: 5,
     align: (left, center, center, center, center),
     [*Rango medio tempo*], [*`warm_primal`*], [*barrier*], [*ibrido (errore)*], [*ibrido (errore o pivot)*],
-    [`fix` 0.5%], [2.720], [2.500], [2.479], [*2.021*],
-    [`fix` 0.3%], [2.833], [3.387], [2.564], [2.443],
-    [`fix` 0.1%], [3.460], [4.627], [3.579], [3.664],
-    [`rel` 25%], [4.333], [3.600], [4.057], [3.900],
-    [`rel` 15%], [4.587], [4.633], [4.393], [4.350],
-    [`rel` 5%], [4.947], [6.047], [5.207], [5.207],
-    [$K = 1$], [5.120], [3.207], [5.721], [6.414],
-    [$p$ MCC], [0.62], [0.60], [0.74], [0.73],
+    [`fix` 0.25%], [*3.100*], [*2.613*], [3.833], [3.480],
+    [`fix` 0.5%], [3.340], [3.087], [*3.013*], [*2.420*],
+    [`fix` 0.3%], [3.407], [4.253], [3.033], [2.867],
+    [`fix` 0.1%], [4.087], [5.540], [4.027], [4.340],
+    [`rel` 25%], [5.080], [4.347], [4.960], [4.827],
+    [`rel` 15%], [5.373], [5.440], [5.213], [5.213],
+    [`rel` 5%], [5.767], [6.993], [5.833], [5.887],
+    [$K = 1$], [5.847], [3.727], [6.087], [6.967],
+    [$p$ MCC], [0.63], [0.51], [0.65], [0.61],
   ),
   caption: [Rango medio di Friedman del tempo di esecuzione per ogni motore (1 = più veloce; $K = 1$ è sempre la macchina del Capitolo 4 con `warm_primal`). L'ultima riga riporta il $p$ del test di Friedman sull'MCC del test esterno: con nessun motore le alternative differiscono in qualità.],
 )
 
-*Qualità.* Con nessun motore le regole differiscono da $K = 1$ sull'MCC ($p$ tra $0.60$ e $0.74$). Il motore cambia solo il tempo.
+*Qualità.* Con nessun motore le regole differiscono da $K = 1$ sull'MCC ($p$ tra $0.51$ e $0.65$). Il motore cambia solo il tempo.
 
-*barrier.* Il metodo a barriera elimina i fallimenti: su `churn` le ricostruzioni e le esecuzioni scadute scendono a zero, e a grado 4 `fix` 0.5% diventa 1.2-1.35 volte più veloce di $K = 1$, contro 0.43-0.51 volte con `warm_primal`. Su `german` a grado 4 il guadagno sale da 1.5 a 3.5 volte, su `sonar` a grado 3 da 14.5 a 18 volte. Sulle celle leggere, però, è più lento di `warm_primal`, perché ogni round è un'ottimizzazione da zero mentre il warm start fa pochi pivot: su `cancer` è più lento di $K = 1$ a ogni grado, e su `german` a grado 2 lo è di 6 volte. Per questo nel ranking del tempo $K = 1$ risale al secondo posto. Su `sonar` a grado 4, nello stesso limite di tempo, barrier accumula da 27 a 56 mila colonne, e con circa 50 mila colonne sei fit finali superano il proprio limite di tempo.
+*barrier.* Il metodo a barriera elimina i fallimenti: su `churn` le ricostruzioni e le esecuzioni scadute scendono a zero, e a grado 4 `fix` 0.25% diventa 1.12 volte più veloce di $K = 1$, contro 0.57 volte con `warm_primal` (@tab:multipla_motori_speedup). Su `german` a grado 4 il guadagno sale da 2.0 a 4.2 volte, su `sonar` a grado 3 da 15.7 a 20.3 volte. Sulle celle leggere, però, è più lento di `warm_primal`, perché ogni round è un'ottimizzazione da zero mentre il warm start fa pochi pivot: su `cancer` è più lento di $K = 1$ a ogni grado, e su `german` a grado 2 lo è di 8 volte. Per questo nel ranking del tempo $K = 1$ risale al terzo posto, dietro `fix` 0.25% e `fix` 0.5%. Su `sonar` a grado 4, nello stesso limite di tempo, barrier accumula da 27 a 56 mila colonne, e con circa 50 mila colonne sei fit finali superano il proprio limite di tempo.
 
-*ibrido (errore).* Il primo motore ibrido tiene la velocità di `warm_primal` sulle celle leggere e risolve i fallimenti: su `churn` a grado 4 il passaggio al metodo a barriera scatta in 394 esecuzioni su 780, le ricostruzioni scendono a zero e le esecuzioni scadute da 212 a 16 (modalità sbilanciata). Il tempo però resta quasi quello di `warm_primal`, sia su `churn` (0.50 volte $K = 1$ a grado 4) sia su `german` (2.0 volte a grado 4, contro 3.5 di barrier). Il motivo è che `warm_primal` è lento anche quando non si rompe: dopo un blocco grande richiede moltissime iterazioni, e lo stato `UNBOUNDED` arriva spesso dopo che le iterazioni sono già state pagate. Il passaggio va quindi anticipato quando il simplesso diventa costoso, non solo quando fallisce.
+*ibrido (errore).* Il primo motore ibrido tiene la velocità di `warm_primal` sulle celle leggere e risolve i fallimenti: su `churn` a grado 4 il passaggio al metodo a barriera scatta in 465 esecuzioni su 910, le ricostruzioni scendono da 906 a zero e le esecuzioni scadute da 435 a 26 (le due modalità insieme). Il tempo però resta quasi quello di `warm_primal`, sia su `churn` (0.49 volte $K = 1$ a grado 4 con `fix` 0.25%) sia su `german` (2.0 volte a grado 4, contro 4.2 di barrier). Il motivo è che `warm_primal` è lento anche quando non si rompe: dopo un blocco grande richiede moltissime iterazioni, e lo stato `UNBOUNDED` arriva spesso dopo che le iterazioni sono già state pagate. Il passaggio va quindi anticipato quando il simplesso diventa costoso, non solo quando fallisce.
 
 === Calibrazione della soglia sui pivot
 
-Per decidere quando un round di `warm_primal` è troppo costoso si sono usate le esecuzioni già disponibili. Per ogni esecuzione di selezione (stesso fold esterno, grado, modalità, regola e $C$) esistono sia la versione `warm_primal` sia la versione barrier, per 10920 coppie (esclusa `sonar` a grado 4). Come misura del costo si prende il numero di iterazioni del simplesso del round peggiore, diviso per il numero di righe del modello (pivot per riga), escluso il primo round, che è l'ottimizzazione iniziale a freddo.
+Per decidere quando un round di `warm_primal` è troppo costoso si sono usate le esecuzioni già disponibili. Per ogni esecuzione di selezione (stesso fold esterno, grado, modalità, regola e $C$) esistono sia la versione `warm_primal` sia la versione barrier, per 10920 coppie (le sei regole disponibili al momento della calibrazione, cioè tutte tranne `fix` 0.25%, esclusa `sonar` a grado 4). Come misura del costo si prende il numero di iterazioni del simplesso del round peggiore, diviso per il numero di righe del modello (pivot per riga), escluso il primo round, che è l'ottimizzazione iniziale a freddo.
 
 La misura separa bene i due casi. Nelle 8309 esecuzioni in cui `warm_primal` è più veloce, il round peggiore ha in mediana 0.81 pivot per riga (0.34 e 1.62 al primo e al terzo quartile); nelle 2611 in cui è più veloce barrier ne ha 2.55 (1.03 e 5.13). Le celle in cui vince barrier sono quelle con molti pivot: `german` a grado 4 (mediana 5.5, barrier più veloce nell'83% delle esecuzioni) e `churn` a grado 4 (3.7, 55%); le celle leggere stanno sotto 1.
 
@@ -156,32 +156,37 @@ Tutto `warm_primal` costa 142 ore, tutto barrier 139 e l'oracolo 106. Il minimo 
     columns: 6,
     align: (left, center, center, center, center, center),
     [*Dataset, grado*], [*`warm_primal`*], [*barrier*], [*ibrido (errore)*], [*ibrido (errore o pivot)*], [*Passaggi*],
-    [`cancer`, 2], [1.25], [0.45], [1.19], [*1.48*], [0/780],
-    [`cancer`, 3], [1.40], [0.80], [1.43], [*1.55*], [0/780],
-    [`cancer`, 4], [0.87], [0.79], [0.92], [*1.06*], [24/780],
-    [`ionosphere`, 2], [1.48], [0.66], [1.44], [*1.95*], [0/780],
-    [`ionosphere`, 3], [6.51], [3.92], [6.69], [*7.73*], [24/780],
-    [`ionosphere`, 4], [3.01], [3.01], [3.03], [*3.72*], [306/780],
-    [`churn`, 2], [0.97], [0.74], [1.10], [*1.37*], [90/780],
-    [`churn`, 3], [0.95], [0.99], [1.16], [*1.43*], [304/780],
-    [`churn`, 4], [0.47], [1.29], [0.50], [*1.32*], [651/780],
-    [`german`, 2], [1.30], [0.16], [1.20], [*2.04*], [0/780],
-    [`german`, 3], [2.26], [1.75], [2.05], [*3.26*], [211/780],
-    [`german`, 4], [1.54], [3.51], [1.99], [*5.03*], [728/780],
-    [`sonar`, 2], [2.76], [1.91], [2.47], [*3.98*], [0/780],
-    [`sonar`, 3], [14.51], [*17.98*], [11.99], [16.88], [207/780],
+    [`cancer`, 2], [1.18], [0.50], [1.11], [*1.52*], [0/910],
+    [`cancer`, 3], [1.41], [0.87], [1.40], [*1.71*], [0/910],
+    [`cancer`, 4], [0.99], [0.93], [0.99], [*1.29*], [24/910],
+    [`ionosphere`, 2], [1.23], [0.66], [1.18], [*1.60*], [0/910],
+    [`ionosphere`, 3], [5.91], [3.66], [5.84], [*6.77*], [24/910],
+    [`ionosphere`, 4], [3.32], [3.33], [3.28], [*4.17*], [322/910],
+    [`churn`, 2], [0.97], [0.89], [0.89], [*1.18*], [103/910],
+    [`churn`, 3], [0.98], [0.91], [1.05], [*1.26*], [332/910],
+    [`churn`, 4], [0.57], [*1.12*], [0.49], [1.08], [740/910],
+    [`german`, 2], [1.11], [0.12], [0.98], [*1.28*], [0/910],
+    [`german`, 3], [2.40], [1.46], [2.20], [*2.76*], [212/910],
+    [`german`, 4], [1.99], [4.21], [2.00], [*4.45*], [855/910],
+    [`sonar`, 2], [2.79], [2.08], [2.30], [*3.17*], [0/910],
+    [`sonar`, 3], [15.68], [*20.27*], [13.09], [15.12], [207/910],
+    [`sonar`, 4], [0.68], [0.70], [0.68], [*0.71*], [910/910],
   ),
-  caption: [Speedup del tempo di esecuzione rispetto a $K = 1$ con la regola `fix` 0.5%, media delle due modalità; in grassetto il motore più veloce. "Passaggi" è il numero di esecuzioni di selezione (6 regole, 13 valori di $C$, 5 fold, 2 modalità) in cui il secondo motore ibrido è passato al metodo a barriera.],
-)
+  caption: [Speedup del tempo di esecuzione rispetto a $K = 1$ con la regola `fix` 0.25%, media delle due modalità; in grassetto il motore più veloce. "Passaggi" è il numero di esecuzioni di selezione (7 regole, 13 valori di $C$, 5 fold, 2 modalità) in cui il secondo motore ibrido è passato al metodo a barriera.],
+) <tab:multipla_motori_speedup>
 
 #figure(
   image("../img/multipla_motori_speedup.svg", width: 85%),
-  caption: [Speedup del tempo di esecuzione rispetto a $K = 1$ (scala logaritmica) con la regola `fix` 0.5%, per i quattro motori; la linea tratteggiata è $K = 1$.],
+  caption: [Speedup del tempo di esecuzione rispetto a $K = 1$ (scala logaritmica) con la regola `fix` 0.25%, per i quattro motori; la linea tratteggiata è $K = 1$.],
 )
 
-*ibrido (errore o pivot).* Il secondo motore ibrido è il più veloce in 13 celle su 14 ed è secondo solo a barrier su `sonar` a grado 3 (16.9 contro 18.0 volte). Il passaggio scatta dove serve: mai sulle celle leggere (`cancer` ai gradi 2 e 3, i gradi 2 di `ionosphere`, `german` e `sonar`) e quasi sempre su `churn` e `german` a grado 4 (651 e 728 esecuzioni su 780). Quasi tutti i passaggi sono dovuti ai pivot; quelli dovuti a un fallimento si trovano solo su `churn` (61 a grado 3 e 74 a grado 4). Con la regola `fix` 0.5% la selezione è più veloce di $K = 1$ in tutte le 14 celle, da 1.06 volte (`cancer`, grado 4) a 16.9 volte (`sonar`, grado 3). Nel ranking del tempo `fix` 0.5% ha rango medio $2.02$ e $K = 1$ è ultimo con $6.41$ ($p approx 10^(-86)$). Sommando tutte le regole e tutte le celle, le selezioni costano 96 ore con questo motore, contro 142 con `warm_primal`, 139 con barrier e 132 con il primo ibrido.
+*ibrido (errore o pivot).* Con `fix` 0.25% il secondo motore ibrido è il più veloce in 13 celle su 15; nelle altre due vince barrier (`churn` a grado 4, 1.12 contro 1.08 volte, e `sonar` a grado 3, 20.3 contro 15.1 volte). Il passaggio scatta dove serve: mai sulle celle leggere (`cancer` ai gradi 2 e 3, i gradi 2 di `ionosphere`, `german` e `sonar`) e quasi sempre su `churn`, `german` e `sonar` a grado 4 (740, 855 e 910 esecuzioni su 910). Quasi tutti i passaggi sono dovuti ai pivot; quelli dovuti a un fallimento si trovano su `churn` (67 a grado 3 e 100 a grado 4) e, in 8 casi, su `german` a grado 4. Con la regola `fix` 0.25% la selezione è più veloce di $K = 1$ in 14 celle su 15, da 1.08 volte (`churn`, grado 4) a 15.1 volte (`sonar`, grado 3); l'eccezione è `sonar` a grado 4, dove con ogni motore e ogni regola quasi tutte le esecuzioni arrivano al limite di tempo e costano circa 0.7 volte $K = 1$. Nel ranking del tempo le regole fisse occupano i primi quattro posti, con `fix` 0.5% in testa ($2.42$) e `fix` 0.25% terza ($3.48$), e $K = 1$ è ultimo con $6.97$ ($p approx 5 dot 10^(-86)$). Sommando tutte le regole e tutte le celle tranne `sonar` a grado 4, le selezioni costano 106 ore con questo motore, contro 158 con `warm_primal`, 152 con barrier e 149 con il primo ibrido; `sonar` a grado 4 da sola costa altre 230-265 ore per motore, quasi tutte al limite di tempo.
 
-*Una cautela sui tempi.* I quattro motori sono stati eseguiti in momenti diversi sulla stessa macchina condivisa (Capitolo 3), con un carico diverso: l'esecuzione del secondo ibrido è avvenuta con il server più scarico. Lo si vede nelle celle in cui il passaggio non scatta mai, dove il secondo ibrido esegue esattamente le stesse operazioni di `warm_primal` e risulta comunque da 1.2 a 1.6 volte più veloce (per esempio `german` a grado 2, 2.04 contro 1.30). Una parte del guadagno è quindi dovuta al carico. Anche correggendo per questo fattore, il secondo ibrido resta almeno al livello del motore migliore di ogni cella: circa come barrier su `churn` e `german` a grado 4, circa come `warm_primal` sulle celle leggere. Il suo pregio è ottenere il meglio dei due motori senza sapere in anticipo quale usare.
+*Una cautela sui tempi.* I quattro motori sono stati eseguiti in momenti diversi sulla stessa macchina condivisa (Capitolo 3), con un carico diverso; anche le esecuzioni di `fix` 0.25%, aggiunte dopo, sono avvenute in un momento diverso dalle altre regole dello stesso motore. Lo si vede nelle celle in cui il passaggio non scatta mai, dove il secondo ibrido esegue esattamente le stesse operazioni di `warm_primal` e risulta comunque da 1.1 a 1.3 volte più veloce (per esempio `cancer` a grado 2, 1.52 contro 1.18). Una parte del guadagno è quindi dovuta al carico. Anche correggendo per questo fattore, il secondo ibrido resta almeno al livello del motore migliore di ogni cella: circa come barrier su `churn` e `german` a grado 4, circa come `warm_primal` sulle celle leggere. Il suo pregio è ottenere il meglio dei due motori senza sapere in anticipo quale usare.
+
+=== Scelta della regola
+
+Per il confronto finale del Capitolo 9 serve una sola regola. Le candidate sono le due fisse in testa ai ranking del tempo, `fix` 0.25% e `fix` 0.5%. Sui 150 fold (30 celle per 5 fold esterni) l'MCC del test esterno di `fix` 0.25% è più alto con tutti e quattro i motori, di $0.004$-$0.006$ in media, ma la differenza non è mai significativa (Wilcoxon $p$ tra $0.06$ e $0.34$). Sul tempo il quadro dipende dal motore: con `warm_primal` è più veloce `fix` 0.25% (in 92 fold su 150, $p approx 10^(-7)$), con barrier e con il primo ibrido non c'è differenza significativa ($p = 0.23$ e $0.73$), con il secondo ibrido è più veloce `fix` 0.5% (speedup mediano $1.94$ contro $1.62$, $p approx 10^(-5)$). Con la cautela sul carico vista sopra, nessuna delle due domina: `fix` 0.5% è un po' più veloce sui motori ibridi, `fix` 0.25% ha un MCC appena migliore e un buon speedup su tutti i motori. La regola scelta è `fix` 0.25%; nel Capitolo 9 è eseguita con il primo motore ibrido, lo stesso usato per il kernel variabile.
 
 == Selezione multipla sul kernel variabile
 
@@ -309,8 +314,10 @@ Nel Capitolo 5 le colonne scartate dal filtro sul peso restano nel modello: il f
 
 == Sintesi del capitolo
 
-Aggiungere più colonne per round è la prima tecnica di accelerazione che non costa qualità: con nessuna delle sei regole e con nessuno dei quattro motori l'MCC del test esterno si distingue da quello della macchina del Capitolo 4. Il profiling mostra che le colonne con gradiente negativo sono poche, e che anche aggiungendole tutte si arriva all'ottimalità con una piccola parte del pool: il kernel completo contiene soprattutto colonne che non servono. Aggiungerle tutte insieme, però, abbassa la qualità; aggiungerne un numero moderato no. Le regole fisse, che aggiungono una quota costante del pool, sono le più veloci, con `fix` 0.5% in testa.
+Aggiungere più colonne per round è la prima tecnica di accelerazione che non costa qualità: con nessuna delle sette regole e con nessuno dei quattro motori l'MCC del test esterno si distingue da quello della macchina del Capitolo 4. Il profiling mostra che le colonne con gradiente negativo sono poche, e che anche aggiungendole tutte si arriva all'ottimalità con una piccola parte del pool: il kernel completo contiene soprattutto colonne che non servono. Aggiungerle tutte insieme, però, abbassa la qualità; aggiungerne un numero moderato no. Le regole fisse, che aggiungono una quota costante del pool, sono le più veloci; tra `fix` 0.25% e `fix` 0.5% la differenza è piccola e dipende dal motore, e la regola scelta per il confronto finale è `fix` 0.25%, che ha l'MCC appena migliore.
 
-Il motore `warm_primal` del Capitolo 4 non regge sempre i blocchi grandi: dove i blocchi spostano molto la soluzione, il simplesso primale fa molti pivot o si rompe. Il metodo a barriera risolve questi casi ma rallenta gli altri. Il motore ibrido che passa al metodo a barriera quando un round supera 3 pivot per riga, o quando il simplesso fallisce, prende il meglio dei due: con `fix` 0.5% la selezione è più veloce della macchina del Capitolo 4 in tutte le celle, da 1.06 a 16.9 volte.
+Il motore `warm_primal` del Capitolo 4 non regge sempre i blocchi grandi: dove i blocchi spostano molto la soluzione, il simplesso primale fa molti pivot o si rompe. Il metodo a barriera risolve questi casi ma rallenta gli altri. Il motore ibrido che passa al metodo a barriera quando un round supera 3 pivot per riga, o quando il simplesso fallisce, prende il meglio dei due: con `fix` 0.25% la selezione è più veloce della macchina del Capitolo 4 in 14 celle su 15, da 1.08 a 15.1 volte; l'eccezione è `sonar` a grado 4, troppo grande per chiudere la selezione nel limite di tempo con qualunque motore.
 
 Sul kernel variabile la selezione multipla funziona ancora meglio. I pool delle fasi sono piccoli e le negative sono il 6-8% per round; il simplesso primale non diventa lento ma si rompe spesso per instabilità numerica, e il motore ibrido che passa al metodo a barriera il solo fold che fallisce elimina tutte le esecuzioni perse. Con la regola `fix` 5% e una `patience` di 5 round, contro i 34 della macchina a una colonna, l'MCC del test esterno è almeno alla pari con quello del Capitolo 5 su `churn` e `orange`, e il tempo di esecuzione è circa la metà in tutti i 20 fold esterni. Rimuovere fisicamente le colonne scartate a fine fase, invece, non conviene: il warm start si perde e il tempo raddoppia, senza guadagno di MCC.
+
+Una cautela riguarda tutti i tempi di questo capitolo: i riferimenti $K = 1$ sono quelli dei Capitoli 4 e 5, eseguiti con lo stesso codice delle regole. Il Capitolo 9 ripete il confronto su tutti e sei i dataset con il codice più recente, che rende molto più veloce la macchina a una colonna: con questo codice la selezione multipla resta molto più rapida solo dove il pool è grande e $K = 1$ è lento (kernel fisso ai gradi alti su `ionosphere`, `german` e `sonar`), mentre altrove è alla pari o più lenta.

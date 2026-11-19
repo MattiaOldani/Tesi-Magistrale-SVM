@@ -1,5 +1,3 @@
-#set heading(numbering: "1.")
-
 = Esperimenti
 
 Questo capitolo descrive l'impianto sperimentale comune a tutto il resto della tesi: gli strumenti software, le baseline di confronto, l'ambiente di calcolo, i dataset e il protocollo di valutazione. Le scelte specifiche di ciascun esperimento sono discusse nel capitolo in cui compaiono.
@@ -54,7 +52,7 @@ I dataset sono sei problemi di classificazione binaria, scelti per coprire dimen
 - `cancer`, `churn`, `german`, `ionosphere` e `sonar` sono usati nella linea a kernel fisso;
 - `churn` e `orange` sono usati invece nella linea a kernel variabile.
 
-Nel confronto finale del Capitolo 8 tutti e sei i dataset sono usati con entrambe le macchine.
+Nel confronto finale del Capitolo 9 tutti e sei i dataset sono usati con entrambe le macchine.
 
 #align(center)[
   #table(

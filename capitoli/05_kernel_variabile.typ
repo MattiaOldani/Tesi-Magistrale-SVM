@@ -1,10 +1,8 @@
-#set heading(numbering: "1.")
-
 = SVM a kernel variabile
 
-Nel paradigma a *kernel variabile* il grado del polinomio non è stabilito a priori: la column generation parte dalle $n$ feature originali e può aggiungere monomi di grado crescente, per cui il modello finale contiene colonne di gradi diversi. Il capitolo discute le formulazioni possibili di questa idea, definisce quella adottata, che diventa la baseline del capitolo, ne presenta i risultati, descrive i miglioramenti provati e confronta la versione migliorata con la baseline.
+Nella macchina a *kernel variabile* il grado del polinomio non è stabilito a priori: la column generation parte dalle $n$ feature originali e può aggiungere monomi di grado crescente, per cui il modello finale contiene colonne di gradi diversi. Il capitolo discute le formulazioni possibili di questa idea, definisce quella adottata, che diventa la baseline del capitolo, ne presenta i risultati, descrive i miglioramenti provati e confronta la versione migliorata con la baseline.
 
-A differenza del Capitolo 4, in questo capitolo non compaiono le baseline `SVC_KT`, `SVC_L` e `SVC_A`. La `SVC` a kernel polinomiale è definita a grado fisso e non ha un equivalente diretto per un modello che mescola gradi diversi: il termine di paragone è la baseline del capitolo stesso, e i confronti avvengono all'interno del paradigma. I dataset sono i due che il Capitolo 3 assegna a questa linea, `churn` e `orange`, entrambi con lo sbilanciamento più marcato del progetto (5.4:1 e 5.9:1), in entrambe le modalità.
+A differenza del Capitolo 4, in questo capitolo non compaiono le baseline `SVC_KT`, `SVC_L` e `SVC_A`. La `SVC` a kernel polinomiale è definita a grado fisso e non ha un equivalente diretto per un modello che mescola gradi diversi: il termine di paragone è la baseline del capitolo stesso, e i confronti avvengono all'interno della macchina. I dataset sono i due che il Capitolo 3 assegna a questa linea, `churn` e `orange`, entrambi con lo sbilanciamento più marcato del progetto (5.4:1 e 5.9:1), in entrambe le modalità.
 
 == Formulazioni possibili del modello
 

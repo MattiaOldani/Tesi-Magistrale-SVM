@@ -1,8 +1,6 @@
-#set heading(numbering: "1.")
-
 = SVM a kernel fisso
 
-Nel paradigma a *kernel fisso* il grado $d$ del polinomio è stabilito a priori e i candidati sono i monomi di quel grado. Il capitolo descrive la macchina che applica la column generation a questo caso, ne presenta la versione iniziale, i due miglioramenti (regola di selezione e motore di ottimizzazione) e la versione migliorata, e confronta le due versioni con le baseline del Capitolo 3.
+Nella macchina a *kernel fisso* il grado $d$ del polinomio è stabilito a priori e i candidati sono i monomi di quel grado. Il capitolo descrive la macchina che applica la column generation a questo caso, ne presenta la versione iniziale, i due miglioramenti (regola di selezione e motore di ottimizzazione) e la versione migliorata, e confronta le due versioni con le baseline del Capitolo 3.
 
 == Formulazione del modello
 

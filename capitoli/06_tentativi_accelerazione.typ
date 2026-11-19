@@ -1,8 +1,6 @@
-#set heading(numbering: "1.")
-
 = Tentativi di accelerazione
 
-Le macchine dei Capitoli 4 e 5 sono quelle definitive. Sono competitive sulla qualità, come si vedrà nel Capitolo 8, ma restano più lente delle baseline. Questo capitolo raccoglie i tentativi fatti per renderle più veloci senza cambiare il modello, nessuno dei quali è entrato nella versione finale. Sono di due tipi:
+Le macchine dei Capitoli 4 e 5 sono quelle definitive. Sono competitive sulla qualità, come si vedrà nel Capitolo 9, ma restano più lente delle baseline. Questo capitolo raccoglie i tentativi fatti per renderle più veloci senza cambiare il modello, nessuno dei quali è entrato nella versione finale. Sono di due tipi:
 - un approccio *euristico* alla ricerca della colonna da aggiungere, la *power iteration*, che evita di calcolare il gradiente su tutto il pool e lo stima solo su una lista ridotta di candidati;
 - interventi sul *motore*, cioè su come Gurobi risolve il problema ridotto a ogni round: parametri del solver, soluzioni inesatte, rimozione delle righe inattive e una ricerca di $C$ che abbandona presto i valori poco promettenti.
 
@@ -365,7 +363,7 @@ Lo shrinking è stato confrontato con la stessa macchina senza shrinking sul pro
 
 #figure(
   image("../img/06_shrinking_righe_attive.svg", width: 65%),
-  caption: [Accelerazione dello shrinking sul tempo totale contro la quota media di righe attive, per dataset e paradigma. La linea tratteggiata separa i guadagni (sopra) dalle perdite (sotto).],
+  caption: [Accelerazione dello shrinking sul tempo totale contro la quota media di righe attive, per dataset e macchina. La linea tratteggiata separa i guadagni (sopra) dalle perdite (sotto).],
 )
 
 Lo shrinking accelera solo su `churn`, di 1.16 volte a kernel fisso e di 1.34 a kernel variabile, rallenta su `german` (0.73-0.80 volte) ed è neutro altrove (da 0.85 a 1.05 volte). L'MCC finale non peggiora in nessuna cella (le differenze vanno da $-0.0004$ a $+0.0066$). Le selezioni non sono sempre identiche, nonostante l'ottimo in $w$ sia lo stesso: in situazioni degeneri i moltiplicatori ottimi non sono unici (Capitolo 2), e due solve con lo stesso ottimo possono dare gradienti diversi e quindi, in caso di quasi parità, una colonna diversa. La causa è probabile ma non è stata verificata.
@@ -382,7 +380,7 @@ La tecnica è stata provata in simulazione, senza nuove esecuzioni, dalle traiet
   table(
     columns: (1fr, 0.6fr, 1fr, 1fr, 1fr, 1fr),
     align: center + horizon,
-    [*Paradigma*], [*$b_0$*], [*Stesso $C$*], [*Accelerazione*], [*MCC interno perso (media)*], [*Celle con perdita $> 0.01$*],
+    [*Macchina*], [*$b_0$*], [*Stesso $C$*], [*Accelerazione*], [*MCC interno perso (media)*], [*Celle con perdita $> 0.01$*],
     table.cell(rowspan: 4)[fisso], [1], [$20%$], [$13.5 times$], [$0.034$], [$61%$],
     [2], [$27%$], [$12.9 times$], [$0.029$], [$54%$],
     [5], [$41%$], [$10.8 times$], [$0.025$], [$44%$],

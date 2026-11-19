@@ -1,5 +1,3 @@
-#set heading(numbering: "1.")
-
 = Introduzione
 
 == Contesto iniziale
@@ -28,43 +26,46 @@ Il problema si colloca all'incrocio di quattro filoni di ricerca: l'addestrament
 
 Gli approcci passati in rassegna lasciano quindi scoperta la stessa zona: nessuno offre, insieme, (i) una mappa di feature polinomiale *esplicita*, di cui si possano scegliere le componenti una alla volta, (ii) un problema di addestramento convesso con regolarizzazione quadratica, come quello delle SVM classiche, e (iii) un meccanismo che eviti di enumerare l'intera mappa, la cui dimensione cresce come $O(n^d)$.
 
-== Motivazione principale
+== Motivazione
 
-Un esempio concreto di requisito che il framework duale non riesce a esprimere viene da PriSM @barbato2025prism, un classificatore SVM *privacy-friendly*. Dato un attributo sensibile, per esempio una diagnosi medica, non basta escluderlo dal training: occorre escludere anche ogni insieme minimale di altri attributi che, in combinazione, lo predice con affidabilità tale da renderlo comunque inferibile. PriSM formula il training come programma a interi misti, con variabili binarie che scelgono gli attributi da includere e vincoli che escludono gli insiemi correlati a quello sensibile. La scelta delle feature *fa parte* del problema di ottimizzazione e non può essere decisa a monte, ma il prezzo è l'uscita dall'ottimizzazione convessa classica e la perdita del kernel trick.
+Il kernel trick risolve il problema dimensionale rinunciando alla mappa di feature: il classificatore la usa senza mai costruirla. La tesi esplora il paradigma opposto, quello che gli approcci passati in rassegna lasciano scoperto: restare nel primale, rendere la mappa esplicita e costruirne soltanto la parte che serve. Ogni componente diventa una colonna del modello, con un peso che si può leggere, vincolare o escludere, e la scelta delle colonne da usare diventa parte dell'addestramento invece di una fase separata a monte.
 
-Un secondo esempio, non specifico delle SVM, riguarda la selezione simultanea di feature e la rilevazione di outlier nella regressione @barbato2024sfod. Anche qui la programmazione matematica è scelta perché consente di controllare direttamente parametri come il numero massimo di feature selezionate, un controllo che i metodi euristici o basati sulla regolarizzazione non offrono con la stessa esplicitezza. Il filo conduttore dei due lavori è lo stesso: serve un modello in cui le feature selezionabili esistano come oggetti espliciti su cui porre vincoli, e non come componenti nascoste dentro una funzione kernel.
+Il paradigma è praticabile solo se non costringe a costruire la mappa per intero: con i valori di $n$ e $d$ citati nel contesto, la mappa contiene centinaia di migliaia di colonne. È esattamente il problema per cui è nata la column generation, che risolve il modello su poche colonne e usa i moltiplicatori duali per decidere quale aggiungere. Resta da capire se basti nel caso delle SVM: se le colonne scelte, una alla volta o a blocchi, siano poche, se il costo della selezione resti contenuto e se la qualità del classificatore regga il confronto con il kernel trick. A questo si lega una domanda metodologica: se sia possibile individuare le colonne "giuste" per ciascun grado del polinomio, così da ottenere i vantaggi dei gradi elevati senza pagarne per intero il costo computazionale.
 
-A questo si aggiunge una motivazione computazionale. Restare nel primale con una mappa esplicita è ragionevole solo se non si è costretti a costruirla per intero: con i valori di $n$ e $d$ citati nel contesto, la mappa contiene centinaia di migliaia di colonne, ed è il problema che la column generation è nata per risolvere. Un ulteriore stimolo, di natura metodologica: capire se sia possibile individuare le variabili "giuste" per ciascun grado del polinomio, così da ottenere i vantaggi dei gradi elevati senza pagarne per intero il costo computazionale.
+La mappa esplicita apre inoltre possibilità che il kernel trick non offre. PriSM @barbato2025prism, per esempio, esclude dal training un attributo sensibile insieme agli insiemi di altri attributi che lo rendono inferibile, e per farlo ricorre a un programma a interi misti; allo stesso modo, la selezione simultanea di feature e outlier nella regressione @barbato2024sfod usa la programmazione matematica per controllare direttamente il numero di feature selezionate. In una macchina con colonne esplicite, requisiti di questo tipo diventano vincoli sulle variabili del modello. La tesi non li sperimenta: si concentra sul paradigma, che ne è il presupposto.
 
-Lo scopo della tesi non è dunque battere a ogni costo le SVC in accuratezza, ma costruire un modello in cui la selezione delle componenti sia esplicita e misurare, con un protocollo sperimentale rigoroso, quanto questa scelta costa o rende in termini di qualità e di tempo rispetto ai metodi standard.
+Lo scopo della tesi non è dunque battere a ogni costo le SVC in accuratezza, ma costruire una SVM in cui la mappa di feature sia esplicita e selezionata durante l'addestramento, e misurare, con un protocollo sperimentale rigoroso, quanto questo paradigma costa o rende in termini di qualità e di tempo rispetto al kernel trick e ad altri classificatori di riferimento.
 
 == Approccio della tesi
 
 La tesi resta nel *primale* e costruisce esplicitamente la mappa di feature come insieme di colonne selezionabili. Il modello è una SVM soft margin risolta con Gurobi sulle sole colonne presenti, cioè le feature originali e quelle già selezionate; a ogni iterazione si calcola, dai moltiplicatori duali dei vincoli di margine, il gradiente di ogni colonna candidata e si aggiunge quella con il gradiente più negativo, fermandosi quando nessun candidato migliorerebbe l'obiettivo. È la column generation applicata a un pool di candidati che non viene mai enumerato per intero nel modello.
 
-Lo stesso schema è declinato in due paradigmi distinti, trattati separatamente perché rispondono a domande diverse:
+Lo stesso schema è declinato in due macchine distinte, trattate separatamente perché rispondono a domande diverse:
 - nel *kernel fisso* il grado $d$ del polinomio è stabilito a priori e i candidati sono i monomi di quel grado;
 - nel *kernel variabile* il grado non è fissato: il pool di ogni fase è costruito a partire dalle colonne selezionate nella fase precedente, e il grado cresce finché la selezione trova colonne utili.
 
-Per il secondo paradigma la ricerca senza limiti costituisce la nuova baseline, rispetto alla quale sono misurate le tecniche introdotte per contenerne il costo. Su entrambi i paradigmi la scansione dell'intero pool a ogni iterazione è il collo di bottiglia. Per questo viene sviluppata e validata la *power iteration*, che individua le direzioni dominanti del gradiente senza costruire il pool completo e restringe la valutazione a una lista ridotta di candidati, insieme a una serie di interventi sul solver; nessuno di questi tentativi è entrato nelle macchine definitive, e il motivo è parte dei risultati.
+Per la seconda macchina la ricerca senza limiti costituisce la nuova baseline, rispetto alla quale sono misurate le tecniche introdotte per contenerne il costo. Su entrambe le macchine la scansione dell'intero pool a ogni iterazione è il collo di bottiglia. Per questo viene sviluppata e validata la *power iteration*, che individua le direzioni dominanti del gradiente senza costruire il pool completo e restringe la valutazione a una lista ridotta di candidati, insieme a una serie di interventi sul solver; nessuno di questi tentativi è entrato nelle macchine definitive, e il motivo è parte dei risultati.
 
 Il confronto principale avviene con tre baseline della libreria scikit-learn:
 + `SVC_KT`, la SVC con kernel trick;
 + `SVC_L`, la SVC lineare sulle stesse colonne esplicite scelte dalla nostra SVM, che isola l'effetto del solo solver duale rispetto a quello primale;
 + `SVC_A`, la SVC con approssimazione del kernel tramite Tensor Sketch.
 
+Lo stesso schema si estende al kernel gaussiano (RBF), che di solito si considera fuori dalla portata di una costruzione esplicita: troncato a un grado finito, è una somma pesata dei kernel polinomiali, e le sue colonne sono ancora monomi, con un peso per grado e un fattore per riga. Il kernel RBF è provato su entrambe le macchine e confrontato con la SVC con kernel gaussiano, che usa lo stesso kernel nel duale.
+
 Nel confronto finale si aggiungono tre classificatori di riferimento che lavorano in spazi di feature diversi: la SVC con kernel gaussiano, la Random Forest e XGBoost.
 
 La metrica di riferimento è il coefficiente di correlazione di Matthews (MCC), scelto perché resta informativo anche sui dataset sbilanciati. Ogni metodo è valutato con il proprio valore di $C$ migliore, e ogni dataset è affrontato in due varianti, una *normale* e una *sbilanciata* con pesi per classe. Le modifiche interne alla macchina sono provate con una K-fold, i confronti finali contro le baseline con una nested K-fold, così che la stima riportata non sia contaminata dalla scelta degli iperparametri.
 
-Le domande a cui la tesi risponde con dati quantitativi sono cinque:
+Le domande a cui la tesi risponde con dati quantitativi sono sei:
 + a parità di grado, la SVM primale con selezione incrementale è competitiva con le SVC, e a quale costo?
 + quali componenti interne (regola di selezione, motore di ottimizzazione) incidono sulla qualità e quali solo sul tempo?
 + nel kernel variabile, la ricerca del grado migliore è praticabile, e quali tecniche ne riducono il costo senza perdere qualità?
 + la power iteration accelera la ricerca dei candidati, e quale qualità cede in cambio?
 + aggiungere più colonne per round accelera la selezione senza perdere qualità, e quale motore di ottimizzazione la regge?
++ il kernel gaussiano si può portare nella macchina primale, e con quale guadagno?
 
-Le risposte sono raccolte nel Capitolo 9.
+Le risposte sono raccolte nel Capitolo 10.
 
 == Struttura della tesi
 
@@ -80,6 +81,8 @@ Le macchine dei Capitoli 4 e 5 sono quelle definitive. Il *Capitolo 6* raccoglie
 
 Il *Capitolo 7* presenta la selezione multipla di colonne, la tecnica di accelerazione che non costa qualità: a ogni round si aggiunge un blocco di colonne invece di una sola. Un profiling misura quante colonne hanno gradiente negativo, da cui si ricavano regole relative e fisse per la dimensione del blocco; le regole sono valutate nella macchina a kernel fisso con quattro motori (`warm_primal`, metodo a barriera e due motori ibridi), insieme alla calibrazione della soglia che decide il passaggio dal simplesso al metodo a barriera; regole e motori sono poi portati nella macchina a kernel variabile, dove si valuta anche la rimozione fisica delle colonne scartate a fine fase.
 
-Il *Capitolo 8* confronta le due macchine definitive con la SVC con kernel trick su tutti i dataset e con tre classificatori di riferimento: SVC con kernel gaussiano, Random Forest e XGBoost.
+Il *Capitolo 8* porta il kernel gaussiano (RBF) nella macchina primale: troncato a un grado finito, è una somma pesata dei kernel polinomiali, e le sue colonne sono gli stessi monomi con un peso per grado e un fattore per riga. Un controllo sui monomi esatti spiega perché la macchina a kernel variabile standardizza le colonne, e il kernel RBF è valutato su entrambe le macchine.
 
-Il *Capitolo 9* raccoglie le conclusioni, i limiti e gli sviluppi futuri.
+Il *Capitolo 9* confronta le macchine definitive con la SVC con kernel trick su tutti i dataset, anche nelle versioni con selezione multipla, poi le macchine RBF con la SVC con kernel gaussiano, e infine tutte con tre classificatori di riferimento: SVC con kernel gaussiano, Random Forest e XGBoost.
+
+Il *Capitolo 10* raccoglie le conclusioni, i limiti e gli sviluppi futuri.
