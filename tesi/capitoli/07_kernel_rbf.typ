@@ -62,7 +62,7 @@ Togliere la standardizzazione delle colonne cambia la macchina a kernel variabil
 ) <tab-rbf-salute>
 
 #figure(
-  image("../img/7/valori_colonne_intervalli.svg"),
+  image("img/7/valori_colonne_intervalli.svg"),
   caption: [Valore assoluto delle colonne scelte, senza standardizzazione e con i pesi RBF.],
 ) <fig-rbf-intervalli>
 
@@ -73,7 +73,7 @@ Togliere la standardizzazione delle colonne cambia la macchina a kernel variabil
 Sulla macchina a kernel fisso il *troncamento* è un grado massimo $D in {2, 3, 4}$ scelto a priori come il grado delle macchine polinomiali. Il pool contiene i monomi di tutti i gradi da $2$ a $D$ con i coefficienti RBF, e il modello parte dalle colonne di grado $0$ e $1$. Sono state testate le versioni a selezione singola e a selezione multipla, e il confronto è avvenuto con le macchine polinomiali del @cap-fisso allo stesso grado.
 
 #figure(
-  image("../img/7/fisso_manubri.svg"),
+  image("img/7/fisso_manubri.svg"),
   caption: [MCC medio sulle due modalità della macchina polinomiale (cerchio) e della macchina RBF (quadrato), con la selezione singola (pieno) e con quella multipla (vuoto).],
 ) <fig-rbf-fisso>
 
@@ -111,7 +111,7 @@ Sulla macchina a kernel fisso il *troncamento* è un grado massimo $D in {2, 3, 
 *Tempo.* La qualità costa tempo: la macchina RBF è in media $27$ volte più *lenta* della polinomiale allo stesso grado con $K = 1$ e $6.7$ volte con la selezione multipla. I due motivi sono la griglia di $C$ più grande e il pool, che contiene tutti i gradi fino a $D$. Con $K = 1$ ai gradi alti molte selezioni raggiungono il limite di tempo. È il caso in cui la selezione multipla conviene: con la stessa qualità è più veloce di $8.8$ volte in media a $D = 3$ e di $4.3$ a $D = 4$, e scade molto meno spesso perché il pool è grande e la selezione a una colonna richiede molti round.
 
 #figure(
-  image("../img/7/fisso_tempo.svg"),
+  image("img/7/fisso_tempo.svg"),
   caption: [Tempo di esecuzione nei fold al variare del grado. La barra è la media. Il segmento è la deviazione standard.],
 ) <fig-rbf-fisso-tempo>
 
@@ -122,7 +122,7 @@ Sulla macchina a kernel fisso il *troncamento* è un grado massimo $D in {2, 3, 
 La macchina è quella della @sec-variabile-formulazione con il pool canonico descritto sopra, nelle versioni a selezione singola e multipla. La griglia di $g$ è la stessa del kernel fisso. Il riferimento è la macchina polinomiale del @cap-variabile.
 
 #figure(
-  image("../img/7/variabile_manubri.svg"),
+  image("img/7/variabile_manubri.svg"),
   caption: [MCC medio sui $5$ fold esterni della macchina polinomiale (cerchio) e della macchina RBF (quadrato), con la selezione singola (pieno) e con quella multipla (vuoto).],
 ) <fig-rbf-variabile>
 

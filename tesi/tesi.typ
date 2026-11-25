@@ -2,7 +2,7 @@
 
 #show: project.with(
   university: "Università degli Studi di Milano",
-  unilogo: image("img/logo.svg", height: 60mm),
+  unilogo: image("capitoli/img/logo.svg", height: 60mm),
   faculty: [Facoltà di Scienze e Tecnologie],
   department: [Dipartimento di Informatica \ Giovanni degli Antoni],
   cdl: [Corso di Laurea Magistrale in Informatica],

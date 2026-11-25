@@ -459,12 +459,12 @@ Con i blocchi il modello cresce più in fretta: è stata quindi analizzata una v
 Un *profiling* delle due macchine ha misurato il tempo di ogni fase della selezione: la soluzione del problema ridotto (*`model.optimize()`* di Gurobi), la modifica del modello, la costruzione del pool, il calcolo del gradiente e, nel kernel variabile, la standardizzazione della colonna nuova.
 
 #figure(
-  image("../img/4/profiling_kernel_variabile.svg"),
+  image("img/4/profiling_kernel_variabile.svg"),
   caption: [Kernel variabile, quota del tempo di esecuzione per fase, per dataset.],
 )
 
 #figure(
-  image("../img/4/profiling_kernel_fisso.svg"),
+  image("img/4/profiling_kernel_fisso.svg"),
   caption: [Kernel fisso, quota del tempo di esecuzione per fase, per dataset e per grado.],
 )
 

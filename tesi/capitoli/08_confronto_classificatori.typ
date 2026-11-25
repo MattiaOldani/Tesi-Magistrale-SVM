@@ -369,8 +369,8 @@ La `SVC_KT` usa il kernel polinomiale omogeneo $(x^T z)^d$ nello spazio duale, l
   grid(
     columns: 2,
     gutter: 4pt,
-    image("../img/8/svc_kt_barre_cancer_mcc.svg"), image("../img/8/svc_kt_barre_cancer_tempo.svg"),
-    image("../img/8/svc_kt_barre_churn_mcc.svg"), image("../img/8/svc_kt_barre_churn_tempo.svg"),
+    image("img/8/svc_kt_barre_cancer_mcc.svg"), image("img/8/svc_kt_barre_cancer_tempo.svg"),
+    image("img/8/svc_kt_barre_churn_mcc.svg"), image("img/8/svc_kt_barre_churn_tempo.svg"),
   ),
   caption: [MCC medio (a sinistra) e tempo di esecuzione medio (a destra).],
 ) <fig-kt-1>
@@ -600,7 +600,7 @@ La *`SVC_L`* è una SVC lineare addestrata sulle stesse colonne scelte dalla SVM
   grid(
     columns: 2,
     gutter: 4pt,
-    image("../img/8/svc_l_barre_mcc.svg", width: 92.5%), image("../img/8/svc_l_barre_tempo.svg", width: 92.5%),
+    image("img/8/svc_l_barre_mcc.svg", width: 92.5%), image("img/8/svc_l_barre_tempo.svg", width: 92.5%),
   ),
   caption: [MCC (sinistra), tempo del fit finale (destra, scala logaritmica).],
 ) <fig-svc-l>
@@ -1039,8 +1039,8 @@ La *`SVC_L`* è una SVC lineare addestrata sulle stesse colonne scelte dalla SVM
   grid(
     columns: 2,
     gutter: 4pt,
-    image("../img/8/svc_a_barre_cancer_mcc.svg"), image("../img/8/svc_a_barre_cancer_tempo.svg"),
-    image("../img/8/svc_a_barre_churn_mcc.svg"), image("../img/8/svc_a_barre_churn_tempo.svg"),
+    image("img/8/svc_a_barre_cancer_mcc.svg"), image("img/8/svc_a_barre_cancer_tempo.svg"),
+    image("img/8/svc_a_barre_churn_mcc.svg"), image("img/8/svc_a_barre_churn_tempo.svg"),
   ),
   caption: [MCC medio (sinistra) e tempo di esecuzione medio (destra).],
 ) <fig-svc-a-1>
@@ -1057,8 +1057,8 @@ Le quattro macchine del @cap-rbf sono confrontate con la *`SVC_KT_RBF`*, la SVC 
   grid(
     columns: 2,
     gutter: 4pt,
-    image("../img/8/svc_kt_rbf_barre_cancer_mcc.svg"), image("../img/8/svc_kt_rbf_barre_cancer_tempo.svg"),
-    image("../img/8/svc_kt_rbf_barre_churn_mcc.svg"), image("../img/8/svc_kt_rbf_barre_churn_tempo.svg"),
+    image("img/8/svc_kt_rbf_barre_cancer_mcc.svg"), image("img/8/svc_kt_rbf_barre_cancer_tempo.svg"),
+    image("img/8/svc_kt_rbf_barre_churn_mcc.svg"), image("img/8/svc_kt_rbf_barre_churn_tempo.svg"),
   ),
   caption: [MCC medio (a sinistra) e tempo di esecuzione medio per fold (a destra).],
 ) <fig-rbf-svc>
@@ -1495,8 +1495,8 @@ Per collocare i risultati rispetto ai metodi più usati nella classificazione ta
   grid(
     columns: 2,
     gutter: 4pt,
-    image("../img/8/altri_barre_cancer_mcc.svg"), image("../img/8/altri_barre_cancer_tempo.svg"),
-    image("../img/8/altri_barre_churn_mcc.svg"), image("../img/8/altri_barre_churn_tempo.svg"),
+    image("img/8/altri_barre_cancer_mcc.svg"), image("img/8/altri_barre_cancer_tempo.svg"),
+    image("img/8/altri_barre_churn_mcc.svg"), image("img/8/altri_barre_churn_tempo.svg"),
   ),
   caption: [MCC medio (a sinistra) e tempo di esecuzione medio per fold (a destra).],
 ) <fig-altri>

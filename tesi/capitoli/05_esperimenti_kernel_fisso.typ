@@ -70,22 +70,22 @@ La macchina è stata modificata in due passi: prima la *regola di selezione*, po
 Nei seguenti grafici sono mostrati *MCC medio* e *tempo medio* delle $17$ regole, ordinate dalla peggiore alla migliore secondo l'MCC.
 
 #figure(
-  image("../img/5/regole_mcc_churn.svg"),
+  image("img/5/regole_mcc_churn.svg"),
   caption: [MCC medio delle $17$ regole su `churn` in modalità sbilanciata. Il dato è rappresentato come media e deviazione standard delle esecuzioni dalla peggiore alla migliore.],
 )
 
 #figure(
-  image("../img/5/regole_mcc_cancer.svg"),
+  image("img/5/regole_mcc_cancer.svg"),
   caption: [MCC medio delle $17$ regole su `cancer` in modalità normale. Il dato è rappresentato come media e deviazione standard delle esecuzioni dalla peggiore alla migliore.],
 )
 
 #figure(
-  image("../img/5/regole_tempo_churn.svg"),
+  image("img/5/regole_tempo_churn.svg"),
   caption: [Tempo medio delle $17$ regole su `churn` in modalità sbilanciata. Il dato è rappresentato come media e deviazione standard delle esecuzioni dalla peggiore alla migliore.],
 )
 
 #figure(
-  image("../img/5/regole_tempo_cancer.svg"),
+  image("img/5/regole_tempo_cancer.svg"),
   caption: [Tempo medio delle $17$ regole su `cancer` in modalità normale. Il dato è rappresentato come media e deviazione standard delle esecuzioni dalla peggiore alla migliore.],
 )
 
@@ -125,12 +125,12 @@ Sulla qualità sono *indistinguibili*: sull'MCC tutti i $21$ confronti sono pare
 Le figure seguenti riportano il *tempo medio*, con *deviazione standard*, dei sette motori nelle varie esecuzioni. I motori sono ordinati dal più lento al più veloce. L'MCC, identico per tutti, non è mostrato.
 
 #figure(
-  image("../img/5/motori_tempo_churn.svg", width: 95%),
+  image("img/5/motori_tempo_churn.svg", width: 95%),
   caption: [Tempo medio di selezione dei sette motori su `churn` in modalità sbilanciata.],
 )
 
 #figure(
-  image("../img/5/motori_tempo_cancer.svg", width: 95%),
+  image("img/5/motori_tempo_cancer.svg", width: 95%),
   caption: [Tempo medio di selezione dei sette motori su `cancer` in modalità normale.],
 )
 
@@ -209,7 +209,7 @@ Sull'*MCC* il test di Friedman non rileva differenze: nessuna regola peggiora la
 #figure(
   grid(
     columns: 2,
-    image("../img/5/multipla_regole_tempo_churn.svg"), image("../img/5/multipla_regole_tempo_cancer.svg"),
+    image("img/5/multipla_regole_tempo_churn.svg"), image("img/5/multipla_regole_tempo_cancer.svg"),
   ),
   caption: [Tempo di esecuzione medio in scala logaritmica con la deviazione standard.],
 )
@@ -241,7 +241,7 @@ Sull'*MCC* il test di Friedman non rileva differenze: nessuna regola peggiora la
 *Calibrazione della soglia sui pivot.* La soglia è calibrata sulle esecuzioni già disponibili, e il costo di un round è misurato in iterazioni del simplesso per riga del modello (*pivot per riga*).
 
 #figure(
-  image("../img/5/multipla_soglia_pivot.svg"),
+  image("img/5/multipla_soglia_pivot.svg"),
   caption: [Tempo totale delle esecuzioni di selezione al variare della soglia $T$.],
 )
 
@@ -288,7 +288,7 @@ Il minimo è piatto tra $T = 3$ e $T = 4$. Si sceglie $T = 3$, con un *guadagno 
 ) <tab:multipla_motori_speedup>
 
 #figure(
-  image("../img/5/multipla_motori_accelerazione.svg"),
+  image("img/5/multipla_motori_accelerazione.svg"),
   caption: [Accelerazione del tempo di esecuzione con la regola `fix` $0.25%$.],
 )
 

@@ -29,8 +29,8 @@ Tra i due dataset *`orange`* è il più difficile: il suo MCC è circa la metà 
 #figure(
   grid(
     columns: 2,
-    image("../img/6/baseline_fasi_tempo_churn.svg"), image("../img/6/baseline_fasi_tempo_orange.svg"),
-    image("../img/6/baseline_fasi_candidati_churn.svg"), image("../img/6/baseline_fasi_candidati_orange.svg"),
+    image("img/6/baseline_fasi_tempo_churn.svg"), image("img/6/baseline_fasi_tempo_orange.svg"),
+    image("img/6/baseline_fasi_candidati_churn.svg"), image("img/6/baseline_fasi_candidati_orange.svg"),
   ),
   caption: [Tempo (in alto) e numero di candidati del pool (in basso) di ogni fase, in funzione del grado, in scala logaritmica.],
 )
@@ -44,8 +44,8 @@ Le tecniche sono state aggiunte una alla volta alla baseline. Delle tecniche del
 #figure(
   grid(
     columns: 1,
-    image("../img/6/screening_delta_mcc.svg"),
-    image("../img/6/screening_accelerazione.svg"),
+    image("img/6/screening_delta_mcc.svg"),
+    image("img/6/screening_accelerazione.svg"),
   ),
   caption: [Differenza di MCC dalla baseline (sopra) e speedup (sotto) per i tre punteggi e i nove percentili tenuti.],
 )
@@ -55,8 +55,8 @@ Le tecniche sono state aggiunte una alla volta alla baseline. Delle tecniche del
 #figure(
   grid(
     columns: 1,
-    image("../img/6/patience_delta_mcc.svg"),
-    image("../img/6/patience_accelerazione.svg"),
+    image("img/6/patience_delta_mcc.svg"),
+    image("img/6/patience_accelerazione.svg"),
   ),
   caption: [Differenza di MCC dalla baseline (sopra) e speedup (sotto) per i nove valori.],
 )
@@ -64,8 +64,8 @@ Le tecniche sono state aggiunte una alla volta alla baseline. Delle tecniche del
 #figure(
   grid(
     columns: 1,
-    image("../img/6/patience_traiettoria_churn.svg"),
-    image("../img/6/patience_traiettoria_orange.svg"),
+    image("img/6/patience_traiettoria_churn.svg"),
+    image("img/6/patience_traiettoria_orange.svg"),
   ),
   caption: [MCC medio sui fold interni lungo una selezione senza arresto, con il round migliore (stella). Sotto, per ogni valore di $N$, la freccia va dal round in cui `patience` fermerebbe la selezione al round a cui torna il modello (rollback), con il suo MCC.],
 )
@@ -75,8 +75,8 @@ Le tecniche sono state aggiunte una alla volta alla baseline. Delle tecniche del
 #figure(
   grid(
     columns: 1,
-    image("../img/6/filtro_delta_mcc.svg"),
-    image("../img/6/filtro_accelerazione.svg"),
+    image("img/6/filtro_delta_mcc.svg"),
+    image("img/6/filtro_accelerazione.svg"),
   ),
   caption: [Differenza di MCC dalla baseline (sopra) e speedup (sotto) per le nove soglie $tau$.],
 )
@@ -131,7 +131,7 @@ La *versione migliorata* torna con la *griglia* di $C$ a $13$ valori vista l'int
 #figure(
   grid(
     columns: 2,
-    image("../img/6/baseline_migliorata_churn.svg"), image("../img/6/baseline_migliorata_orange.svg"),
+    image("img/6/baseline_migliorata_churn.svg"), image("img/6/baseline_migliorata_orange.svg"),
   ),
   caption: [MCC contro tempo di esecuzione per baseline, versione migliorata a $13$ $C$ e a $6$ $C$. La divisione tra macchine avviene per colori. La divisione tra modalità avviene per forma. I marcatori grandi sono le medie sui $5$ fold esterni, quelli piccoli i singoli fold.],
 )
@@ -139,8 +139,8 @@ La *versione migliorata* torna con la *griglia* di $C$ a $13$ valori vista l'int
 #figure(
   grid(
     columns: 2,
-    image("../img/6/fasi_tempo_churn.svg"), image("../img/6/fasi_tempo_orange.svg"),
-    image("../img/6/fasi_candidati_churn.svg"), image("../img/6/fasi_candidati_orange.svg"),
+    image("img/6/fasi_tempo_churn.svg"), image("img/6/fasi_tempo_orange.svg"),
+    image("img/6/fasi_candidati_churn.svg"), image("img/6/fasi_candidati_orange.svg"),
   ),
   caption: [Tempo (in alto) e numero di candidati del pool (in basso) di ogni fase, in funzione del grado, in scala logaritmica, per baseline e versione migliorata.],
 )
@@ -160,7 +160,7 @@ Le regole, le `patience` e i motori della @sec-multipla-variabile sono stati pro
 #figure(
   grid(
     columns: 2,
-    image("../img/6/multipla_churn_sbilanciata.svg"), image("../img/6/multipla_orange_normale.svg"),
+    image("img/6/multipla_churn_sbilanciata.svg"), image("img/6/multipla_orange_normale.svg"),
   ),
   caption: [MCC medio contro tempo di esecuzione medio. Ogni regola è un segmento da `patience` $3$ a `patience` $5$. La stella e le linee nere sono la selezione singola.],
 ) <fig:multipla_variabile>
