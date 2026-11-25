@@ -1,0 +1,341 @@
+import json
+import math
+import os
+import pickle
+import sys
+import time
+from collections import Counter
+
+import gurobipy as gp
+import numpy as np
+from joblib import Parallel, delayed
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+import kernel_fisso_iniziale_finale as m44
+from multipla_profiling import BatchWarmFold
+
+SMOKE = os.environ.get("SMOKE") == "1"
+N_JOBS = int(os.environ.get("N_JOBS", "2" if SMOKE else "20"))
+RULE_LAMBDA = 3
+
+
+def parse_rules(default):
+    spec = os.environ.get("RULES")
+    return [(kind, float(x)) for kind, x in (r.split(":") for r in spec.split())] if spec else default
+
+
+RULES = parse_rules([("rel", 0.05), ("rel", 0.15), ("rel", 0.25), ("fix", 0.001), ("fix", 0.0025), ("fix", 0.003),
+                     ("fix", 0.005)])
+DEGREES = [int(d) for d in os.environ["DEGREES"].split()] if os.environ.get("DEGREES") \
+    else [2, 3] if SMOKE else [2, 3, 4]
+C_TOP = int(os.environ.get("C_TOP", "3"))
+CS = [float(c) for c in os.environ["CS"].split()] if "CS" in os.environ else [0.1, 1.0] if SMOKE \
+    else [10.0 ** (e / 2) for e in range(-6, 2 * C_TOP + 1)]
+KERNEL = os.environ.get("KERNEL", "polynomial")
+assert KERNEL in ("polynomial", "rbf"), KERNEL
+GAMMAS = [float(g) for g in os.environ.get("GAMMAS", "0.01 0.1 1").split()] if KERNEL == "rbf" else [None]
+N_OUTER = 1 if SMOKE else m44.K_OUTER
+CHECKPOINT_EVERY = 25
+ENGINE = os.environ.get("ENGINE", "warm")
+SUFFIX = ("" if ENGINE == "warm" else f"_{ENGINE}") + ("_rbf" if KERNEL == "rbf" else "") + os.environ.get("EXTRA", "")
+PIVOT_THRESHOLD = 3
+
+
+class BarrierFold(BatchWarmFold):
+    def __init__(self, train_features, train_labels, c_vector):
+        self.c_vector = [float(c) for c in c_vector]
+        self.train_labels = train_labels
+        self.model = gp.Model("SVM_barrier")
+        for param, value in (("Threads", 1), ("OutputFlag", 0), ("Method", 2), ("Crossover", 0),
+                             ("TimeLimit", m44.SOLVE_TIME_LIMIT), ("LogFile", os.devnull)):
+            self.model.setParam(param, value)
+        n = train_features.shape[1]
+        self.w = list(self.model.addVars(n, lb=-gp.GRB.INFINITY, name="w").values())
+        self.b = self.model.addVar(lb=-gp.GRB.INFINITY, name="b")
+        self.slack = self.model.addVars(train_features.shape[0], lb=0.0, name="slack")
+        self.constrs = [
+            self.model.addConstr(label * (gp.quicksum(self.w[j] * feature[j] for j in range(n)) + self.b)
+                                 >= 1 - self.slack[t], name=f"hyperplane_{t}")
+            for t, (feature, label) in enumerate(zip(train_features, train_labels))
+        ]
+        self.model.setObjective(0.5 * gp.quicksum(wi * wi for wi in self.w)
+                                + gp.quicksum(c * self.slack[t] for t, c in enumerate(self.c_vector)),
+                                gp.GRB.MINIMIZE)
+        wall_start = time.time()
+        self.model.optimize()
+        self.last_wall_time = time.time() - wall_start
+
+
+Fold = BarrierFold if ENGINE == "barrier" else BatchWarmFold
+
+
+def use_barrier(fold):
+    fold.model.setParam("Method", 2)
+    fold.model.setParam("Crossover", 0)
+
+
+def switch_to_barrier(fold):
+    fold.model.setParam("Method", 2)
+    fold.model.setParam("Crossover", 0)
+    fold.model.reset()
+    wall_start = time.time()
+    fold.model.optimize()
+    fold.last_wall_time = time.time() - wall_start
+
+
+def rule_key(rule):
+    return f"{rule[0]}_{rule[1]:g}"
+
+
+def batch_size(rule, n_neg, pool):
+    kind, value = rule
+    if kind == "rel":
+        return math.ceil(value * n_neg)
+    return min(math.ceil(value * pool), n_neg)
+
+
+def row_factor(scaled, gamma):
+    return np.exp(-gamma * np.sum(scaled ** 2, axis=1))
+
+
+def rbf_spec(base_columns, max_degree):
+    p = len(base_columns)
+    combos, names, degree, denom = [], [], [], []
+    for d in range(2, max_degree + 1):
+        spec = m44.build_kernel_spec(base_columns, d)
+        combos += [list(c) + [p] * (max_degree - d) for c in spec["combo_indices"]]
+        names += spec["names"]
+        degree += [d] * len(spec["names"])
+        denom += [math.prod(math.factorial(c) for c in Counter(c).values()) for c in spec["combo_indices"].tolist()]
+    return {"combo_indices": np.array(combos, dtype=np.intp), "names": names,
+            "degree": np.array(degree), "denom": np.array(denom, dtype=float)}
+
+
+def rbf_coeffs(spec, g, p):
+    return np.sqrt((2 * g / p) ** spec["degree"] / spec["denom"])
+
+
+def initial_features(scaled, g):
+    if KERNEL == "polynomial":
+        return scaled.copy()
+    gamma = g / scaled.shape[1]
+    row = row_factor(scaled, gamma)[:, None]
+    return np.hstack([row, math.sqrt(2 * gamma) * row * scaled])
+
+
+def pool_columns(scaled, combo, coeffs, g):
+    if KERNEL == "polynomial":
+        return m44.build_kernel_matrix(scaled, combo, coeffs)
+    extended = np.hstack([scaled, np.ones((scaled.shape[0], 1))])
+    return m44.build_kernel_matrix(extended, combo, coeffs) * row_factor(scaled, g / scaled.shape[1])[:, None]
+
+
+def fit_final_rbf(train_raw, train_labels, test_raw, test_labels, sel_combo, sel_coeffs, C, balanced, g):
+    scaler = m44.StandardScaler().fit(train_raw)
+    feats = []
+    for x in (scaler.transform(train_raw), scaler.transform(test_raw)):
+        cols = [initial_features(x, g)] + ([pool_columns(x, sel_combo, sel_coeffs, g)] if len(sel_combo) else [])
+        feats += [np.hstack(cols)]
+    wall = time.time()
+    weights, bias, objective, gtime, _ = m44.solve_primal(feats[0], train_labels, m44.per_row_C(train_labels, C, balanced))
+    wall = time.time() - wall
+    if weights is None:
+        final = {"failed": True, "total_wall_time": wall, "gurobi_time": gtime}
+        for metric in m44.QUALITY_METRICS:
+            final[f"{metric}_final"] = m44.worst_case(metric)
+        return final
+    metrics = m44.metrics_dict(*m44.evaluate(test_labels, np.where(feats[1] @ weights + bias >= 0, 1, -1)))
+    final = {"failed": False, "total_wall_time": wall, "gurobi_time": gtime, "objective": objective}
+    for metric in m44.QUALITY_METRICS:
+        final[f"{metric}_final"] = metrics[metric]
+    return final
+
+
+def run_svm_batch(train_raw, train_labels, combo, coeffs, inner_splits, C, balanced, rule, time_budget, g=None):
+    full_start = time.time()
+    k = len(inner_splits)
+    scaled_by_fold, kernel_by_fold, c_by_fold = [], [], []
+    for train_idx, _ in inner_splits:
+        scaled = m44.StandardScaler().fit(train_raw[train_idx]).transform(train_raw)
+        scaled_by_fold += [scaled]
+        kernel_by_fold += [pool_columns(scaled[train_idx], combo, coeffs, g)]
+        c_by_fold += [m44.per_row_C(train_labels[train_idx], C, balanced)]
+
+    pool = combo.shape[0]
+    selected = np.zeros(pool, dtype=bool)
+    order = []
+    current = [initial_features(scaled_by_fold[i], g) for i in range(k)]
+    folds = [
+        Fold(current[i][train_idx], train_labels[train_idx], c_by_fold[i])
+        for i, (train_idx, _) in enumerate(inner_splits)
+    ]
+
+    data = {"C": C, "gamma": g, "rule": rule_key(rule), "mcc": [], "n_negative": [], "batch_sizes": [],
+            "simplex_iterations": [], "n_rebuilds": 0, "n_switches": 0, "engine": ENGINE}
+    switched = [False] * k
+    failed = timed_out = False
+    round_idx = 0
+    while True:
+        if ENGINE == "hybrid2" and not switched[0]:
+            ok_status = (gp.GRB.OPTIMAL, gp.GRB.TIME_LIMIT)
+            broken = [f.model.Status not in ok_status for f in folds]
+            slow = round_idx > 0 and any(f.model.IterCount > PIVOT_THRESHOLD * len(f.constrs) for f in folds)
+            if any(broken) or slow:
+                switched = [True] * k
+                data["n_switches"] = k
+                data["switch_round"] = round_idx
+                data["switch_reason"] = "error" if any(broken) else "pivots"
+                for f, is_broken in zip(folds, broken):
+                    switch_to_barrier(f) if is_broken else use_barrier(f)
+        for i, (train_idx, _) in enumerate(inner_splits):
+            status = folds[i].model.Status
+            if status not in (gp.GRB.OPTIMAL, gp.GRB.TIME_LIMIT) and ENGINE == "hybrid":
+                if not switched[i]:
+                    switched[i] = True
+                    data["n_switches"] += 1
+                    switch_to_barrier(folds[i])
+            elif status not in (gp.GRB.OPTIMAL, gp.GRB.TIME_LIMIT) and ENGINE in ("warm", "barrier"):
+                data["n_rebuilds"] += 1
+                folds[i] = Fold(current[i][train_idx], train_labels[train_idx], c_by_fold[i])
+        if not all(f.ok() for f in folds):
+            timed_out = any(f.model.Status == gp.GRB.TIME_LIMIT for f in folds)
+            failed = not timed_out
+            break
+
+        fold_gradients, mccs = [], []
+        for i, (train_idx, test_idx) in enumerate(inner_splits):
+            f = folds[i]
+            pred = np.where(current[i][test_idx] @ f.weights() + f.bias() >= 0, 1, -1)
+            mccs += [m44.evaluate(train_labels[test_idx], pred)[-1]]
+            fold_gradients += [-(train_labels[train_idx] * f.dual_multiplier()) @ kernel_by_fold[i]]
+        data["mcc"] += [float(np.mean(mccs))]
+        data["simplex_iterations"] += [sum(float(f.model.IterCount) for f in folds)]
+        data.setdefault("barrier_iterations", []).append(sum(int(f.model.BarIterCount) for f in folds))
+
+        score = m44.rule_score(fold_gradients, RULE_LAMBDA)
+        score[selected] = np.inf
+        negative = np.flatnonzero(score < 0)
+        data["n_negative"] += [int(len(negative))]
+        if len(negative) == 0:
+            break
+        elapsed = time.time() - full_start
+        if elapsed > time_budget:
+            timed_out = True
+            break
+
+        size = batch_size(rule, len(negative), pool)
+        chosen = negative[np.argsort(score[negative], kind="stable")[:size]]
+        data["batch_sizes"] += [int(size)]
+        selected[chosen] = True
+        order += chosen.tolist()
+        for i, (train_idx, _) in enumerate(inner_splits):
+            new_cols = pool_columns(scaled_by_fold[i], combo[chosen], coeffs[chosen], g)
+            current[i] = np.hstack([current[i], new_cols])
+            folds[i].model.setParam("TimeLimit", max(1.0, time_budget - elapsed))
+            folds[i].add_columns(new_cols[train_idx])
+        round_idx += 1
+
+    data["total_wall_time"] = time.time() - full_start
+    data["failed"] = failed
+    data["timed_out"] = timed_out
+    data["new_feature_number"] = len(order)
+    data["selected_idx"] = order
+    return data
+
+
+def tagged(key, fn, args):
+    try:
+        return key, fn(*args)
+    except Exception as error:
+        return key, {"C": key[-1], "error": repr(error), "failed": True, "timed_out": False, "mcc": [],
+                     "total_wall_time": 0.0}
+
+
+def main():
+    name = sys.argv[-1]
+    time_budget = 60 if SMOKE else {**m44.TASK_TIME_BUDGET, "orange": 5 * 60}[name]
+    dataset = m44.load_dataset(name)
+    columns = dataset.columns.values
+    raw = dataset[columns[:-1]].to_numpy(dtype=float)
+    labels = dataset[columns[-1]].to_numpy()
+    specs = {d: (m44.build_kernel_spec if KERNEL == "polynomial" else rbf_spec)(columns[:-1], d) for d in DEGREES}
+    p = len(columns) - 1
+    outer = list(m44.k_fold_splits(int(np.sum(labels == -1)), int(np.sum(labels == 1)), m44.K_OUTER))[:N_OUTER]
+
+    inner_by_outer = []
+    for tr, _ in outer:
+        tl = labels[tr]
+        inner_by_outer += [list(m44.k_fold_splits(int(np.sum(tl == -1)), int(np.sum(tl == 1)), m44.K_INNER))]
+
+    def task_key(o, d, b, rule, g, C):
+        return (o, d, b, rule, C) if g is None else (o, d, b, rule, g, C)
+
+    keys = [task_key(o, d, b, rule, g, C) for d in sorted(DEGREES, reverse=True) for o in range(len(outer))
+            for b in m44.BALANCES for rule in RULES for g in GAMMAS for C in CS]
+
+    ckpt = f"ckpt_batch{SUFFIX}_{name}.pkl"
+    store = pickle.load(open(ckpt, "rb")) if os.path.exists(ckpt) else {}
+    todo = [key for key in keys if key not in store]
+    print(f"{name}: {len(keys)} task, {len(todo)} da fare, N_JOBS={N_JOBS}, engine {ENGINE}, kernel {KERNEL}, "
+          f"g {GAMMAS}, {len(CS)} C, budget {time_budget}s", flush=True)
+
+    def coeffs_of(d, g):
+        return specs[d]["coeffs"] if g is None else rbf_coeffs(specs[d], g, p)
+
+    def args(key):
+        o, d, b, rule, C = key[:4] + key[-1:]
+        g = key[4] if len(key) == 6 else None
+        tr = outer[o][0]
+        return (raw[tr], labels[tr], specs[d]["combo_indices"], coeffs_of(d, g), inner_by_outer[o], C, b, rule,
+                time_budget, g)
+
+    done = 0
+    for key, row in Parallel(n_jobs=N_JOBS, return_as="generator_unordered")(
+        delayed(tagged)(key, run_svm_batch, args(key)) for key in todo
+    ):
+        store[key] = row
+        done += 1
+        if done % CHECKPOINT_EVERY == 0 or done == len(todo):
+            pickle.dump(store, open(ckpt + ".tmp", "wb"))
+            os.replace(ckpt + ".tmp", ckpt)
+            print(f"  {done}/{len(todo)} task ({time.strftime('%H:%M:%S')})", flush=True)
+
+    outer_results = []
+    for o, (tr, te) in enumerate(outer):
+        fold = {}
+        for b in m44.BALANCES:
+            by_degree = {}
+            for d in DEGREES:
+                spec = specs[d]
+                by_rule = {}
+                for rule in RULES:
+                    grid = [dict(store[task_key(o, d, b, rule, g, C)], gamma=g) for g in GAMMAS for C in CS]
+                    winner, fallback = m44.choose_C_by_mcc(grid)
+                    sel = winner.get("selected_idx", [])
+                    g = winner["gamma"]
+                    t0 = time.time()
+                    if KERNEL == "polynomial":
+                        final = m44.fit_final_svm(raw[tr], labels[tr], raw[te], labels[te],
+                                                  spec["combo_indices"][sel], spec["coeffs"][sel], winner["C"], b)
+                    else:
+                        final = fit_final_rbf(raw[tr], labels[tr], raw[te], labels[te], spec["combo_indices"][sel],
+                                              coeffs_of(d, g)[sel], winner["C"], b, g)
+                    final["wall_time_full"] = time.time() - t0
+                    final["chosen_C"] = winner["C"]
+                    final["chosen_gamma"] = g
+                    final["n_selected_features"] = len(sel)
+                    final["selected_names"] = [spec["names"][i] for i in sel]
+                    by_rule[rule_key(rule)] = {"svm_selection_grid": grid, "fallback_level": fallback, "svm": final}
+                by_degree[d] = by_rule
+            fold["sbilanciata" if b else "normale"] = {"outer_test_size": len(te), "by_degree": by_degree}
+        outer_results += [fold]
+
+    with open(f"batch{SUFFIX}_{name}.json", "w") as f:
+        json.dump({"engine": ENGINE, "kernel": KERNEL, "gammas": GAMMAS, "rules": [rule_key(r) for r in RULES], "rule_lambda": RULE_LAMBDA, "degrees": DEGREES,
+                   "Cs": CS, "task_time_budget_seconds": time_budget, "smoke": SMOKE,
+                   "outer_folds": outer_results}, f)
+    print("FATTO", flush=True)
+
+
+if __name__ == "__main__":
+    main()

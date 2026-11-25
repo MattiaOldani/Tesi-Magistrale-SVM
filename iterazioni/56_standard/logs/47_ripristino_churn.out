@@ -1,8 +1,0 @@
-=== churn: precalcolo pool per grado [2, 3, 4]
-=== churn: carico il 40 (griglia interna della PI, SVC_KT)
-=== churn: resume dal checkpoint (2477 risultati)
-=== churn: 30 celle, C* cambia in 23; 2477 task
-=== churn rifit PI: 0 task da eseguire (2477 gia' nel checkpoint, resume), 4 job
-churn: audit stesso-C, {'n_confronti': 30, 'max_abs_diff_mcc': 0.0, 'n_diff_oltre_1e-6': 0}
-churn: scritto kernel_fisso_pi_churn.json
-FATTO

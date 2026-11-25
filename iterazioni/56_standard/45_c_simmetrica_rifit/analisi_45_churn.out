@@ -1,9 +1,0 @@
-===== churn  (audit {'n_confronti': 130, 'max_abs_diff_mcc': 0.0, 'n_diff_oltre_1e-6': 0}, fit falliti 0)
-norm baseline        MCC 0.8427±0.0410 rec 0.861 prec 0.876 f1 0.866 | col 446 gradoMax 10.0 [10, 10, 10, 10, 10] | t_sel_griglia 7755 t_fit 17.1 t_esec 7772 | C [0.1, 1, 31.62, 1, 31.62]
-norm migliorata_13C  MCC 0.7958±0.0400 rec 0.782 prec 0.875 f1 0.822 | col 79 gradoMax 8.4 [11, 8, 10, 8, 5] | t_sel_griglia 624 t_fit 1.5 t_esec 626 | C [3.162, 1.0, 31.623, 1.0, 1000.0]
-norm migliorata_6C   MCC 0.7904±0.0370 rec 0.774 prec 0.874 f1 0.817 | col 83 gradoMax 9.0 [11, 8, 10, 8, 8] | t_sel_griglia 355 t_fit 1.5 t_esec 356 | C [3.162, 1.0, 31.623, 1.0, 31.623]
-   12 combinazioni (norm), MCC medio: [('s0.8 f0.1 p55', 0.82), ('s0.8 f0.1 p34', 0.814), ('s0.9 f0.1 p55', 0.81), ('s0.7 f0.1 p55', 0.806), ('s0.7 f0.1 p34', 0.804), ('s0.9 f0.1 p34', 0.802), ('s0.9 f0.2 p55', 0.799), ('s0.8 f0.2 p34', 0.796), ('s0.8 f0.2 p55', 0.793), ('s0.9 f0.2 p34', 0.792), ('s0.7 f0.2 p55', 0.762), ('s0.7 f0.2 p34', 0.759)]
-sbil baseline        MCC 0.8507±0.0277 rec 0.943 prec 0.813 f1 0.873 | col 892 gradoMax 10.0 [10, 10, 10, 10, 10] | t_sel_griglia 3983 t_fit 37.7 t_esec 4021 | C [0.1, 0.316, 0.316, 0.316, 0.1]
-sbil migliorata_13C  MCC 0.8421±0.0336 rec 0.939 prec 0.803 f1 0.866 | col 204 gradoMax 9.6 [10, 10, 10, 7, 11] | t_sel_griglia 1284 t_fit 3.1 t_esec 1287 | C [1.0, 0.316, 3.162, 10.0, 0.316]
-sbil migliorata_6C   MCC 0.8421±0.0336 rec 0.939 prec 0.803 f1 0.866 | col 204 gradoMax 9.6 [10, 10, 10, 7, 11] | t_sel_griglia 622 t_fit 3.1 t_esec 626 | C [1.0, 0.316, 3.162, 10.0, 0.316]
-   12 combinazioni (sbil), MCC medio: [('s0.9 f0.1 p55', 0.843), ('s0.7 f0.1 p34', 0.843), ('s0.8 f0.2 p34', 0.842), ('s0.8 f0.1 p55', 0.842), ('s0.7 f0.1 p55', 0.838), ('s0.8 f0.1 p34', 0.837), ('s0.8 f0.2 p55', 0.837), ('s0.7 f0.2 p55', 0.835), ('s0.7 f0.2 p34', 0.833), ('s0.9 f0.2 p34', 0.832), ('s0.9 f0.2 p55', 0.831), ('s0.9 f0.1 p34', 0.81)]

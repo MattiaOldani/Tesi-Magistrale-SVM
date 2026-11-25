@@ -1,9 +1,0 @@
-===== orange  (audit {'n_confronti': 130, 'max_abs_diff_mcc': 0.0, 'n_diff_oltre_1e-6': 0}, fit falliti 0)
-norm baseline        MCC 0.4349±0.0347 rec 0.435 prec 0.591 f1 0.497 | col 267 gradoMax 11.0 [12, 10, 13, 11, 9] | t_sel_griglia 2349 t_fit 4.0 t_esec 2353 | C [0.1, 0.316, 10, 3.162, 3.162]
-norm migliorata_13C  MCC 0.4629±0.0676 rec 0.339 prec 0.768 f1 0.470 | col 71 gradoMax 6.6 [7, 7, 7, 6, 6] | t_sel_griglia 573 t_fit 1.4 t_esec 575 | C [10.0, 3.162, 3.162, 10.0, 3.162]
-norm migliorata_6C   MCC 0.4629±0.0676 rec 0.339 prec 0.768 f1 0.470 | col 71 gradoMax 6.6 [7, 7, 7, 6, 6] | t_sel_griglia 246 t_fit 1.4 t_esec 248 | C [10.0, 3.162, 3.162, 10.0, 3.162]
-   12 combinazioni (norm), MCC medio: [('s0.7 f0.1 p55', 0.497), ('s0.9 f0.1 p34', 0.491), ('s0.9 f0.1 p55', 0.491), ('s0.9 f0.2 p34', 0.481), ('s0.8 f0.1 p34', 0.47), ('s0.7 f0.1 p34', 0.469), ('s0.8 f0.1 p55', 0.464), ('s0.8 f0.2 p34', 0.463), ('s0.8 f0.2 p55', 0.463), ('s0.7 f0.2 p55', 0.463), ('s0.9 f0.2 p55', 0.457), ('s0.7 f0.2 p34', 0.456)]
-sbil baseline        MCC 0.4383±0.0351 rec 0.648 prec 0.442 f1 0.525 | col 177 gradoMax 8.0 [9, 8, 10, 6, 7] | t_sel_griglia 921 t_fit 2.9 t_esec 924 | C [1, 0.1, 0.1, 10, 0.1]
-sbil migliorata_13C  MCC 0.5246±0.0241 rec 0.629 prec 0.566 f1 0.596 | col 79 gradoMax 4.6 [3, 5, 5, 5, 5] | t_sel_griglia 361 t_fit 1.4 t_esec 363 | C [0.001, 0.001, 0.001, 0.001, 0.003]
-sbil migliorata_6C   MCC 0.4666±0.0232 rec 0.681 prec 0.459 f1 0.548 | col 28 gradoMax 4.8 [4, 3, 7, 7, 3] | t_sel_griglia 137 t_fit 0.8 t_esec 138 | C [31.623, 10.0, 0.1, 31.623, 0.316]
-   12 combinazioni (sbil), MCC medio: [('s0.9 f0.2 p34', 0.527), ('s0.9 f0.2 p55', 0.527), ('s0.8 f0.2 p34', 0.525), ('s0.8 f0.2 p55', 0.525), ('s0.9 f0.1 p55', 0.523), ('s0.7 f0.2 p34', 0.519), ('s0.7 f0.2 p55', 0.519), ('s0.8 f0.1 p34', 0.517), ('s0.9 f0.1 p34', 0.516), ('s0.7 f0.1 p55', 0.514), ('s0.7 f0.1 p34', 0.51), ('s0.8 f0.1 p55', 0.501)]

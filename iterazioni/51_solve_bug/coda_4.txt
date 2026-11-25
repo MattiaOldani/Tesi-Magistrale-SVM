@@ -1,6 +1,0 @@
-# Coda 4: passi di coda_3 spostati qui il 28/10 per usare i core liberi (indipendenti dalle baseline)
-RUN 12_meta_kernel_ladder execute.sh
-RUN 26_baseline_kernel_fisso execute.sh
-RUN 36_power_iteration/11_power_iteration_grado2 execute.sh
-RUN 36_power_iteration/11_power_iteration_grado2_hitrate execute.sh
-RUN 36_power_iteration/12_power_iteration_grado34 execute.sh

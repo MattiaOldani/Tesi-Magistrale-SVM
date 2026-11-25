@@ -1,6 +1,0 @@
-47 - Degree-4 PI with order r=3 (instead of r=4) on churn and cancer, nested.
-Result: in all 260 grid points (5 outer folds x 2 modes x 13 C x 2 datasets) r=3
-selects exactly the same columns as r=4, so same models and same MCC. The r=3 run
-was slower only because of server load (identical Gurobi solves took ~25% more).
-The thesis keeps the r=4 data (40/46 restored from *.bak_r4, analysis identical);
-the r=3 outputs are kept here: kernel_fisso/<name>/*_r3.json.
