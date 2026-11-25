@@ -27,9 +27,9 @@
   academicyear: "2025/2026",
 )
 
-#show: frontmatter
+// #show: frontmatter
 
-#dedication[#include "capitoli/00_dedica.typ"]
+// #dedication[#include "capitoli/00_dedica.typ"]
 
 #{
   set page(footer: context align(center, counter(page).display()))
@@ -38,29 +38,41 @@
 
 #show: mainmatter
 
-#set page(header: context {
-  let here-page = here().page()
-  if query(heading.where(level: 1)).any(h => h.location().page() == here-page) { return }
-  let before = query(heading.where(level: 1).before(here()))
-  upper(text(style: "italic", "Capitolo " + counter(heading.where(level: 1)).display() + " – " + before.last().body))
-  h(1fr) + counter(page).display()
-})
+#set page(
+  header: context {
+    let here-page = here().page()
+    if query(heading.where(level: 1)).any(h => h.location().page() == here-page) { return }
+    let before = query(heading.where(level: 1).before(here()))
+    upper(text(style: "italic", "Capitolo " + counter(heading.where(level: 1)).display() + " – " + before.last().body))
+  },
+  footer: context align(center, counter(page).display()),
+)
+
+#show heading.where(level: 1): set heading(supplement: [Capitolo])
+
+#show figure: set block(breakable: true)
+#show figure.where(kind: "algoritmo"): set block(breakable: false)
+#show figure: it => block(it, below: 1.6em, breakable: it.kind != "algoritmo")
+
+#show figure.caption: set text(size: 0.9em)
+#show figure.caption: it => if (
+  it.body == []
+) [*#it.supplement #context it.counter.display(it.numbering)*] else [*#it.supplement #context it.counter.display(it.numbering)#it.separator*#it.body]
 
 #include "capitoli/01_introduzione.typ"
 #include "capitoli/02_SVM_CG.typ"
-#include "capitoli/03_esperimenti.typ"
-#include "capitoli/04_kernel_fisso.typ"
-#include "capitoli/05_kernel_variabile.typ"
-#include "capitoli/06_tentativi_accelerazione.typ"
-#include "capitoli/07_selezione_multipla.typ"
-#include "capitoli/08_kernel_rbf.typ"
-#include "capitoli/09_confronto_classificatori.typ"
-#include "capitoli/10_conclusioni.typ"
+#include "capitoli/03_setup_sperimentale.typ"
+#include "capitoli/04_dynamic_primal_kernel.typ"
+#include "capitoli/05_esperimenti_kernel_fisso.typ"
+#include "capitoli/06_esperimenti_kernel_variabile.typ"
+#include "capitoli/07_kernel_rbf.typ"
+#include "capitoli/08_confronto_classificatori.typ"
+#include "capitoli/09_conclusioni.typ"
 
 #show: backmatter
-#set page(header: none)
-#set page(footer: context align(center, counter(page).display()))
+
+#set page(header: none, footer: context align(center, counter(page).display()))
 
 #bibliography(full: true, "bibliografia.bib")
 
-#include "capitoli/00_ringraziamenti.typ"
+// #include "capitoli/00_ringraziamenti.typ"
