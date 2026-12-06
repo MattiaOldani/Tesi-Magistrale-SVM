@@ -486,6 +486,7 @@ def plot_fixed_options(out, out_dir, shown=("german", "sonar")):
     ax.set_ylim(len(rows) - 0.4, -0.6)
     ax.grid(alpha=0.25, axis="x")
     ax.spines[["top", "right"]].set_visible(False)
+    ax.set_xlim(0, 1)
     ax.set_xlabel("MCC")
     ax.set_title("Da polinomiale a RBF", fontsize=10.5)
     ax.legend(handles=[plt.Line2D([], [], marker="o", ls="", color=POL, label="polinomiale, K=1"),
@@ -569,6 +570,7 @@ def plot_variable_options(out, out_dir):
     ax.set_ylim(len(cells) - 0.4, -0.6)
     ax.grid(alpha=0.25, axis="x")
     ax.spines[["top", "right"]].set_visible(False)
+    ax.set_xlim(0, 1)
     ax.set_xlabel("MCC")
     ax.set_title("Da polinomiale a RBF, kernel variabile", fontsize=10.5)
     ax.legend(handles=[plt.Line2D([], [], marker="o", ls="", color=POL, label="polinomiale, K=1"),

@@ -14,9 +14,9 @@
   lovelace-list(..settings, ..args),
 )
 
-= Dynamic Primal Kernel <cap-dpk>
+= Dynamic Primal SVM <cap-dpk>
 
-Questo capitolo raccoglie la parte algoritmica della tesi. Presenta l'idea della generazione dinamica delle colonne, cioè la *column generation* applicata alla SVM primale, e le due macchine che la declinano: a grado fissato (*Fixed Degree Dynamic Primal Kernel*, nel seguito *kernel fisso*) e a grado variabile (*Variable Degree Dynamic Primal Kernel*, nel seguito *kernel variabile*). Descrive poi le tecniche provate per renderle più *rapide* e migliori nelle *metriche*. I risultati sperimentali di ciascuna scelta sono nel @cap-fisso per il kernel fisso e nel @cap-variabile per il kernel variabile.
+Questo capitolo raccoglie la parte algoritmica della tesi. Presenta l'idea della generazione dinamica delle colonne, cioè la *column generation* applicata alla SVM primale, e le due macchine che la declinano: a grado fissato (*Fixed Degree Dynamic Primal SVM*, nel seguito *kernel fisso*) e a grado variabile (*Variable Degree Dynamic Primal SVM*, nel seguito *kernel variabile*). Descrive poi le tecniche provate per renderle più *rapide* e migliori nelle *metriche*. I risultati sperimentali di ciascuna scelta sono nel @cap-fisso per il kernel fisso e nel @cap-variabile per il kernel variabile.
 
 == Generazione dinamica delle colonne <sec-cg>
 
@@ -82,7 +82,7 @@ Lo schema descritto usa un solo problema ridotto e quindi un solo vettore di mol
 
 *Il fit finale.* Al termine della selezione le colonne sono fissate. Il modello finale è un unico problema quadratico sull'intero insieme di addestramento, con le colonne scelte, valutato una sola volta sul test. Nella nested cross-validation questo è il *fit* sul train esterno con le colonne e il $C$ scelti dal giro interno.
 
-== Fixed Degree Dynamic Primal Kernel <sec-fisso>
+== Fixed Degree Dynamic Primal SVM <sec-fisso>
 
 Nella macchina a *kernel fisso* il grado $d$ del polinomio è stabilito a priori e i candidati sono i *monomi* di quel grado.
 
@@ -109,7 +109,7 @@ Il grado $5$ è escluso per tutti i dataset: su `sonar` il pool supera i $7.6$ m
 
 Il modello contiene sempre le $n$ feature originali standardizzate (colonne di grado $1$), che non sono candidate ma presenti fin dall'inizio; i candidati sono soltanto i monomi di grado $d$.
 
-== Variable Degree Dynamic Primal Kernel <sec-variabile>
+== Variable Degree Dynamic Primal SVM <sec-variabile>
 
 Nella macchina a *kernel variabile* il grado del polinomio non è stabilito a priori: la column generation parte dalle $n$ feature originali e può aggiungere monomi di grado crescente, per cui il modello finale contiene colonne di *gradi diversi*.
 
