@@ -5,7 +5,7 @@
   let body = {
     show outline.entry: it => {
       link(it.element.location(), it.indented(it.prefix(), "▶ " + it.body()))
-      v(1em)
+      v(2em)
     }
     v(1em)
     text(fill: white, size: 21pt, components.progressive-outline(
@@ -31,7 +31,7 @@
     course: [Corso di Laurea Magistrale in Informatica],
     author: [Mattia Oldani],
     serial-number: [53690A],
-    date: datetime.today(),
+    date: datetime(year: 2026, month: 12, day: 17),
   ),
 )
 
@@ -40,10 +40,8 @@
 #title-slide()
 
 #include "sezioni/01_svm_primale.typ"
-#include "sezioni/02_setup.typ"
-#include "sezioni/03_kernel_fisso.typ"
-#include "sezioni/04_kernel_variabile.typ"
-#include "sezioni/05_kernel_rbf.typ"
-#include "sezioni/06_conclusioni.typ"
+#include "sezioni/02_implementazione.typ"
+#include "sezioni/03_esperimenti.typ"
+#include "sezioni/04_conclusioni.typ"
 
 #focus-slide("Grazie per l'attenzione!")
